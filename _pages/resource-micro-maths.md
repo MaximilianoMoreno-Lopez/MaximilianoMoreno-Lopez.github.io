@@ -7,6 +7,8 @@ permalink: /resources/micro-maths/
 
 Several of you wrote after the first tutorial asking for material to go over the maths and for exercises to practise. This page is that answer. It follows the order of the Tutorial 1 slides (which are on Moodle) and, for each topic, gives you the essentials in a few lines, a note that explains it properly, and exercises with solutions you can reveal one by one. You do not need all of it at once. Work through the parts you found hardest, and email me when something does not click.
 
+If what slows you down is not the calculus but the algebra around it (adding fractions, dividing by a fraction, negative or fractional exponents, solving for *x* when it sits in a denominator or under a root), start with [Fractions and Exponents](/resources/fractions-exponents/) and its three practice sheets. Every topic below leans on it.
+
 ---
 
 ## 1. Derivatives in one variable
@@ -97,10 +99,11 @@ You will meet integrals when a model has a continuum of agents, as in Problem Se
 
 ## How to use this before the midterm
 
-1. Do the derivatives [Starter](/resources/derivatives-warmup/) sheet in one sitting. If you get fewer than 20 of 24, read the refresher first.
-2. Do the [Intermediate](/resources/derivatives-100/) sheet in pieces, ten a day. It is about speed and confidence, not difficulty.
-3. Read the [partial derivatives note](/resources/partial-derivatives/) and do its practice sheet through the Intermediate level.
-4. Read the [Lagrange note](/resources/lagrange-multipliers/) and do the Starter and Intermediate problems.
-5. Redo Problem Set 1, Problem 3, with the book closed.
+1. If fractions or exponents trip you up, do the [fractions and exponents Starter](/resources/fractions-exponents-starter/) and [Intermediate](/resources/fractions-exponents-intermediate/) sheets first. They take an evening and make everything after faster.
+2. Do the derivatives [Starter](/resources/derivatives-warmup/) sheet in one sitting. If you get fewer than 20 of 24, read the refresher first.
+3. Do the [Intermediate](/resources/derivatives-100/) sheet in pieces, ten a day. It is about speed and confidence, not difficulty.
+4. Read the [partial derivatives note](/resources/partial-derivatives/) and do its practice sheet through the Intermediate level.
+5. Read the [Lagrange note](/resources/lagrange-multipliers/) and do the Starter and Intermediate problems.
+6. Redo Problem Set 1, Problem 3, with the book closed.
 
 If you get stuck anywhere, [email me](mailto:maximiliano.moreno-lopez@psemail.eu) with the exercise number and what you tried. That is much more useful to both of us than "I don't understand derivatives" :')

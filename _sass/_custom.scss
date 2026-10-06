@@ -679,6 +679,22 @@ a.venue-link:hover { color: var(--accent); }
 .practice-list--long .practice-a p { margin: 0.5rem 0 0; }
 .practice-list--long .practice-a p:first-child { margin-top: 0; }
 .practice-list--long .practice-a mjx-container[display="true"] { margin: 0.6rem 0; overflow-x: auto; overflow-y: hidden; }
+/* worked steps need wider cards; tips and the "solve for" label sit in muted text */
+.practice-list--wide { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.practice-instruction { font-size: 0.9rem; color: var(--muted); margin: 0.3rem 0 0; }
+.practice-var {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: $sans-ui;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.practice-a .practice-tip {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
 .practice-level { margin-top: 2.2rem; }
 .practice-level:first-of-type { margin-top: 1.4rem; }
 .page__content .practice-list--long { margin: 1rem 0 0; }
@@ -1011,6 +1027,7 @@ code {
   .site-footer__id { overflow: visible; }
   .site-footer__links { gap: 0.2rem 0.8rem; }
   .site-footer__links li { font-size: 0.78rem; }
+  .practice-list--wide { grid-template-columns: 1fr; }
 }
 
 /* --- Email card: shown instead of firing mailto: (see footer/custom.html) --- */

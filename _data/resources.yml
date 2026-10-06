@@ -2,6 +2,26 @@
 # course_order in _pages/resources.html). A resource with `parent: <id>` is
 # listed nested under the resource that carries that `id`.
 # url: internal permalink (e.g. /resources/derivatives/) or an external link / PDF in /files/
+- id: fractions
+  title: "Fractions and Exponents: The Algebra Behind Every Problem"
+  course: "Mathematics"
+  description: "The rules for fractions and powers in one place, how they combine, and how to use them to solve equations, take derivatives and work out a demand function."
+  url: /resources/fractions-exponents/
+- title: "Fractions and Exponents Practice: Starter"
+  parent: fractions
+  course: "Mathematics"
+  description: "50 calculations with numbers only: fractions, then powers, negative exponents and roots."
+  url: /resources/fractions-exponents-starter/
+- title: "Fractions and Exponents Practice: Intermediate"
+  parent: fractions
+  course: "Mathematics"
+  description: "58 exercises with letters: algebraic fractions, exponent rules, single powers and solving equations."
+  url: /resources/fractions-exponents-intermediate/
+- title: "Fractions and Exponents Practice: Upper Intermediate"
+  parent: fractions
+  course: "Mathematics"
+  description: "20 derivatives of fractions and roots, then 11 economics problems with every algebra step shown."
+  url: /resources/fractions-exponents-upper/
 - id: derivatives
   title: "Derivatives: A Refresher"
   course: "Mathematics"
