@@ -102,3 +102,22 @@ redirect_from:
 
   </div>
 </div>
+
+<script>
+  /* Sticky profile column that is taller than the screen: let it scroll until its
+     bottom (buttons, links) sits just above the fixed contact bar, then pin it there.
+     Block comments only: the compress layout puts the whole page on one line. */
+  (function () {
+    var side = document.querySelector('.profile__side');
+    if (!side) return;
+    function place() {
+      var head = 64 + 1.6 * 16;   /* the CSS fallback, calc(64px + 1.6rem) */
+      var bar = document.querySelector('.page__footer');
+      var room = window.innerHeight - (bar ? bar.offsetHeight : 0) - 24;
+      side.style.setProperty('--aside-top', Math.min(head, room - side.offsetHeight) + 'px');
+    }
+    place();
+    window.addEventListener('load', place);
+    window.addEventListener('resize', place);
+  })();
+</script>

@@ -851,7 +851,10 @@ code {
 
 .profile__side {
   position: sticky;
-  top: calc(64px + 1.6rem);
+  /* --aside-top is set by the script at the end of _pages/home.html: when the
+     column is taller than the screen it goes negative, so the column scrolls
+     with the page until its last line is in view and only then stays put */
+  top: var(--aside-top, calc(64px + 1.6rem));
 }
 
 .profile__photo {
@@ -947,6 +950,9 @@ code {
 .prose { max-width: $measure; }
 .prose p { line-height: 1.7; margin: 0 0 1rem; }
 .prose p:last-child { margin-bottom: 0; }
+@media (min-width: 769px) {
+  .prose p:not(.quote) { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+}
 .prose a {
   color: inherit;
   text-decoration: underline;
