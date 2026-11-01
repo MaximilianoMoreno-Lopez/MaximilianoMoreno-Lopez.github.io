@@ -1,6 +1,7 @@
 ---
 title: "EU ETS2 and Household Impacts in Southern Europe"
 collection: talks
+published: false   # template leftover, kept out of the build
 type: "Seminar"
 permalink: /talks/2025-ets2-seminar
 venue: "[Update with venue]"

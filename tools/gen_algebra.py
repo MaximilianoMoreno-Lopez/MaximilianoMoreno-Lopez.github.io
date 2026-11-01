@@ -453,20 +453,22 @@ def render_item(kind, it, n):
     if kind == "calc":
         qtex, _, steps, tip = it
         q = r"\( \displaystyle %s \)" % qtex
-        a = r"\( \displaystyle = %s \)" % " = ".join(s for s, _ in steps)
+        a = "<br>".join(r"\( \displaystyle = %s \)" % s for s, _ in steps)
     elif kind == "solve":
         qtex, _, _, var, steps, tip = it
         q = r"\( \displaystyle %s \)" % qtex + r'<span class="practice-var">solve for \( %s \)</span>' % var.replace("p_y_y", "p_y y")
-        a = r"\( \displaystyle %s \)" % r" \;\Rightarrow\; ".join(s for s, _, _ in steps)
+        a = "<br>".join(r"\( \displaystyle %s%s \)" % ("" if i == 0 else r"\Rightarrow\; ", s)
+                        for i, (s, _, _) in enumerate(steps))
     elif kind == "diff":
         qtex, _, steps, tip = it
         q = r"\( \displaystyle %s \)" % qtex
         fs = [s for s, _, k in steps if k == "f"]
         ds = [s for s, _, k in steps if k == "d"]
+        # one step per line, so a long chain never runs past the card
         lines = []
-        if fs:
-            lines.append(r"\( \displaystyle f(x) = %s \)" % " = ".join(fs))
-        lines.append(r"\( \displaystyle f'(x) = %s \)" % " = ".join(ds))
+        for head, chain in (("f(x)", fs), ("f'(x)", ds)):
+            for i, step in enumerate(chain):
+                lines.append(r"\( \displaystyle %s= %s \)" % (head + " " if i == 0 else "", step))
         a = "<br>".join(lines)
     else:
         q, a, _ = it

@@ -60,19 +60,40 @@
   });
 </script>
 
-<!-- Support for MatJax -->
-<script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script"></script>
-
-<!-- Support for Plotly -->
-<script defer src='https://cdnjs.cloudflare.com/ajax/libs/plotly.js/3.0.1/plotly.min.js'></script>
-
-<!-- Support for Mermaid -->
-<script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    mermaid.initialize({startOnLoad:true, theme: dark ? 'dark' : 'neutral'});
-    await mermaid.run({querySelector:'code.language-mermaid'});
+<!-- Masthead controls for keyboards and screen readers: the theme toggle is an <a>
+     (the theme JS binds the click on #theme-toggle), so Enter and Space trigger it;
+     the menu button (bound by the greedy-nav plugin) reports whether it is open. -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.querySelector('#theme-toggle a');
+    if (toggle) {
+      toggle.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle.click(); }
+      });
+    }
+    var menu = document.querySelector('#site-nav button');
+    var more = document.getElementById('site-nav-more');
+    if (menu && more) {
+      menu.addEventListener('click', function () {
+        setTimeout(function () {
+          menu.setAttribute('aria-expanded', more.classList.contains('hidden') ? 'false' : 'true');
+        }, 0);
+      });
+    }
+  });
 </script>
+
+{% comment %} MathJax only where there is maths: the resources (handouts and practice
+   sheets), or any page that sets mathjax: true in its frontmatter. {% endcomment %}
+{% if page.url contains '/resources/' or page.mathjax %}
+<!-- MathJax 3 no longer knows the old tex2jax_ignore class, which the practice sheets use
+     to keep hidden solutions out of the first typeset pass; name it here. -->
+<script>
+  window.MathJax = {
+    options: { ignoreHtmlClass: 'tex2jax_ignore|mathjax_ignore' }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script"></script>
+{% endif %}
 
 <!-- end custom footer snippets -->

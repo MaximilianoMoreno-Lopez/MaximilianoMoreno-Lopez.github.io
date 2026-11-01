@@ -36,6 +36,8 @@ layout: default
         
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+        {% elsif page.collection == 'publications' and page.category == 'working_papers' %}
+          <p>Work in progress</p>
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}
@@ -47,10 +49,12 @@ layout: default
       <section class="page__content" itemprop="text">
         {{ content }}
 
-        {% if page.citation or page.paperurl or page.slidesurl or page.bibtexurl %}
+        {% assign has_paper = false %}
+        {% if page.paperurl and page.paperurl != '' %}{% assign has_paper = true %}{% endif %}
+        {% if page.citation or has_paper or page.slidesurl or page.bibtexurl %}
           <p class="page__citation">
             {% if page.citation %}Recommended citation: {{ page.citation }}<br />{% endif %}
-            {% if page.paperurl %}<a href="{{ page.paperurl }}" class="pill">PDF</a>{% endif %}
+            {% if has_paper %}<a href="{{ page.paperurl }}" class="pill">{% if page.paperurl contains '.pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
             {% if page.slidesurl %}<a href="{{ page.slidesurl }}" class="pill">Slides</a>{% endif %}
             {% if page.bibtexurl %}<a href="{{ page.bibtexurl }}" class="pill">BibTeX</a>{% endif %}
           </p>

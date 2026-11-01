@@ -21,7 +21,7 @@ permalink: /opportunities/
           <ul class="opp-list">
             {% for o in items %}
               <li class="opp" lang="{{ o.lang }}" id="{{ o.title | slugify }}">
-                <h3 class="opp__title"><a href="{{ o.url }}">{{ o.title }}</a> <span class="opp__lang">{{ o.lang | upcase }}</span></h3>
+                <h3 class="opp__title"><a href="{{ o.url }}">{{ o.title }}</a>&nbsp;<span class="opp__lang">{{ o.lang | upcase }}</span></h3>
                 <p class="opp__what">{{ o.what }}</p>
                 <dl class="opp__facts">
                   <dt>{% if o.lang == "es" %}Para quién{% else %}Who{% endif %}</dt>
@@ -31,7 +31,7 @@ permalink: /opportunities/
                     {% if o.next_deadline %}
                       {% assign dl = o.next_deadline | date: "%s" | plus: 0 %}
                       {% if dl > now %}
-                        <span class="opp__deadline">{% if o.lang == "es" %}Próximo plazo:{% else %}Next round closes{% endif %} {{ o.next_deadline | date: "%-d %B %Y" }}</span>
+                        <span class="opp__deadline" data-deadline="{{ o.next_deadline | date: '%Y-%m-%d' }}">{% if o.lang == "es" %}Próximo plazo:{% else %}Next round closes{% endif %} {{ o.next_deadline | date: "%-d %B %Y" }}</span>
                       {% endif %}
                     {% endif %}
                   </dd>
@@ -62,3 +62,16 @@ permalink: /opportunities/
     {% endfor %}
   </nav>
 </div>
+
+<script>
+  /* the Liquid check above runs at build time; this hides a deadline that has
+     passed since the last build */
+  (function () {
+    var now = new Date();
+    document.querySelectorAll('[data-deadline]').forEach(function (el) {
+      var p = el.getAttribute('data-deadline').split('-');
+      var end = new Date(+p[0], +p[1] - 1, +p[2], 23, 59, 59);
+      if (end < now) { el.parentNode.removeChild(el); }
+    });
+  })();
+</script>

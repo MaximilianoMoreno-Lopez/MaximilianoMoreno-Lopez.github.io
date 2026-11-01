@@ -21,7 +21,7 @@ The derivative of a function *f* at a point *x* is the limit of the average rate
 
 Geometrically, *f′(x)* is the slope of the tangent line to the graph of *f* at *x*. Read it as a rate per unit of *x*: if *x* is measured in tonnes and *f* in euros, then *f′(x)* is euros per tonne.
 
-If that limit does not exist, *f* is not differentiable at *x*. That happens at kinks (like |x| at 0), at jumps, and where the tangent is vertical. Every differentiable function is continuous, but plenty of continuous functions are not differentiable.
+If that limit does not exist, *f* is not differentiable at *x*. That happens at kinks (like the absolute value function at 0), at jumps, and where the tangent is vertical. Every differentiable function is continuous, but plenty of continuous functions are not differentiable.
 
 ## 2. The rules
 
@@ -37,16 +37,21 @@ If that limit does not exist, *f* is not differentiable at *x*. That happens at 
 
 The functions you will meet most often:
 
-<div class="math-display">
-\[ (e^x)' = e^x \qquad (\ln x)' = \frac{1}{x} \qquad (a^x)' = a^x \ln a \]
-\[ (\sin x)' = \cos x \qquad (\cos x)' = -\sin x \]
+<div class="math-display math-row">
+\[ (e^x)' = e^x \]
+\[ (\ln x)' = \frac{1}{x} \]
+\[ (a^x)' = a^x \ln a \]
+</div>
+<div class="math-display math-row">
+\[ (\sin x)' = \cos x \]
+\[ (\cos x)' = -\sin x \]
 </div>
 
 ## 3. The chain rule, properly
 
 The chain rule is the one that costs marks, so it gets its own section. It handles any function built by putting one function inside another: *e* raised to something, the log of something, something to a power.
 
-**The idea.** Think of the function as layers. In *e^{3x²}* the outer layer is "*e* to the power of" and the inner layer is *3x²*. A small change in *x* changes the inside; the change in the inside then changes the outside. The two effects multiply, so the derivative is the derivative of the outside, evaluated at the inside, times the derivative of the inside:
+**The idea.** Think of the function as layers. In *e<sup>3x²</sup>* the outer layer is "*e* to the power of" and the inner layer is *3x²*. A small change in *x* changes the inside; the change in the inside then changes the outside. The two effects multiply, so the derivative is the derivative of the outside, evaluated at the inside, times the derivative of the inside:
 
 <div class="math-display">
 \[ \frac{d}{dx} f\big(g(x)\big) \;=\; f'\big(g(x)\big)\cdot g'(x) \]
@@ -54,8 +59,11 @@ The chain rule is the one that costs marks, so it gets its own section. It handl
 
 **The routine.** Call the inside *u*. Differentiate the outer function with respect to *u* as if *u* were a plain variable, leave *u* exactly as it is, then multiply by *du/dx*. Four outer functions cover almost every case:
 
-<div class="math-display">
-\[ (e^{u})' = e^{u}\, u' \qquad (\ln u)' = \frac{u'}{u} \qquad (u^{n})' = n u^{n-1}\, u' \qquad (\sqrt{u})' = \frac{u'}{2\sqrt{u}} \]
+<div class="math-display math-row">
+\[ (e^{u})' = e^{u}\, u' \]
+\[ (\ln u)' = \frac{u'}{u} \]
+\[ (u^{n})' = n u^{n-1}\, u' \]
+\[ (\sqrt{u})' = \frac{u'}{2\sqrt{u}} \]
 </div>
 
 **Three examples, one more layer each.**
@@ -66,7 +74,7 @@ The chain rule is the one that costs marks, so it gets its own section. It handl
 \[ f'(x) = 5(3x^2 + 1)^4 \cdot 6x = 30x\,(3x^2+1)^4 \]
 </div>
 
-*Exponential inside.* *f(x) = e^{−x²}*. Inside *u = −x²*, *u′ = −2x*.
+*Exponential inside.* *f(x) = e<sup>−x²</sup>*. Inside *u = −x²*, *u′ = −2x*.
 
 <div class="math-display">
 \[ f'(x) = e^{-x^2} \cdot (-2x) = -2x\,e^{-x^2} \]
@@ -80,7 +88,7 @@ The chain rule is the one that costs marks, so it gets its own section. It handl
 
 (A shortcut here: *ln √v = ½ ln v*, so *f = ½ ln(x² + 1)* and the answer follows in one step. Simplifying before differentiating is often the smart move.)
 
-**How to know you need it.** If the thing being raised, logged or exponentiated is anything other than a bare *x*, you need the chain rule. *e^x* does not; *e^{2x}* does. *ln x* does not; *ln(x² + 1)* does. The most common mistake in the whole course is writing *(e^{2x})′ = e^{2x}* and forgetting the factor 2.
+**How to know you need it.** If the thing being raised, logged or exponentiated is anything other than a bare *x*, you need the chain rule. *eˣ* does not; *e²ˣ* does. *ln x* does not; *ln(x² + 1)* does. The most common mistake in the whole course is writing *(e²ˣ)′ = e²ˣ* and forgetting the factor 2.
 
 ## 4. Worked examples
 
@@ -209,6 +217,6 @@ Three levels, every solution one click away:
 - [Intermediate](/resources/derivatives-100/): 100 exercises on the product and quotient rules, almost no chain rule.
 - [Upper intermediate](/resources/derivatives-second/): 20 exercises with the chain rule and second derivatives.
 
-Once these are comfortable, the next step is [Lagrange multipliers](/resources/lagrange-multipliers/), which is how you optimise when a budget or a technology gets in the way.
+Once these are comfortable, the next step is [Lagrange multipliers](/resources/lagrange-multipliers/), which is how you optimise when a budget or a technology gets in the way. All notes and practice sheets are on the [resources page](/resources/).
 
 Found a mistake, or want another topic here? [Email me](mailto:maximiliano.moreno-lopez@psemail.eu).

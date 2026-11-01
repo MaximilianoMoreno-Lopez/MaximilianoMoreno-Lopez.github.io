@@ -11,8 +11,8 @@ $darker-gray                : #0b1f3a;
 $light-gray                 : #9ca3af;
 $lighter-gray               : #f3efe8;
 
-$accent-primary             : #c2571a;
-$accent-hover               : #9e4512;
+$accent-primary             : #b34f17;
+$accent-hover               : #8f3f10;
 $accent-light               : #f3e3d6;
 
 $danger-color               : #dc2626;
@@ -28,7 +28,7 @@ $masthead-height            : 64px;
 $navicon-width              : 28px;
 $navicon-height             : 4px;
 $sidebar-link-max-width     : 260px;
-$sidebar-screen-min-width   : 1024px;
+$sidebar-screen-min-width   : 925px;
 
 /* Only the tokens change; the --global-* names in _default_light.scss point
    at them with var(), so they follow automatically. */
@@ -43,6 +43,7 @@ html[data-theme="dark"] {
     --accent        : #e0834a;
     --accent-hover  : #f0995f;
     --accent-soft   : rgba(224, 131, 74, 0.16);
+    --on-accent     : #181614;
     --code-bg       : #221f1c;
     --selection     : rgba(224, 131, 74, 0.35);
 

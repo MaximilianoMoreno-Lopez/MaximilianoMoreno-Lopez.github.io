@@ -3,7 +3,7 @@ title: "Economics I"
 collection: teaching
 no_link: true
 type: "Lecturer"
-permalink: /teaching/sciencespo-economics
+permalink: /teaching/sciencespo-economics-2026
 venue: "Sciences Po Paris"
 venue_url: "https://www.sciencespo.fr"
 date: 2026-01-15

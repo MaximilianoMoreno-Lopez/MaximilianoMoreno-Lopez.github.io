@@ -1,23 +1,62 @@
 <script>
 (function () {
-  /* Solutions sit inside closed <details>; MathJax mis-measures hidden maths, so
-     each one is kept out of the first pass (tex2jax_ignore) and typeset on open. */
-  var root = document.getElementById('practice');
-  if (!root) { return; }
-  function typeset(el) {
-    el.querySelectorAll('.tex2jax_ignore').forEach(function (n) { n.classList.remove('tex2jax_ignore'); });
-    if (window.MathJax && window.MathJax.typesetPromise) { window.MathJax.typesetPromise([el]); }
+  /* Solutions sit inside closed <details>. MathJax mis-measures hidden maths, so each
+     solution is kept out of the first pass (tex2jax_ignore, named in the MathJax config
+     in footer/custom.html) and typeset when it is opened. Only solutions are ever
+     typeset here, never the questions, which the first pass already handled.
+     Every div.practice on the page is wired up: on the handouts the "Practice" heading
+     carries id="practice" too, so the block is found by class, not by id. */
+  var roots = [].slice.call(document.querySelectorAll('div.practice'));
+  if (!roots.length) { return; }
+  var queue = [];      /* opened, waiting for MathJax */
+  var chain = null;    /* MathJax wants typeset calls one after another */
+  var retry = null;
+
+  function ready() {
+    return window.MathJax && window.MathJax.typesetPromise && window.MathJax.startup && window.MathJax.startup.promise;
   }
-  root.querySelectorAll('details.practice-sol').forEach(function (d) {
-    d.addEventListener('toggle', function () {
-      if (d.open && !d.dataset.done) { d.dataset.done = '1'; typeset(d); }
+
+  function flush() {
+    if (!queue.length) { return; }
+    if (!ready()) {      /* MathJax is deferred: try again until it has loaded */
+      if (!retry) { retry = setTimeout(function () { retry = null; flush(); }, 250); }
+      return;
+    }
+    /* typeset only what is still open; a solution closed meanwhile waits for its next open */
+    var list = queue.filter(function (d) { return d.open && !d.dataset.done; });
+    queue = [];
+    if (!list.length) { return; }
+    list.forEach(function (d) {
+      d.dataset.done = '1';
+      d.querySelectorAll('.tex2jax_ignore').forEach(function (n) { n.classList.remove('tex2jax_ignore'); });
     });
-  });
-  root.querySelectorAll('.practice-btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var open = b.dataset.all === 'open';
-      root.querySelectorAll('details.practice-sol').forEach(function (d) { d.dataset.done = '1'; d.open = open; });
-      if (open) { typeset(root); }
+    chain = (chain || window.MathJax.startup.promise)
+      .then(function () { return window.MathJax.typesetPromise(list); })
+      .catch(function (err) { if (window.console) { console.warn('MathJax:', err); } });
+  }
+
+  function request(list) {
+    list.forEach(function (d) {
+      if (!d.dataset.done && queue.indexOf(d) < 0) { queue.push(d); }
+    });
+    flush();
+  }
+
+  roots.forEach(function (root) {
+    var sols = [].slice.call(root.querySelectorAll('details.practice-sol'));
+
+    sols.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open && !d.dataset.done) { request([d]); }
+      });
+    });
+
+    root.querySelectorAll('.practice-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.dataset.all === 'open';
+        sols.forEach(function (d) { d.open = open; });
+        if (open) { request(sols); }   /* one batched call; the toggle events then find them queued or done */
+      });
     });
   });
 })();

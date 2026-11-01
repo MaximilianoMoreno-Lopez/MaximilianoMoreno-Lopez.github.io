@@ -198,7 +198,8 @@ permalink: /resources/partial-derivatives-practice/
 
 <p class="resource-intro">Work each one on paper first. The theory is in the
 <a href="/resources/partial-derivatives/">partial derivatives note</a>; if single-variable derivatives are the problem, start with the
-<a href="/resources/derivatives/">derivatives refresher</a>.</p>
+<a href="/resources/derivatives/">derivatives refresher</a>; the other sheets are on the
+<a href="/resources/">resources page</a>.</p>
 
 <div class="practice practice--long" id="practice">
   <div class="practice-bar">

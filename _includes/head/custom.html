@@ -1,6 +1,19 @@
+<!-- Dark mode before first paint: same "theme" localStorage key and rules as
+     assets/js/_main.js, which runs later (deferred) and would otherwise flash light. -->
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || (t !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch (e) {}
+</script>
+
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<meta name="theme-color" content="#fbf8f3">
+<!-- Browser bar colour: --bg in _default_light.scss / _default_dark.scss -->
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181614" media="(prefers-color-scheme: dark)">
 
 <!-- Fonts: Fraunces for headings, Inter for everything else. Loaded once, here. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">

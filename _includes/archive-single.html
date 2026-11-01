@@ -22,6 +22,16 @@
   {% assign teaching_year = post.since | append: "–" | append: teaching_year %}
 {% endif %}
 
+{% assign has_paper = false %}
+{% if post.paperurl and post.paperurl != '' %}
+  {% assign has_paper = true %}
+{% endif %}
+{% if post.paperurl contains '.pdf' %}
+  {% assign paper_label = 'PDF' %}
+{% else %}
+  {% assign paper_label = 'Paper' %}
+{% endif %}
+
 {% assign is_wip = false %}
 {% if post.category == 'working_papers' %}
   {% assign is_wip = true %}
@@ -30,7 +40,7 @@
 <div class="{{ include.type | default: "list" }}__item">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
 
-    <h2 class="archive__item-title" itemprop="headline">
+    <h3 class="archive__item-title" itemprop="headline">
       {% if is_teaching or is_wip %}
         {{ title }}
       {% elsif post.link %}
@@ -38,7 +48,7 @@
       {% else %}
         <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
       {% endif %}
-    </h2>
+    </h3>
 
     {% unless is_wip %}
       {% if post.collection == 'teaching' %}
@@ -54,12 +64,12 @@
     {% endif %}
 
     {% unless is_wip or is_teaching %}
-      {% if post.citation and post.paperurl %}
-        <p class="archive__item-links">{{ post.citation }}<br /><a href="{{ post.paperurl }}" class="pill">PDF</a></p>
+      {% if post.citation and has_paper %}
+        <p class="archive__item-links">{{ post.citation }}<br /><a href="{{ post.paperurl }}" class="pill">{{ paper_label }}</a></p>
       {% elsif post.citation %}
         <p class="archive__item-links">{{ post.citation }}</p>
-      {% elsif post.paperurl %}
-        <p class="archive__item-links"><a href="{{ post.paperurl }}" class="pill">PDF</a></p>
+      {% elsif has_paper %}
+        <p class="archive__item-links"><a href="{{ post.paperurl }}" class="pill">{{ paper_label }}</a></p>
       {% endif %}
     {% endunless %}
 

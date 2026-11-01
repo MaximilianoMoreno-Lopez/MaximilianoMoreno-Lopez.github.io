@@ -6,9 +6,15 @@
   {% assign title = post.title %}
 {% endif %}
 
+{% comment %} include.years: a year range passed in by the CV when one course runs several years;
+   include.level: heading level of the title (3 by default, 4 under a category subhead) {% endcomment %}
+{% assign title_level = include.level | default: 3 %}
 {% assign teaching_year = post.date | default: "1900-01-01" | date: "%Y" %}
 {% if post.since and post.since != teaching_year %}
   {% assign teaching_year = post.since | append: "–" | append: teaching_year %}
+{% endif %}
+{% if include.years %}
+  {% assign teaching_year = include.years %}
 {% endif %}
 
 {% assign is_wip = false %}
@@ -21,27 +27,28 @@
   {% assign is_teaching = true %}
 {% endif %}
 
-<div class="{{ include.type | default: "list" }}__item">
-  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-    <li>
-    <h3 class="archive__item-title" itemprop="headline">
-      {% if is_teaching or is_wip %}
-        {{ title }}
-      {% elsif post.paperurl %}
-        <a href="{{ post.paperurl }}">{{ title }}</a>
-      {% else %}
-        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
-      {% endif %}
-    </h3>
-    {% if is_teaching %}
-      <p class="archive__item-excerpt">{{ post.type }}, {% if post.venue_url %}<a href="{{ post.venue_url }}" class="venue-link"><i>{{ post.venue }}</i></a>{% else %}<i>{{ post.venue }}</i>{% endif %}, {{ teaching_year }}</p>
-    {% elsif is_wip %}
-      <p class="archive__item-excerpt"><i>Work in progress</i></p>
-    {% elsif post.citation %}
-      <p class="archive__item-excerpt">{{ post.citation }}</p>
-    {% elsif post.venue %}
-      <p class="archive__item-excerpt"><i>{{ post.venue }}</i>, {{ post.date | date: "%Y" }}</p>
+{% assign has_paper = false %}
+{% if post.paperurl and post.paperurl != '' %}
+  {% assign has_paper = true %}
+{% endif %}
+
+<li class="cv-item" itemscope itemtype="http://schema.org/CreativeWork">
+  <h{{ title_level }} class="archive__item-title" itemprop="headline">
+    {% if is_teaching or is_wip %}
+      {{ title }}
+    {% elsif has_paper %}
+      <a href="{{ post.paperurl }}">{{ title }}</a>
+    {% else %}
+      <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
     {% endif %}
-    </li>
-  </article>
-</div>
+  </h{{ title_level }}>
+  {% if is_teaching %}
+    <p class="archive__item-excerpt">{{ post.type }}, {% if post.venue_url %}<a href="{{ post.venue_url }}" class="venue-link"><i>{{ post.venue }}</i></a>{% else %}<i>{{ post.venue }}</i>{% endif %}, {{ teaching_year }}</p>
+  {% elsif is_wip %}
+    <p class="archive__item-excerpt"><i>Work in progress</i></p>
+  {% elsif post.citation %}
+    <p class="archive__item-excerpt">{{ post.citation }}</p>
+  {% elsif post.venue %}
+    <p class="archive__item-excerpt"><i>{{ post.venue }}</i>, {{ post.date | date: "%Y" }}</p>
+  {% endif %}
+</li>

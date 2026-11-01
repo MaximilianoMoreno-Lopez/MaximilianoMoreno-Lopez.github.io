@@ -13,8 +13,8 @@ $darker-gray                : #0b1f3a;
 $light-gray                 : #9ca3af;
 $lighter-gray               : #f3efe8;
 
-$accent-primary             : #c2571a;
-$accent-hover               : #9e4512;
+$accent-primary             : #b34f17;
+$accent-hover               : #8f3f10;
 $accent-light               : #f3e3d6;
 
 $danger-color               : #dc2626;
@@ -30,7 +30,7 @@ $masthead-height            : 64px;
 $navicon-width              : 28px;
 $navicon-height             : 4px;
 $sidebar-link-max-width     : 260px;
-$sidebar-screen-min-width   : 1024px;
+$sidebar-screen-min-width   : 925px;
 
 :root {
     /* design tokens */
@@ -41,9 +41,10 @@ $sidebar-screen-min-width   : 1024px;
     --heading       : #1c1a17;
     --muted         : #75706a;
     --border        : #e7e1d6;   /* warm hairline */
-    --accent        : #c2571a;   /* terracotta, the only accent */
-    --accent-hover  : #9e4512;
+    --accent        : #b34f17;   /* terracotta, the only accent (AA on --bg and --surface) */
+    --accent-hover  : #8f3f10;   /* also the text colour on --accent-soft chips */
     --accent-soft   : #f3e3d6;
+    --on-accent     : #ffffff;   /* text on a solid --accent fill */
     --code-bg       : #f3efe8;
     --selection     : #f3e3d6;
 

@@ -43,6 +43,18 @@ a {
 }
 a:hover { color: var(--accent-hover); }
 
+/* keyboard focus: one terracotta ring, drawn outside the element so it never
+   cuts through text (the theme's inset amber ring did) */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+a:focus:not(:focus-visible) { outline: none; }
+
 hr {
   border: 0;
   height: 1px;
@@ -134,11 +146,37 @@ a.pill:hover {
 .greedy-nav .visible-links .site-wordmark:before,
 .greedy-nav .visible-links #theme-toggle a:before { display: none; }
 
-.greedy-nav button { background-color: var(--heading); border-radius: 6px; }
+/* collapsed-menu button: a quiet outlined control, like the pills */
+.greedy-nav button {
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.greedy-nav button:hover { border-color: var(--accent); }
+.greedy-nav .navicon,
+.greedy-nav .navicon:before,
+.greedy-nav .navicon:after {
+  width: 18px;
+  height: 2px;
+  background: var(--heading);
+}
+.greedy-nav .navicon:before { top: -6px; }
+.greedy-nav .navicon:after { bottom: -6px; }
+.greedy-nav button.close .navicon { background: transparent; }
+.greedy-nav button.close .navicon:before,
+.greedy-nav button.close .navicon:after { top: 0; bottom: auto; }
+
 .greedy-nav .hidden-links { background: var(--surface); }
+.greedy-nav .hidden-links:before { border-color: var(--border) transparent; }
+.greedy-nav .hidden-links:after { border-color: var(--surface) transparent; }
 .greedy-nav .hidden-links a { color: var(--text); }
-#theme-toggle a { color: var(--muted); outline: none; }
+.greedy-nav .hidden-links a.is-active { color: var(--accent); font-weight: 600; }
+
+#theme-toggle a { color: var(--muted); }
 #theme-toggle a:hover { color: var(--heading); }
+.greedy-nav #theme-toggle a { width: 40px; min-height: 40px; align-items: center; }
 
 /* --- Footer: fixed contact bar on every page ----------------------------- */
 .page__footer {
@@ -162,13 +200,7 @@ a.pill:hover {
   gap: 2.5rem;
 }
 .site-footer p { margin: 0; line-height: 1.4; }
-.site-footer__id { display: flex; align-items: baseline; gap: 1.1rem; white-space: nowrap; overflow: hidden; }
-.site-footer__name {
-  font-family: $serif-display;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--heading);
-}
+.site-footer__id { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .site-footer__role { font-size: 0.78rem; color: var(--muted); }
 
 .site-footer__motto {
@@ -197,6 +229,13 @@ a.pill:hover {
 .site-footer__links a { color: var(--text); font-weight: 500; }
 .site-footer__links a:hover { color: var(--accent); text-decoration: none; }
 
+/* narrower desktops: size the outer columns to their content so the role and the
+   links never clip or wrap, and let the motto take what is left */
+@media (max-width: 1199px) {
+  .site-footer { grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.5rem; }
+  .site-footer__links { flex-wrap: nowrap; gap: 0.2rem 1.1rem; }
+}
+
 /* --- Sidebar (inner pages) ----------------------------------------------- */
 .sidebar {
   background: transparent;
@@ -204,9 +243,10 @@ a.pill:hover {
   padding: 1.8rem 1.2rem 1rem 0;
   margin-bottom: 1rem;
 }
-@media screen and (min-width: 1024px) {
-  /* stop above the fixed contact bar instead of running under it */
-  .sidebar { height: calc(100vh - 3.6rem); }
+@media screen and (min-width: $large) {
+  /* stop above the fixed contact bar instead of running under it: the sidebar
+     starts 2em down (the .sticky top), and the bar is about 3.3rem tall */
+  .sidebar { height: calc(100vh - 6rem); }
 }
 
 .author__avatar img {
@@ -219,24 +259,27 @@ a.pill:hover {
   border: 0;
 }
 
-.sidebar .author__name,
-.author__name {
+/* no name here (the masthead carries it): a role line, then the home .affil list */
+.sidebar .author__role {
   font-family: $serif-display;
   font-size: 1.05rem;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--heading);
-  margin: 0.2rem 0 0.35rem;
-  line-height: 1.25;
+  margin: 0.2rem 0 0.9rem;
+  text-wrap: balance;
 }
-
-.sidebar .author__bio,
-.sidebar .author__bio-2 {
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: var(--muted);
-  margin: 0;
+.sidebar .author__role .nowrap { white-space: nowrap; }  /* "· Paris" never starts a line */
+.sidebar .affil--side { margin: 0 0 1.2rem; }
+.sidebar .affil--side li { padding: 0.55rem 0; }
+.sidebar .affil--side .eyebrow { font-size: 0.62rem; margin-bottom: 0.1rem; }
+.sidebar .affil--side > li > a {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
-.sidebar .author__bio-2 { margin-bottom: 1.1rem; }
 
 .author__urls-wrapper .btn--inverse {
   font-family: $sans-ui;
@@ -250,6 +293,8 @@ a.pill:hover {
   font-size: 0.82rem;
   color: var(--text);
   margin-bottom: 0.35rem;
+  white-space: normal;   /* the theme sets nowrap, which clipped long names */
+  overflow-wrap: break-word;
 }
 .author__urls a {
   display: inline;
@@ -313,25 +358,50 @@ a.pill:hover {
   color: var(--heading);
 }
 
-.page__citation {
+.page__content .page__citation {
   margin-top: 2rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
   font-size: 0.82rem;
+  line-height: 1.6;
   color: var(--muted);
 }
 .page__citation .pill { margin: 0.4rem 0.3rem 0 0; }
 .page__content .page__citation a.pill { text-decoration: none; }
 
-.page__content table { font-size: 0.9rem; }
+/* handout tables: Inter like the text around them (the theme sets its system stack) */
+.page__content table { font-family: $sans-ui; font-size: 0.9rem; }
 .page__content th { background: var(--code-bg); }
+.page__content th,
+.page__content td { line-height: 1.5; }
 
 /* --- Listings (publications, teaching) ----------------------------------- */
 /* reading width for lists; the practice grids stay full width */
 .archive .list__item,
 .archive .archive__lead,
 .archive .resource-group,
-.archive .teaching-resources-link { max-width: 760px; }
+.archive .teaching-resources-link,
+.archive .timeline,
+.archive .cv { max-width: 760px; }
+
+/* the theme underlines every link on archive pages; keep titles, pills, venue
+   and nav links clean and give only links inside running text the accent line */
+.archive a,
+.archive a:hover { text-decoration: none; }
+.archive .archive__lead a,
+.archive .resource-intro a,
+.archive .opp__what a,
+.archive .opp__facts a,
+.archive .opp__note a,
+.archive > p a,
+.archive > ul li a,
+.archive .cv > p a,
+.archive .cv > ul:not(.cv-list) li a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 
 .archive .eyebrow { margin-top: 2.4rem; }
 .archive .eyebrow:first-of-type,
@@ -392,87 +462,6 @@ a.venue-link:hover { color: var(--accent); }
   line-height: 1.5;
 }
 .archive__item-links .pill { margin-top: 0.4rem; margin-right: 0.35rem; }
-
-.teaching-resources-link { max-width: 760px; }
-
-.archive .eyebrow { margin-top: 2.4rem; }
-.archive .eyebrow:first-of-type,
-.archive .archive__lead + .eyebrow { margin-top: 1.4rem; }
-.archive .eyebrow + hr { margin: 0 0 1rem; }
-
-.archive__lead {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin: 0 0 1.2rem;
-}
-
-.list__item { margin-bottom: 0; }
-
-.archive__item {
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.list__item:last-child .archive__item { border-bottom: 0; }
-
-.archive__item-title {
-  font-family: $sans-ui;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--heading);
-  margin: 0 0 0.2rem;
-  line-height: 1.4;
-  text-transform: none;
-  letter-spacing: normal;
-}
-.archive__item-title a { color: var(--heading); text-decoration: none; }
-.archive__item-title a:hover { color: var(--accent); }
-.archive__item:hover .archive__item-title { text-decoration: none; }
-
-.archive__item-venue {
-  margin: 0 0 0.35rem;
-  padding: 0;
-  font-size: 0.82rem;
-  color: var(--muted);
-  line-height: 1.4;
-}
-a.venue-link { color: var(--text); font-weight: 500; }
-a.venue-link:hover { color: var(--accent); }
-
-.archive__item-excerpt {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text);
-  opacity: 0.9;
-}
-.archive__item-excerpt p { margin: 0; }
-
-.archive__item-links {
-  margin: 0.55rem 0 0;
-  font-size: 0.8rem;
-  color: var(--muted);
-  line-height: 1.5;
-}
-.archive__item-links .pill { margin-top: 0.4rem; margin-right: 0.35rem; }
-
-/* teaching: title left, years right */
-.teaching-section { margin-top: 0.4rem; }
-.teaching-section .archive__item {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 1.2rem;
-  align-items: baseline;
-}
-.teaching-section .archive__item-title { grid-column: 1; }
-.teaching-section .archive__item-venue {
-  grid-column: 1;
-  grid-row: 2;
-}
-.teaching-section .archive__item-excerpt {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  margin-top: 0.15rem;
-}
 
 .teaching-resources-link {
   margin-top: 1.8rem;
@@ -481,6 +470,19 @@ a.venue-link:hover { color: var(--accent); }
   font-size: 0.875rem;
 }
 .teaching-resources-link a { font-weight: 500; }
+
+/* CV: lists pulled from the collections, one row per entry */
+.cv .cv-list { list-style: none; margin: 0 0 1.2rem; padding: 0; }
+.cv .cv-item {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.cv .cv-item:last-child { border-bottom: 0; }
+.cv li > em { white-space: nowrap; }   /* date ranges never break in the middle */
+.cv .cv-item .archive__item-title { margin: 0 0 0.15rem; }
+.cv .cv-item .archive__item-excerpt { font-size: 0.85rem; }
+.archive .cv h3.eyebrow { margin: 1.6rem 0 0.2rem; }
 
 /* --- Teaching: courses grouped by year --------------------------------- */
 .timeline { margin-top: 0.5rem; }
@@ -593,6 +595,15 @@ a.venue-link:hover { color: var(--accent); }
   overflow-x: auto;
   overflow-y: hidden;
 }
+/* independent formulas on one line: they wrap onto the next line instead of being clipped */
+.math-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 2.5rem;
+}
+.math-row mjx-container[display="true"] { margin: 0.4rem 0; }
 
 /* --- Practice sheets ----------------------------------------------------- */
 .practice-bar { display: flex; gap: 0.5rem; margin: 1.6rem 0 0; }
@@ -601,7 +612,7 @@ a.venue-link:hover { color: var(--accent); }
   font-family: $sans-ui;
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-hover);   /* AA on --accent-soft */
   background: var(--accent-soft);
   border: 1px solid transparent;
   border-radius: 6px;
@@ -609,23 +620,26 @@ a.venue-link:hover { color: var(--accent); }
   cursor: pointer;
   transition: all 0.2s ease;
 }
-.practice-btn:hover { background: var(--accent); color: #fff; }
+.practice-btn:hover { background: var(--accent); color: var(--on-accent); }
 
 .practice-list {
   list-style: none;
   margin: 1rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  /* min() is interpolated so Ruby Sass passes it through as CSS instead of its own min() */
+  grid-template-columns: repeat(auto-fill, minmax(#{"min(255px, 100%)"}, 1fr));
   gap: 0.75rem;
 }
 
 .practice-item {
   position: relative;
+  min-width: 0;   /* lets a 1fr track shrink below its widest formula */
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 0.7rem 0.9rem 0.6rem 2.2rem;
+  /* tight sides: the widest 3-column question (derivatives-100 #18) just fits */
+  padding: 0.7rem 0.6rem 0.6rem 2.1rem;
 }
 
 .practice-n {
@@ -657,8 +671,8 @@ a.venue-link:hover { color: var(--accent); }
   list-style: none;
 }
 .practice-sol summary::-webkit-details-marker { display: none; }
-.practice-sol summary::before { content: "+ "; }
-.practice-sol[open] summary::before { content: "\2212 "; }
+.practice-sol summary::before { content: "+\00a0"; }
+.practice-sol[open] summary::before { content: "\2212\00a0"; }
 .practice-sol summary:hover { color: var(--accent-hover); }
 
 .practice-a {
@@ -671,16 +685,21 @@ a.venue-link:hover { color: var(--accent); }
   overflow-y: hidden;
 }
 
+/* MathJax's hidden screen-reader copy must not widen a card past its column */
+.practice-list mjx-assistive-mml { max-width: 100%; }
+
 /* long-form problems: one column, room for worked solutions */
-.practice-list--long { grid-template-columns: 1fr; gap: 0.9rem; }
+.practice-list--long { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
 .practice-list--long .practice-item { padding: 0.9rem 1.1rem 0.8rem 2.4rem; }
-.practice-list--long .practice-q { font-size: 0.95rem; line-height: 1.6; overflow: visible; }
-.practice-list--long .practice-a { font-size: 0.92rem; line-height: 1.65; overflow: visible; }
+/* wide maths scrolls inside the card instead of widening the page; the padding
+   keeps tall inline fractions from being clipped */
+.practice-list--long .practice-q { font-size: 0.95rem; line-height: 1.6; overflow-x: auto; overflow-y: hidden; padding-block: 0.15em; }
+.practice-list--long .practice-a { font-size: 0.92rem; line-height: 1.65; overflow-x: auto; overflow-y: hidden; padding-block: 0.15em; }
 .practice-list--long .practice-a p { margin: 0.5rem 0 0; }
 .practice-list--long .practice-a p:first-child { margin-top: 0; }
 .practice-list--long .practice-a mjx-container[display="true"] { margin: 0.6rem 0; overflow-x: auto; overflow-y: hidden; }
 /* worked steps need wider cards; tips and the "solve for" label sit in muted text */
-.practice-list--wide { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.practice-list--wide { grid-template-columns: repeat(auto-fill, minmax(#{"min(330px, 100%)"}, 1fr)); }
 .practice-instruction { font-size: 0.9rem; color: var(--muted); margin: 0.3rem 0 0; }
 .practice-var {
   display: block;
@@ -703,7 +722,9 @@ a.venue-link:hover { color: var(--accent); }
 /* --- Opportunities -------------------------------------------------------- */
 .opp-list { list-style: none; margin: 0; padding: 0; max-width: 760px; }
 .opp { padding: 1.3rem 0; border-top: 1px solid var(--border); }
-.opp:last-child { border-bottom: 1px solid var(--border); }
+/* one rule between groups (.resource-group + .resource-group), hairlines between items */
+.opp:first-child { border-top: 0; padding-top: 0.2rem; }
+.opp:last-child { padding-bottom: 0; }
 .opp__title {
   font-family: $serif-display;
   font-size: 1.15rem;
@@ -714,9 +735,8 @@ a.venue-link:hover { color: var(--accent); }
 .opp__title a { color: var(--heading); }
 .opp__title a:hover { color: var(--accent); }
 .opp__lang {
-  display: inline-block;
+  display: inline;   /* inline, so the &nbsp; before it keeps it on the title's last line */
   vertical-align: 0.15em;
-  margin-left: 0.4rem;
   font-family: $sans-ui;
   font-size: 0.62rem;
   font-weight: 600;
@@ -751,7 +771,7 @@ a.venue-link:hover { color: var(--accent); }
   font-family: $sans-ui;
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-hover);   /* AA on --accent-soft */
   background: var(--accent-soft);
   border-radius: 999px;
   padding: 0.2em 0.7em;
@@ -815,14 +835,14 @@ a.venue-link:hover { color: var(--accent); }
 
 .page__taxonomy-item {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-hover);   /* AA on --accent-soft */
   border: 0;
   border-radius: 999px;
   padding: 2px 12px;
   font-size: 0.78rem;
   font-weight: 500;
 }
-.page__taxonomy-item:hover { background: var(--accent); color: #fff; }
+.page__taxonomy-item:hover { background: var(--accent); color: var(--on-accent); }
 
 pre {
   border-radius: 8px;
@@ -847,9 +867,11 @@ code {
   align-items: start;
 }
 
-.profile__side {
-  position: sticky;
-  top: calc(64px + 1.6rem);
+/* sticky only when the whole column fits on screen; a sticky column taller
+   than the viewport pins its top and hides the buttons until the very end */
+.profile__side { position: static; }
+@media (min-width: 1024px) and (min-height: 1300px) {
+  .profile__side { position: sticky; top: calc(64px + 1.6rem); }
 }
 
 .profile__photo {
@@ -864,6 +886,7 @@ code {
   margin: 1.2rem 0 0.25rem;
   line-height: 1.2;
 }
+.profile__name .nowrap { white-space: nowrap; }  /* never break the surname at its hyphen */
 .profile__role { font-size: 0.875rem; color: var(--muted); margin: 0; }
 
 .affil {
@@ -892,6 +915,7 @@ code {
 .affil__what a:hover { color: var(--accent); }
 
 .profile__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.profile__actions .button { flex: 1 1 100%; justify-content: center; }
 .profile__links {
   list-style: none;
   display: flex;
@@ -916,8 +940,8 @@ code {
   border: 1px solid transparent;
   transition: all 0.15s ease;
 }
-.button--solid { background: var(--accent); color: #fff; }
-.button--solid:hover { background: var(--accent-hover); color: #fff; }
+.button--solid { background: var(--accent); color: var(--on-accent); }
+.button--solid:hover { background: var(--accent-hover); color: var(--on-accent); }
 .button--ghost { border-color: var(--border); color: var(--heading); background: var(--surface); }
 .button--ghost:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -993,25 +1017,67 @@ code {
 .more:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-.two h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
+/* compact rows like .pubs: title, muted meta line, year on the right when present */
 .mini { list-style: none; margin: 0; padding: 0; }
 .mini li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0.1rem;
+  padding: 0.6rem 0;
   border-top: 1px solid var(--border);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 .mini li:last-child { border-bottom: 1px solid var(--border); }
-.mini span:last-child { color: var(--muted); font-size: 0.8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mini__title { grid-column: 1; font-size: 0.9rem; font-weight: 500; color: var(--heading); }
+a.mini__title { text-decoration: none; }
+a.mini__title:hover { color: var(--accent); }
+.mini__meta { grid-column: 1; font-size: 0.8rem; color: var(--muted); }
+.mini__year {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  padding-left: 1rem;   /* gap only when there is a year, so yearless rows keep the full width */
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 
 /* --- Responsive ---------------------------------------------------------- */
+/* Below the theme's $large the sidebar turns into a table row with a "Follow"
+   button that repeats the masthead name and the footer links: drop it. */
+@media (max-width: #{$large - 1px}) {
+  .sidebar { display: none; }
+}
+/* narrow sidebar column: a smaller role line and a little less right padding */
+@media (max-width: 1279px) {
+  .sidebar .author__role { font-size: 0.92rem; }
+}
+@media (min-width: $large) and (max-width: 1023px) {
+  .sidebar { padding-right: 0.4rem; }
+}
+
+/* below 1024px: compact header (round photo beside name and role), then the
+   reading column, then affiliations and buttons (the links row is dropped on
+   phones, where the footer with the same links follows directly) */
 @media (max-width: 1023px) {
-  .profile { grid-template-columns: 1fr; gap: 2.2rem; }
-  .profile__side { position: static; }
-  .profile__photo { max-width: 220px; }
+  .profile { grid-template-columns: 88px minmax(0, 1fr); column-gap: 1rem; row-gap: 0; }
+  .profile__side { display: contents; }
+  .profile__photo {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 88px;
+    max-width: none;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: 50%;
+  }
+  .profile__name { grid-column: 2; align-self: end; margin: 0 0 0.2rem; }
+  .profile__role { grid-column: 2; align-self: start; }
+  .profile__main { grid-column: 1 / -1; min-width: 0; margin-top: 2rem; }
+  .affil, .profile__actions, .profile__links { grid-column: 1 / -1; order: 1; }
+  .affil { margin-top: 2.4rem; }
   .lead { max-width: none; }
 }
 
@@ -1021,13 +1087,26 @@ code {
   .two { grid-template-columns: 1fr; }
   .timeline__row { grid-template-columns: 1fr; gap: 0.5rem; }
   .timeline__year { font-size: 0.7rem; font-family: $sans-ui; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-  .site-footer { grid-template-columns: 1fr auto; gap: 0.8rem; }
-  .site-footer__motto { display: none; }
-  .site-footer__role { display: none; }
-  .site-footer__id { overflow: visible; }
-  .site-footer__links { gap: 0.2rem 0.8rem; }
-  .site-footer__links li { font-size: 0.78rem; }
-  .practice-list--wide { grid-template-columns: 1fr; }
+  /* phones: the contact bar sits at the end of the page instead of covering it.
+     position: absolute is the theme's sticky-footer pattern: html is the
+     containing block and the theme JS reserves the footer's height as body
+     margin-bottom, so nothing overlaps and no blank band is left below it. */
+  body { padding-bottom: 0; }
+  .page__footer {
+    position: absolute;
+    margin-top: 2.5rem;
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .page__footer footer { padding: 1rem 1rem 1.2rem; }
+  .site-footer { grid-template-columns: 1fr; gap: 0.5rem; }
+  .site-footer__id { white-space: normal; }
+  .site-footer__motto { text-align: left; white-space: normal; }
+  .site-footer__links { justify-content: flex-start; flex-wrap: wrap; gap: 0 1.4rem; }
+  .site-footer__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .practice-list--wide { grid-template-columns: minmax(0, 1fr); }
+  .profile__links { display: none; }
 }
 
 /* --- Email card: shown instead of firing mailto: (see footer/custom.html) --- */
@@ -1057,7 +1136,7 @@ code {
   font-family: $sans-ui;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   border: 0;
   border-radius: 6px;

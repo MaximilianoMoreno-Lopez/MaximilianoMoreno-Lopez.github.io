@@ -13,9 +13,13 @@ Most of the time a problem set goes wrong it is not the economics. You understan
 
 A fraction *a/b* is *a* divided by *b*. Four operations, four rules:
 
-<div class="math-display">
-\[ \text{simplify:}\ \ \frac{6 \cdot 3}{6 \cdot 4} = \frac{3}{4} \qquad\quad \text{multiply:}\ \ \frac{a}{b}\cdot\frac{c}{d} = \frac{ac}{bd} \]
-\[ \text{divide:}\ \ \frac{a/b}{c/d} = \frac{a}{b}\cdot\frac{d}{c} = \frac{ad}{bc} \qquad\quad \text{add:}\ \ \frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd} \]
+<div class="math-display math-row">
+\[ \text{simplify:}\ \ \frac{6 \cdot 3}{6 \cdot 4} = \frac{3}{4} \]
+\[ \text{multiply:}\ \ \frac{a}{b}\cdot\frac{c}{d} = \frac{ac}{bd} \]
+</div>
+<div class="math-display math-row">
+\[ \text{divide:}\ \ \frac{a/b}{c/d} = \frac{a}{b}\cdot\frac{d}{c} = \frac{ad}{bc} \]
+\[ \text{add:}\ \ \frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd} \]
 </div>
 
 - **Simplifying** means dividing the top and the bottom by the same number. *18/24 = 3/4* because 6 divides both.
@@ -39,22 +43,27 @@ A whole number is a fraction with denominator 1, so *3 − 2/5 = 15/5 − 2/5 = 
 
 The rules are exactly the same. The letters just mean you cannot compute a number at the end.
 
-<div class="math-display">
-\[ \frac{1}{x} + \frac{1}{y} = \frac{y}{xy} + \frac{x}{xy} = \frac{x + y}{xy} \qquad\qquad \frac{x}{y}\cdot\frac{y^2}{x^3} = \frac{x y^2}{x^3 y} = \frac{y}{x^2} \]
+<div class="math-display math-row">
+\[ \frac{1}{x} + \frac{1}{y} = \frac{y}{xy} + \frac{x}{xy} = \frac{x + y}{xy} \]
+\[ \frac{x}{y}\cdot\frac{y^2}{x^3} = \frac{x y^2}{x^3 y} = \frac{y}{x^2} \]
 </div>
 
 **The one rule that causes most mistakes: cancel factors, never terms.** You can cancel something that multiplies the *whole* top and the *whole* bottom. You cannot cancel a piece of a sum.
 
-<div class="math-display">
-\[ \frac{3x + 6}{3} = \frac{3(x + 2)}{3} = x + 2 \qquad\text{but}\qquad \frac{x + 3}{x} \neq 3 \]
+<div class="math-display math-row">
+\[ \frac{3x + 6}{3} = \frac{3(x + 2)}{3} = x + 2 \]
+\[ \text{but} \]
+\[ \frac{x + 3}{x} \neq 3 \]
 </div>
 
 When in doubt, factor first. *(x² − 4)/(x − 2) = (x − 2)(x + 2)/(x − 2) = x + 2*: once the top is written as a product, the bracket *(x − 2)* is a factor and it cancels.
 
 **Splitting a fraction** works when the sum is on top, never when it is on the bottom:
 
-<div class="math-display">
-\[ \frac{a + b}{c} = \frac{a}{c} + \frac{b}{c} \qquad\text{but}\qquad \frac{c}{a + b} \neq \frac{c}{a} + \frac{c}{b} \]
+<div class="math-display math-row">
+\[ \frac{a + b}{c} = \frac{a}{c} + \frac{b}{c} \]
+\[ \text{but} \]
+\[ \frac{c}{a + b} \neq \frac{c}{a} + \frac{c}{b} \]
 </div>
 
 Check any rule you are unsure about with numbers. With *a = b = c = 1*, the left one gives *2 = 1 + 1*, true; the right one gives *1/2 = 2*, false.
@@ -65,40 +74,48 @@ Check any rule you are unsure about with numbers. With *a = b = c = 1*, the left
 
 | Rule | Example |
 |---|---|
-| *xᵃ · xᵇ = xᵃ⁺ᵇ* (same base, multiply: add exponents) | *x³ · x⁵ = x⁸* |
-| *xᵃ / xᵇ = xᵃ⁻ᵇ* (same base, divide: subtract) | *x⁷ / x³ = x⁴* |
-| *(xᵃ)ᵇ = xᵃᵇ* (power of a power: multiply) | *(x²)⁴ = x⁸* |
-| *(xy)ᵃ = xᵃyᵃ* (the power hits every factor) | *(2x³)² = 4x⁶* |
-| *x⁰ = 1* | *5⁰ = 1* |
-| *x⁻ᵃ = 1/xᵃ* (negative means "one over") | *2⁻³ = 1/8* |
-| *x^(1/n) = ⁿ√x* (fraction means root) | *16^(1/2) = 4*, *27^(1/3) = 3* |
-| *x^(m/n) = (ⁿ√x)ᵐ* (root first, then power) | *8^(2/3) = 2² = 4* |
+| *x<sup>a</sup> · x<sup>b</sup> = x<sup>a+b</sup>* (same base, multiply: add exponents) | *x<sup>3</sup> · x<sup>5</sup> = x<sup>8</sup>* |
+| *x<sup>a</sup> / x<sup>b</sup> = x<sup>a−b</sup>* (same base, divide: subtract) | *x<sup>7</sup> / x<sup>3</sup> = x<sup>4</sup>* |
+| *(x<sup>a</sup>)<sup>b</sup> = x<sup>ab</sup>* (power of a power: multiply) | *(x<sup>2</sup>)<sup>4</sup> = x<sup>8</sup>* |
+| *(xy)<sup>a</sup> = x<sup>a</sup>y<sup>a</sup>* (the power hits every factor) | *(2x<sup>3</sup>)<sup>2</sup> = 4x<sup>6</sup>* |
+| *x<sup>0</sup> = 1* | *5<sup>0</sup> = 1* |
+| *x<sup>−a</sup> = 1/x<sup>a</sup>* (negative means "one over") | *2<sup>−3</sup> = 1/8* |
+| *x<sup>1/n</sup> = ⁿ√x* (fraction means root) | *16<sup>1/2</sup> = 4*, *27<sup>1/3</sup> = 3* |
+| *x<sup>m/n</sup> = (ⁿ√x)<sup>m</sup>* (root first, then power) | *8<sup>2/3</sup> = 2<sup>2</sup> = 4* |
 
 Where the strange ones come from:
 
 - *x⁰ = 1* because *x²/x² = 1* and also *x²/x² = x²⁻² = x⁰*.
 - *x⁻¹ = 1/x* for the same reason: *x²/x³ = 1/x* and also *x²⁻³ = x⁻¹*. **A negative exponent does not make a number negative.** *2⁻³* is *1/8*, a positive number.
-- *x^(1/2) = √x* because *(x^(1/2))² = x¹ = x*, which is what a square root does.
+- *x<sup>1/2</sup> = √x* because *(x<sup>1/2</sup>)² = x¹ = x*, which is what a square root does.
 
 Negative exponents on a fraction flip it, and fractional exponents on a fraction act on the top and bottom separately:
 
-<div class="math-display">
-\[ \left(\frac{2}{3}\right)^{-1} = \frac{3}{2} \qquad\quad \left(\frac{1}{2}\right)^{-2} = 2^2 = 4 \qquad\quad \left(\frac{8}{27}\right)^{2/3} = \left(\frac{2}{3}\right)^{2} = \frac{4}{9} \qquad\quad 9^{-1/2} = \frac{1}{\sqrt 9} = \frac13 \]
+<div class="math-display math-row">
+\[ \left(\frac{2}{3}\right)^{-1} = \frac{3}{2} \]
+\[ \left(\frac{1}{2}\right)^{-2} = 2^2 = 4 \]
+</div>
+<div class="math-display math-row">
+\[ \left(\frac{8}{27}\right)^{2/3} = \left(\frac{2}{3}\right)^{2} = \frac{4}{9} \]
+\[ 9^{-1/2} = \frac{1}{\sqrt 9} = \frac13 \]
 </div>
 
-**There are no rules for sums.** *(x + y)² ≠ x² + y²* (try *x = y = 1*: *4 ≠ 2*), and *x^a + x^b* does not simplify. Similarly *2⁻¹ + 2⁻²* is just *1/2 + 1/4 = 3/4*: compute each power, then add.
+**There are no rules for sums.** *(x + y)² ≠ x² + y²* (try *x = y = 1*: *4 ≠ 2*), and *xᵃ + xᵇ* does not simplify. Similarly *2⁻¹ + 2⁻²* is just *1/2 + 1/4 = 3/4*: compute each power, then add.
 
 ## 4. Fractions and exponents together
 
 The two topics meet constantly, because a fraction can always be written as a power and the other way round. These four translations are worth knowing by heart:
 
-<div class="math-display">
-\[ \frac{1}{x} = x^{-1} \qquad \frac{3}{x^2} = 3x^{-2} \qquad \frac{1}{\sqrt x} = x^{-1/2} \qquad x\sqrt{x} = x^{3/2} \]
+<div class="math-display math-row">
+\[ \frac{1}{x} = x^{-1} \]
+\[ \frac{3}{x^2} = 3x^{-2} \]
+\[ \frac{1}{\sqrt x} = x^{-1/2} \]
+\[ x\sqrt{x} = x^{3/2} \]
 </div>
 
 Only what is in the denominator changes sign when it moves up. A number in front stays where it is: *3/x² = 3x⁻²*, and *1/(2x) = (1/2)x⁻¹*, not *2x⁻¹*.
 
-**Simplifying a ratio of powers** is where all of this comes together, and it is exactly what computing an MRS asks for. The rule is: numbers with numbers, *x* with *x*, *y* with *y*. For *U = x^(1/3) y^(2/3)*:
+**Simplifying a ratio of powers** is where all of this comes together, and it is exactly what computing an MRS asks for. The rule is: numbers with numbers, *x* with *x*, *y* with *y*. For *U = x<sup>1/3</sup> y<sup>2/3</sup>*:
 
 <div class="math-display">
 \[ MRS = \frac{U_x}{U_y} = \frac{\tfrac13\, x^{-2/3} y^{2/3}}{\tfrac23\, x^{1/3} y^{-1/3}} = \frac{1/3}{2/3}\cdot x^{-\frac23 - \frac13}\cdot y^{\frac23 + \frac13} = \frac12\, x^{-1} y = \frac{y}{2x} \]
@@ -112,16 +129,19 @@ The principle never changes: do the same thing to both sides until the unknown i
 
 **Fractions: clear them.** Multiply every term by the common denominator, or cross-multiply when there is one fraction on each side.
 
-<div class="math-display">
-\[ \frac{x}{3} + \frac{x}{6} = 5 \;\overset{\times 6}{\Longrightarrow}\; 2x + x = 30 \;\Longrightarrow\; x = 10 \qquad\qquad \frac{x - 1}{2} = \frac{x + 2}{5} \;\Longrightarrow\; 5(x - 1) = 2(x + 2) \;\Longrightarrow\; x = 3 \]
+<div class="math-display math-row">
+\[ \frac{x}{3} + \frac{x}{6} = 5 \;\overset{\times 6}{\Longrightarrow}\; 2x + x = 30 \;\Longrightarrow\; x = 10 \]
+\[ \frac{x - 1}{2} = \frac{x + 2}{5} \;\Longrightarrow\; 5(x - 1) = 2(x + 2) \;\Longrightarrow\; x = 3 \]
 </div>
 
 Keep the brackets when you cross-multiply: the whole numerator is multiplied, not just its first term.
 
 **Exponents: raise both sides to the reciprocal power.** The reciprocal of *1/2* is 2, of *2/3* is *3/2*, of *−1* is *−1*:
 
-<div class="math-display">
-\[ x^{1/2} = 6 \;\Longrightarrow\; x = 6^2 = 36 \qquad x^{2/3} = 9 \;\Longrightarrow\; x = 9^{3/2} = 27 \qquad x^{-1/2} = \frac15 \;\Longrightarrow\; x^{1/2} = 5 \;\Longrightarrow\; x = 25 \]
+<div class="math-display math-row">
+\[ x^{1/2} = 6 \;\Longrightarrow\; x = 6^2 = 36 \]
+\[ x^{2/3} = 9 \;\Longrightarrow\; x = 9^{3/2} = 27 \]
+\[ x^{-1/2} = \frac15 \;\Longrightarrow\; x^{1/2} = 5 \;\Longrightarrow\; x = 25 \]
 </div>
 
 If the unknown is in the exponent, as in *2ˣ = 32*, write both sides as powers of the same base (*2ˣ = 2⁵*, so *x = 5*) or take logs.
@@ -154,10 +174,10 @@ If the bottom is a sum, it cannot be split (section 2). Then use the quotient ru
 
 ## 7. Everything at once: a Cobb-Douglas demand
 
-A consumer with *U = x^(1/3) y^(2/3)*, income 60, and prices *p_x = 2*, *p_y = 4*. Each step below uses one of the sections above.
+A consumer with *U = x<sup>1/3</sup> y<sup>2/3</sup>*, income 60, and prices *p<sub>x</sub> = 2*, *p<sub>y</sub> = 4*. Each step below uses one of the sections above.
 
-1. **Marginal utilities** (power rule, section 6): *U_x = (1/3) x^(−2/3) y^(2/3)* and *U_y = (2/3) x^(1/3) y^(−1/3)*.
-2. **MRS** (ratio of powers, section 4): *U_x / U_y = y/(2x)*.
+1. **Marginal utilities** (power rule, section 6): *U<sub>x</sub> = (1/3) x<sup>−2/3</sup> y<sup>2/3</sup>* and *U<sub>y</sub> = (2/3) x<sup>1/3</sup> y<sup>−1/3</sup>*.
+2. **MRS** (ratio of powers, section 4): *U<sub>x</sub> / U<sub>y</sub> = y/(2x)*.
 3. **Tangency** (solving for *y* in terms of *x*, section 5):
 
 <div class="math-display">
@@ -166,7 +186,7 @@ A consumer with *U = x^(1/3) y^(2/3)*, income 60, and prices *p_x = 2*, *p_y = 4
 
 {:start="4"}
 4. **Budget** (substitute and solve): *2x + 4y = 60* with *y = x* gives *6x = 60*, so *x = 10* and *y = 10*.
-5. **Check**: spending on *x* is *2 · 10 = 20*, one third of income, which is the exponent on *x*. For any Cobb-Douglas *x^a y^(1−a)*, the consumer spends the share *a* of income on *x*.
+5. **Check**: spending on *x* is *2 · 10 = 20*, one third of income, which is the exponent on *x*. For any Cobb-Douglas *x<sup>a</sup> y<sup>1−a</sup>*, the consumer spends the share *a* of income on *x*.
 
 None of the steps is hard on its own. The difficulty is that five of them come in a row, and one slip anywhere breaks the answer. That is why the algebra is worth drilling separately.
 
@@ -178,7 +198,7 @@ None of the steps is hard on its own. The difficulty is that five of them come i
 4. Reading a negative exponent as a negative number: *2⁻³ = 1/8*, not *−8*.
 5. Moving the coefficient with the power: *1/(2x) = (1/2)x⁻¹*, not *2x⁻¹*.
 6. Distributing a power over a sum: *(x + y)²* is *x² + 2xy + y²*, not *x² + y²*.
-7. Getting "exponent minus one" wrong with fractions: the derivative of *x^(−1/2)* has exponent *−3/2*, not *1/2*.
+7. Getting "exponent minus one" wrong with fractions: the derivative of *x<sup>−1/2</sup>* has exponent *−3/2*, not *1/2*.
 8. Dropping brackets when you cross-multiply or subtract: *x/2 − (x − 1)/3 = (3x − 2x + 2)/6*. The minus applies to the whole numerator.
 
 ---
@@ -196,7 +216,10 @@ Six to check yourself. Then the three sheets, in order:
 <li class="practice-item"><span class="practice-n">1.</span>
 <div class="practice-q">Compute \( \dfrac{\frac12 + \frac13}{\frac14} \).</div>
 <details class="practice-sol"><summary>Solution</summary><div class="practice-a tex2jax_ignore">
-\[ \frac12 + \frac13 = \frac36 + \frac26 = \frac56, \qquad \frac{5/6}{1/4} = \frac56 \cdot 4 = \frac{20}{6} = \frac{10}{3} \]
+<div class="math-row">
+\[ \frac12 + \frac13 = \frac36 + \frac26 = \frac56 \]
+\[ \frac{5/6}{1/4} = \frac56 \cdot 4 = \frac{20}{6} = \frac{10}{3} \]
+</div>
 <p>Top first, as a single fraction, then divide by flipping.</p>
 </div></details></li>
 <li class="practice-item"><span class="practice-n">2.</span>
@@ -208,13 +231,19 @@ Six to check yourself. Then the three sheets, in order:
 <li class="practice-item"><span class="practice-n">3.</span>
 <div class="practice-q">Compute \( 32^{-2/5} \) and \( \left(\tfrac{8}{27}\right)^{2/3} \) without a calculator.</div>
 <details class="practice-sol"><summary>Solution</summary><div class="practice-a tex2jax_ignore">
-\[ 32^{-2/5} = \frac{1}{\left(32^{1/5}\right)^2} = \frac{1}{2^2} = \frac14, \qquad \left(\frac{8}{27}\right)^{2/3} = \left(\frac{8^{1/3}}{27^{1/3}}\right)^2 = \left(\frac23\right)^2 = \frac49 \]
+<div class="math-row">
+\[ 32^{-2/5} = \frac{1}{\left(32^{1/5}\right)^2} = \frac{1}{2^2} = \frac14 \]
+\[ \left(\frac{8}{27}\right)^{2/3} = \left(\frac{8^{1/3}}{27^{1/3}}\right)^2 = \left(\frac23\right)^2 = \frac49 \]
+</div>
 <p>Minus sign: one over. Denominator of the exponent: which root. Numerator: which power. Root first keeps the numbers small.</p>
 </div></details></li>
 <li class="practice-item"><span class="practice-n">4.</span>
 <div class="practice-q">Write \( \dfrac{x^2 y^5}{x^4 y^2} \) with positive exponents, and \( \dfrac{\sqrt[3]{x^2}}{x} \) as a single power of \( x \).</div>
 <details class="practice-sol"><summary>Solution</summary><div class="practice-a tex2jax_ignore">
-\[ \frac{x^2 y^5}{x^4 y^2} = x^{2-4}\, y^{5-2} = x^{-2} y^3 = \frac{y^3}{x^2}, \qquad \frac{x^{2/3}}{x^{1}} = x^{\frac23 - 1} = x^{-1/3} \]
+<div class="math-row">
+\[ \frac{x^2 y^5}{x^4 y^2} = x^{2-4}\, y^{5-2} = x^{-2} y^3 = \frac{y^3}{x^2} \]
+\[ \frac{x^{2/3}}{x^{1}} = x^{\frac23 - 1} = x^{-1/3} \]
+</div>
 </div></details></li>
 <li class="practice-item"><span class="practice-n">5.</span>
 <div class="practice-q">Solve \( \tfrac12\, x^{-1/2} = \tfrac14 \) for \( x > 0 \).</div>
@@ -235,6 +264,6 @@ Six to check yourself. Then the three sheets, in order:
 
 {% include practice-reveal.html %}
 
-Once these feel comfortable, the next step is the [derivatives refresher](/resources/derivatives/) and then the [maths companion for Intermediate Micro](/resources/micro-maths/).
+Once these feel comfortable, the next step is the [derivatives refresher](/resources/derivatives/) and then the [maths companion for Intermediate Micro](/resources/micro-maths/). All notes and practice sheets are on the [resources page](/resources/).
 
 Found a mistake, or want another topic here? [Email me](mailto:maximiliano.moreno-lopez@psemail.eu).

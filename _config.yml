@@ -23,12 +23,12 @@ author:
   linkedin         : "maximiliano-moreno-l%C3%B3pez-854101175/"
 
 publication_category:
-  conferences:
-    title: 'Policy Reports & Conference Papers'
-  manuscripts:
-    title: 'Journal Articles'
   working_papers:
     title: 'Work in Progress'
+  conferences:
+    title: 'Policy Reports'
+  manuscripts:
+    title: 'Journal Articles'
 
 teaser                   :
 breadcrumbs              : false
@@ -77,6 +77,19 @@ exclude:
   - README
   - tmp
   - vendor
+  # repo-internal notes and tooling
+  - CLAUDE.md
+  - CONTRIBUTING.md
+  - README.md
+  - tools
+  - scripts
+  - markdown_generator
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - talkmap_out.ipynb
+  - docker-compose.yaml
+  - _config_docker.yml
 
 keep_files:
   - .git
@@ -103,7 +116,7 @@ kramdown:
 
 collections:
   teaching:
-    output: true
+    output: false
     permalink: /:collection/:path/
   publications:
     output: true
@@ -123,8 +136,8 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
-      comments: true
-      share: true
+      comments: false
+      share: false
       related: true
   - scope:
       path: ""
@@ -132,37 +145,40 @@ defaults:
     values:
       layout: single
       author_profile: true
+      share: false
+      comments: false
   - scope:
       path: ""
       type: teaching
     values:
       layout: single
       author_profile: true
-      share: true
-      comments: true
+      share: false
+      comments: false
   - scope:
       path: ""
       type: publications
     values:
       layout: single
       author_profile: true
-      share: true
-      comments: true
+      share: false
+      comments: false
   - scope:
       path: ""
       type: portfolio
     values:
       layout: single
       author_profile: true
-      share: true
-      comment: true
+      share: false
+      comments: false
   - scope:
       path: ""
       type: talks
     values:
       layout: talk
       author_profile: true
-      share: true
+      share: false
+      comments: false
 
 sass:
   sass_dir: _sass

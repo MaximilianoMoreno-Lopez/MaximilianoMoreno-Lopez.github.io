@@ -63,10 +63,10 @@ citation: 'Author (Year). Title. Venue.'
 ---
 ```
 
-Categories map to display groups defined in `_config.yml`:
+Categories map to display groups defined in `_config.yml`, shown on `/publications/` in this order:
+- `working_papers` → Work in Progress
+- `conferences` → Policy Reports
 - `manuscripts` → Journal Articles
-- `working_papers` → Working Papers & Work in Progress
-- `conferences` → Policy Reports & Conference Papers
 
 ---
 
@@ -87,7 +87,7 @@ location: "City, Country"
 ---
 ```
 
-`/teaching/` groups courses by the year of `date`, so a course taught in several years gets **one file per year** (e.g. `2025-sciencespo-mathematics.md` and `2026-sciencespo-mathematics.md`, with distinct permalinks). The optional `since: "YYYY"` field still renders a range next to a title but is no longer the preferred way.
+`/teaching/` groups courses by the year of `date`, so a course taught in several years gets **one file per year** (e.g. `2025-sciencespo-mathematics.md` and `2026-sciencespo-mathematics.md`, with distinct permalinks). The optional `since: "YYYY"` field still renders a range next to a title but is no longer the preferred way. The collection has `output: false`: courses appear on `/teaching/` and the CV only, with no page per course.
 
 ---
 
@@ -127,15 +127,15 @@ The handout itself is a normal page in `_pages/` (e.g. `_pages/resource-derivati
 
 **Practice sheets are generated, not hand-written.** `_pages/resource-derivatives-warmup.html`,
 `resource-derivatives-100.html` and `resource-derivatives-second.html` are produced by
-`tools/gen_practice.py`, which holds the exercise lists and computes every solution with sympy. `_pages/resource-lagrange-practice.html` comes from `tools/gen_lagrange.py` and `_pages/resource-partial-derivatives-practice.html` from `tools/gen_partials.py`, where statements and worked solutions are hand-written and every numeric answer is re-derived with sympy before the page is written. The three fractions-and-exponents sheets (`resource-fractions-exponents-starter|intermediate|upper.html`, under the note `resource-fractions-exponents.md`) come from `tools/gen_algebra.py`: each exercise carries its worked steps as LaTeX plus a sympy expression per step, and the script refuses to write anything unless every step equals the question (calculations), has the same solution set (equations) or equals f / f' (derivatives). Those sheets use `ol.practice-list--wide` (wider cards for the step chains), `.practice-instruction`, `.practice-var` and `.practice-tip`.
+`tools/gen_practice.py`, which holds the exercise lists and computes every solution with sympy. `_pages/resource-lagrange-practice.html` comes from `tools/gen_lagrange.py` and `_pages/resource-partial-derivatives-practice.html` from `tools/gen_partials.py`, where statements and worked solutions are hand-written and every numeric answer is re-derived with sympy before the page is written. The three fractions-and-exponents sheets (`resource-fractions-exponents-starter|intermediate|upper.html`, under the note `resource-fractions-exponents.md`) come from `tools/gen_algebra.py`: each exercise carries its worked steps as LaTeX plus a sympy expression per step, and the script refuses to write anything unless every step equals the question (calculations), has the same solution set (equations) or equals f / f' (derivatives). Each solution shows one step per line (`<br>` between steps), so a long chain never runs past its card. Those sheets use `ol.practice-list--wide` (wider cards for the step chains), `.practice-instruction`, `.practice-var` and `.practice-tip`. In `gen_practice.py` the second-derivatives sheet (`resource-derivatives-second.html`) also uses `practice-list--wide`, because its answers are long.
 To add or fix an exercise, edit the list in that script and re-run it (`pip install sympy && python tools/gen_practice.py`);
 do not edit the generated HTML. Each exercise renders as a card with the solution behind a `<details>` toggle,
 typeset by MathJax only when opened (`tex2jax_ignore` keeps it out of the initial pass, since MathJax
-mis-measures hidden content). The same reveal script lives in `_includes/practice-reveal.html` for the short practice blocks inside the handouts (`_pages/resource-derivatives.md`, `resource-lagrange.md`): a `div.practice#practice` with `ol.practice-list--long`, one `details.practice-sol` per item, then `{% include practice-reveal.html %}`.
+mis-measures hidden content). The same reveal script lives in `_includes/practice-reveal.html` for the short practice blocks inside the handouts (`_pages/resource-derivatives.md`, `resource-lagrange.md`): a `div.practice#practice` with `ol.practice-list--long`, one `details.practice-sol` per item, then `{% include practice-reveal.html %}`. The script wires up every `div.practice` on the page and finds them by class, not by id: kramdown also gives the handouts' `## Practice` heading `id="practice"`, so `getElementById` would return the heading and no solution would ever be typeset.
 
 `/resources/` groups entries under a heading per course. The section order is the `course_order` list at the top of `_pages/resources.html` (`"Microeconomics,Mathematics,Economics"`; `_pages/resource-micro-maths.md` is the Tutorial 1 companion for the Sciences Po micro course and the page to send students who ask for maths help); a course with no entries is skipped, and anything whose `course` is not on that list lands under **Other**.
 
-**Maths on content pages:** MathJax 3 is loaded in `_includes/footer/custom.html`, but kramdown turns `$$...$$` into `<script type="math/tex">`, which MathJax 3 no longer reads — the formula silently disappears. Write display maths as a raw HTML block instead:
+**Maths on content pages:** MathJax 3 is loaded in `_includes/footer/custom.html`, only on pages under `/resources/` or with `mathjax: true` in their frontmatter, but kramdown turns `$$...$$` into `<script type="math/tex">`, which MathJax 3 no longer reads — the formula silently disappears. Write display maths as a raw HTML block instead:
 
 ```html
 <div class="math-display">
@@ -143,7 +143,11 @@ mis-measures hidden content). The same reveal script lives in `_includes/practic
 </div>
 ```
 
+Several independent formulas side by side go in one `<div class="math-display math-row">` with one `\[ ... \]` each: they wrap onto the next line instead of being clipped. Keep a row to two or three formulas so none is left alone on the second line, and split a long `A \Longrightarrow B` into two displays in a `.math-row` rather than one wide `\[ \]`.
+
 Keep inline maths as plain Unicode text (*f′(x)*, *x²*, *∂U/∂x*).
+
+**Search descriptions:** `_includes/seo.html` takes `page.description`, then the matching entry's `description` in `_data/resources.yml` (by `url`), then `page.excerpt`, then `site.description`. A resource page listed in `resources.yml` needs no `description:` of its own.
 
 ---
 
@@ -196,7 +200,7 @@ Look: warm charcoal text and headings (nothing blue, he rejected navy), terracot
 
 **`_sass/_custom.scss`** is the only stylesheet to edit. It references tokens only, so dark mode needs no overrides there: do not add `html[data-theme="dark"]` blocks or `!important`. Sections in order: base, `.eyebrow` / `.pill` utilities, one 1200px rail, masthead, footer, sidebar, page content, listings, resources, practice sheets, buttons, home, responsive. Fonts load once in `_includes/head/custom.html` (not via `@import` in Sass).
 
-**Home page** is `_pages/home.html` with `layout: home` (`_layouts/home.html`, no theme sidebar). Layout: a sticky profile column on the left (photo, name, four linked affiliations under small-caps labels, two buttons, contact links) and a reading column on the right (lead paragraph, research description with supervisors linked, four most recent publications via Liquid, teaching + resources mini lists, "Beyond research" with the Estrellas del Sur quote last). Update the affiliations list in the aside when a role changes.
+**Home page** is `_pages/home.html` with `layout: home` (`_layouts/home.html`, no theme sidebar). Layout: a sticky profile column on the left (photo, name, four linked affiliations under small-caps labels, two buttons, contact links) and a reading column on the right (lead paragraph, research description with supervisors linked, four most recent publications via Liquid, teaching + resources mini lists, "Beyond research" with the Estrellas del Sur quote last). The affiliations live in `_data/affiliations.yml` (label, name, url, what), shared with the inner-page sidebar (`_includes/author-profile.html`, which shows label and name only, under a role line and above the contact links); edit that file when a role changes.
 
 Reusable classes: `.eyebrow` (small-caps section label; `h2.teaching-level` is styled the same), `.pill` (outlined tag, used for PDF / Slides / BibTeX links), `.button--solid|ghost` (home CTAs), `.more` (text link that closes a list).
 
@@ -248,6 +252,7 @@ npm run build:js
 
 - All content files use YAML frontmatter delimited by `---`.
 - Archive and CV pages auto-populate via Liquid loops — no manual listing needed.
-- The `files/` directory holds downloadable assets (PDF CV, papers). Reference them as `/files/filename.pdf`.
+- The `files/` directory holds downloadable assets (PDF CV, papers). Reference them as `/files/filename.pdf`. The theme's sample files (paper1-3.pdf, slides1-3.pdf, bibtex1.bib) have been removed, as have the template pages `/talkmap.html`, `/cv-json/` and `/terms/`.
+- The theme's empty or stub pages (`talks`, `year-archive`, `category-archive`, `tag-archive`, `collection-archive`, `page-archive`, `sitemap.md`) carry `sitemap: false` so they stay out of sitemap.xml. Remove that line from `_pages/talks.html` once real talks are published.
 - Images for content go in `images/`. Reference as `/images/filename.jpg`.
 - The `_data/` directory holds structured data (navigation, author info overrides).

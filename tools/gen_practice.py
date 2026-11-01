@@ -267,6 +267,7 @@ PAGES = {
         permalink="/resources/derivatives-warmup/",
         intro="Twenty-four exercises straight from the definition or from the basic rules. Constants, polynomials, "
               "two quotients and a run of square roots. Start here if the rules are still new.",
+        list_class="practice-list",
     ),
     "B": dict(
         fname="resource-derivatives-100.html",
@@ -275,6 +276,7 @@ PAGES = {
         intro="One hundred functions to differentiate, built out of powers, roots, logs, exponentials, "
               "products and quotients. Almost none of them need the chain rule, so this is the sheet "
               "for drilling the product and quotient rules until they are automatic.",
+        list_class="practice-list",
     ),
     "C": dict(
         fname="resource-derivatives-second.html",
@@ -283,6 +285,8 @@ PAGES = {
         intro="Harder than the other two sheets: chain rule throughout, and the second half asks for "
               "the second derivative. Compute the first derivative for 1 to 10 and the second "
               "derivative for 11 to 20, without a calculator.",
+        # long answers: wider cards (two columns on desktop)
+        list_class="practice-list practice-list--wide",
     ),
 }
 
@@ -307,41 +311,20 @@ permalink: %(permalink)s
 
 TAIL = """</div>
 
-<script>
-(function () {
-  var root = document.getElementById('practice');
-  if (!root) { return; }
-  function typeset(el) {
-    el.querySelectorAll('.tex2jax_ignore').forEach(function (n) { n.classList.remove('tex2jax_ignore'); });
-    if (window.MathJax && window.MathJax.typesetPromise) { window.MathJax.typesetPromise([el]); }
-  }
-  root.querySelectorAll('details.practice-sol').forEach(function (d) {
-    d.addEventListener('toggle', function () {
-      if (d.open && !d.dataset.done) { d.dataset.done = '1'; typeset(d); }
-    });
-  });
-  root.querySelectorAll('.practice-btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var open = b.dataset.all === 'open';
-      root.querySelectorAll('details.practice-sol').forEach(function (d) { d.dataset.done = '1'; d.open = open; });
-      if (open) { typeset(root); }
-    });
-  });
-})();
-</script>
+{% include practice-reveal.html %}
 """
 
 def write_page(key, rows, outdir):
     meta = PAGES[key]
-    parts = [HEAD % meta, "  {% raw %}\n", '  <ol class="practice-list">\n']
+    parts = [HEAD % meta, "  {% raw %}\n", '  <ol class="%s">\n' % meta["list_class"]]
     for i, q, a in rows:
         a = OVERRIDE.get((key, i), a)
         parts.append(
             '    <li class="practice-item">\n'
             '      <span class="practice-n">%d.</span>\n'
-            '      <div class="practice-q">\\( %s \\)</div>\n'
+            '      <div class="practice-q">\\( \\displaystyle %s \\)</div>\n'
             '      <details class="practice-sol"><summary>Solution</summary>\n'
-            '        <div class="practice-a tex2jax_ignore">\\( %s \\)</div>\n'
+            '        <div class="practice-a tex2jax_ignore">\\( \\displaystyle %s \\)</div>\n'
             '      </details>\n'
             '    </li>\n' % (i, q, a))
     parts.append('  </ol>\n  {% endraw %}\n')

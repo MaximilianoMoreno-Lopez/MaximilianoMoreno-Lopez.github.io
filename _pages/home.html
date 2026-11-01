@@ -16,30 +16,17 @@ redirect_from:
 
   <aside class="profile__side">
     <img class="profile__photo" src="{{ base_path }}/images/maxi-hero.jpg" alt="Maximiliano Moreno-López" width="960" height="1200" fetchpriority="high">
-    <h1 class="profile__name">Maximiliano Moreno-López</h1>
+    <h1 class="profile__name">Maximiliano <span class="nowrap">Moreno-López</span></h1>
     <p class="profile__role">PhD candidate in Economics · Paris</p>
 
     <ul class="affil">
+      {% for a in site.data.affiliations %}
       <li>
-        <span class="eyebrow">Studying at</span>
-        <a href="https://www.parisschoolofeconomics.eu/en/">Paris School of Economics</a>
-        <span class="affil__what">PhD with <a href="https://www.pantheonsorbonne.fr">Université Paris 1 Panthéon-Sorbonne</a>, 2024 to 2028</span>
+        <span class="eyebrow">{{ a.label }}</span>
+        <a href="{{ a.url }}">{{ a.name }}</a>
+        {% if a.what %}<span class="affil__what">{{ a.what }}</span>{% endif %}
       </li>
-      <li>
-        <span class="eyebrow">Teaching at</span>
-        <a href="https://www.sciencespo.fr">Sciences Po Paris</a>
-        <span class="affil__what">Lecturer in Mathematics and Microeconomics</span>
-      </li>
-      <li>
-        <span class="eyebrow">Fellow at</span>
-        <a href="https://www.ecologie.gouv.fr/">Ministère de la Transition Écologique</a>
-        <span class="affil__what">Climate policy simulations at the CGDD</span>
-      </li>
-      <li>
-        <span class="eyebrow">Funded by</span>
-        <a href="https://www.fundacionareces.es/">Fundación Ramón Areces</a>
-        <span class="affil__what">Predoctoral fellowship</span>
-      </li>
+      {% endfor %}
     </ul>
 
     <div class="profile__actions">
@@ -54,20 +41,20 @@ redirect_from:
     </ul>
   </aside>
 
-  <main class="profile__main">
+  <div class="profile__main">
 
     <section>
       <p class="lead">I'm Maximiliano, a PhD candidate at the <a href="https://www.parisschoolofeconomics.eu/en/">Paris School of Economics</a> and a PhD Fellow at the <a href="https://www.ecologie.gouv.fr/">French Ministry for the Ecological Transition</a>. I study who pays for the climate transition, and how to make it fair.</p>
       <div class="prose">
         <p>My research looks at the distributional effects of climate and energy policy: how measures like the EU Emissions Trading System for buildings and transport (ETS2) reach households across incomes and regions, using microsimulation and general-equilibrium models. I am currently building a map of environmental inequality in France from micro-level data, tracking how exposure to climate shocks and energy costs varies by income and geography.</p>
-        <p>I work under the supervision of <a href="https://lucaschancel.com/en/">Lucas Chancel</a>, <a href="https://www.parisschoolofeconomics.eu/personnes/katheline-schubert/">Katheline Schubert</a> and <a href="https://www.parisschoolofeconomics.eu/personnes/mouez-fodha/">Mouez Fodha</a>. Before the PhD I was an economist at the <a href="https://www.bde.es/wbe/en/">Bank of Spain</a>, on policy simulations and inflation forecasting, and advised the Spanish Economic and Social Council on labour-market policy.</p>
+        <p>I work under the supervision of <a href="https://lucaschancel.com/en/">Lucas Chancel</a>, <a href="https://www.parisschoolofeconomics.eu/personnes/katheline-schubert/">Katheline Schubert</a> and <a href="https://www.parisschoolofeconomics.eu/personnes/mouez-fodha/">Mouez Fodha</a>. I was previously an economist at the <a href="https://www.bde.es/wbe/en/">Banco de España</a>, working on policy simulations and inflation forecasting, and before that advised the Spanish Economic and Social Council on labour-market policy.</p>
         <p>I am also the founder and president of <a href="https://estrellasdelsur.eu/">Estrellas del Sur</a>, a non-profit (NGO) in Córdoba that since 2020 has run Erasmus+ projects, mentoring and scholarship support for young people from disadvantaged backgrounds, opening routes to education and <a href="{{ base_path }}/opportunities/">opportunities abroad</a>.</p>
         <p class="quote">Because where you're born shouldn't determine how far you go.</p>
       </div>
     </section>
 
     <section>
-      <span class="eyebrow">Recent research</span>
+      <h2 class="eyebrow">Recent research</h2>
       <ul class="pubs">
         {% for p in pubs limit: 4 %}
           <li>
@@ -82,26 +69,43 @@ redirect_from:
 
     <section class="two">
       <div>
-        <h2>Teaching</h2>
+        <h2 class="eyebrow">Teaching</h2>
         <ul class="mini">
-          {% for c in courses limit: 3 %}
-            {% assign y = c.date | date: "%Y" %}
-            {% if c.since and c.since != y %}{% assign y = c.since | append: "–" | append: y %}{% endif %}
-            <li><span>{{ c.title }}</span><span>{{ y }}</span></li>
+          {% comment %} One row per course: repeated runs (same title and venue) merge into a year range. {% endcomment %}
+          {% assign seen = "" %}{% assign n = 0 %}
+          {% for c in courses %}
+            {% assign key = "|" | append: c.title | append: "@" | append: c.venue | append: "|" %}
+            {% if seen contains key %}{% continue %}{% endif %}
+            {% assign seen = seen | append: key %}
+            {% assign runs = site.teaching | where: "title", c.title | where: "venue", c.venue | sort: "date" %}
+            {% assign y0 = runs.first.date | date: "%Y" %}{% assign y = c.date | date: "%Y" %}
+            {% if c.since %}{% assign y0 = c.since | append: "" %}{% endif %}
+            {% if y0 != y %}{% assign y = y0 | append: "–" | append: y %}{% endif %}
+            <li>
+              <span class="mini__title">{{ c.title }}</span>
+              <span class="mini__meta">{{ c.venue }}</span>
+              <span class="mini__year">{{ y }}</span>
+            </li>
+            {% assign n = n | plus: 1 %}{% if n >= 3 %}{% break %}{% endif %}
           {% endfor %}
         </ul>
         <a class="more" href="{{ base_path }}/teaching/">All courses</a>
       </div>
       <div>
-        <h2>Resources for students</h2>
+        <h2 class="eyebrow">Resources for students</h2>
         <ul class="mini">
           {% for r in site.data.resources %}
-            {% unless r.parent %}<li><span>{{ r.title }}</span><span>{{ r.course }}</span></li>{% endunless %}
+            {% if r.parent %}{% continue %}{% endif %}
+            {% if r.url contains "://" %}{% assign href = r.url %}{% else %}{% assign href = r.url | prepend: base_path %}{% endif %}
+            <li>
+              <a class="mini__title" href="{{ href }}">{{ r.title }}</a>
+              <span class="mini__meta">{{ r.course }}</span>
+            </li>
           {% endfor %}
         </ul>
         <a class="more" href="{{ base_path }}/resources/">All resources</a>
       </div>
     </section>
 
-  </main>
+  </div>
 </div>

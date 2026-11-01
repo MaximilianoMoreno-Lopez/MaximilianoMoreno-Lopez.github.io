@@ -1,0 +1,25 @@
+# Affiliations shown in the home page aside (label, name, what) and in the
+# inner-page sidebar (label and name only). Edit here when a role changes.
+#   label: small-caps eyebrow above the name
+#   name:  institution, linked to url
+#   what:  one line under the name, home page only (HTML allowed)
+
+- label: "Studying at"
+  name: "Paris School of Economics"
+  url: "https://www.parisschoolofeconomics.eu/en/"
+  what: 'PhD with <a href="https://www.pantheonsorbonne.fr">Université Paris 1 Panthéon-Sorbonne</a>, 2024 to 2028'
+
+- label: "Teaching at"
+  name: "Sciences Po Paris"
+  url: "https://www.sciencespo.fr"
+  what: "Lecturer in Mathematics and Economics"
+
+- label: "Fellow at"
+  name: "Ministère de la Transition Écologique"
+  url: "https://www.ecologie.gouv.fr/"
+  what: "Climate policy simulations at the CGDD"
+
+- label: "Funded by"
+  name: "Fundación Ramón Areces"
+  url: "https://www.fundacionareces.es/"
+  what: "PhD fellowship, 2024 to 2028"

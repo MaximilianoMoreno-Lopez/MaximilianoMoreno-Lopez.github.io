@@ -37,10 +37,10 @@ Write the Lagrangian:
 
 Then set all three partial derivatives to zero:
 
-<div class="math-display">
-\[ \frac{\partial \mathcal{L}}{\partial x} = f_x - \lambda g_x = 0, \qquad
-   \frac{\partial \mathcal{L}}{\partial y} = f_y - \lambda g_y = 0, \qquad
-   \frac{\partial \mathcal{L}}{\partial \lambda} = c - g(x,y) = 0 \]
+<div class="math-display math-row">
+\[ \frac{\partial \mathcal{L}}{\partial x} = f_x - \lambda g_x = 0 \]
+\[ \frac{\partial \mathcal{L}}{\partial y} = f_y - \lambda g_y = 0 \]
+\[ \frac{\partial \mathcal{L}}{\partial \lambda} = c - g(x,y) = 0 \]
 </div>
 
 The third condition is just the constraint, which is why you never have to remember it separately. Dividing the first condition by the second one kills *λ* and leaves the tangency condition:
@@ -53,7 +53,7 @@ Two equations, tangency and the constraint, and two unknowns. Solve.
 
 ## 4. Worked example: the consumer problem
 
-Maximise *U(x, y) = xᵃ y¹⁻ᵃ* subject to *pₓx + p_y y = m*, with *0 < a < 1*.
+Maximise *U(x, y) = xᵃ y¹⁻ᵃ* subject to *p<sub>x</sub>x + p<sub>y</sub>y = m*, with *0 < a < 1*.
 
 <div class="math-display">
 \[ \mathcal{L} = x^{a} y^{1-a} - \lambda \big( p_x x + p_y y - m \big) \]
@@ -61,8 +61,9 @@ Maximise *U(x, y) = xᵃ y¹⁻ᵃ* subject to *pₓx + p_y y = m*, with *0 < a 
 
 The first-order conditions in *x* and *y*:
 
-<div class="math-display">
-\[ a\, x^{a-1} y^{1-a} = \lambda p_x, \qquad (1-a)\, x^{a} y^{-a} = \lambda p_y \]
+<div class="math-display math-row">
+\[ a\, x^{a-1} y^{1-a} = \lambda p_x \]
+\[ (1-a)\, x^{a} y^{-a} = \lambda p_y \]
 </div>
 
 Divide the first by the second:
@@ -71,10 +72,11 @@ Divide the first by the second:
 \[ \frac{a\,y}{(1-a)\,x} \;=\; \frac{p_x}{p_y} \]
 </div>
 
-The left-hand side is the marginal rate of substitution, so tangency says MRS equals the price ratio: the rate at which you are willing to trade *y* for *x* equals the rate at which the market lets you. Rearranging gives *p_y y = ((1−a)/a)·pₓx*, and substituting that into the budget constraint:
+The left-hand side is the marginal rate of substitution, so tangency says MRS equals the price ratio: the rate at which you are willing to trade *y* for *x* equals the rate at which the market lets you. Rearranging gives *p<sub>y</sub>y = ((1−a)/a)·p<sub>x</sub>x*, and substituting that into the budget constraint:
 
-<div class="math-display">
-\[ x^* = \frac{a\,m}{p_x}, \qquad y^* = \frac{(1-a)\,m}{p_y} \]
+<div class="math-display math-row">
+\[ x^* = \frac{a\,m}{p_x} \]
+\[ y^* = \frac{(1-a)\,m}{p_y} \]
 </div>
 
 With Cobb-Douglas preferences the consumer spends a fixed share *a* of income on *x*, whatever the prices are. That is a strong prediction, and it is why this utility function turns up in every problem set.
@@ -101,8 +103,10 @@ So here *λ* is the marginal utility of income: one more euro of budget buys *λ
 
 Budgets are usually "no more than", not "exactly". For *max f(x)* subject to *g(x) ≤ c*, the Karush-Kuhn-Tucker conditions add two requirements to the same first-order conditions:
 
-<div class="math-display">
-\[ \lambda \ge 0, \qquad g(x) \le c, \qquad \lambda \big( g(x) - c \big) = 0 \]
+<div class="math-display math-row">
+\[ \lambda \ge 0 \]
+\[ g(x) \le c \]
+\[ \lambda \big( g(x) - c \big) = 0 \]
 </div>
 
 The last line is complementary slackness, and it says that one of two things must hold. Either the constraint binds, *g(x) = c*, and the multiplier is positive. Or the constraint is slack and *λ = 0*, in which case the constraint was irrelevant and you could have ignored it. A constraint that does not bind has no shadow price.
@@ -116,7 +120,7 @@ In practice: guess which constraints bind, solve, then check that your solution 
 3. Stopping at the tangency condition. MRS equal to the price ratio is only half the answer: it is a ratio, not a quantity. You still need the constraint to pin down levels.
 4. Assuming an interior solution. With perfect substitutes, or when one good is far too expensive, tangency has no valid solution and the optimum sits at a corner.
 5. Treating a critical point as a maximum. First-order conditions only produce candidates. You need a concave objective and a convex feasible set, or a second-order check.
-6. Rescaling the constraint and expecting *λ* to survive. Writing the budget as *2pₓx + 2p_y y = 2m* halves *λ*, because the shadow price is defined per unit of the constraint as you wrote it.
+6. Rescaling the constraint and expecting *λ* to survive. Writing the budget as *2p<sub>x</sub>x + 2p<sub>y</sub>y = 2m* halves *λ*, because the shadow price is defined per unit of the constraint as you wrote it.
 
 ---
 
@@ -129,38 +133,66 @@ Set each one up before opening the solution. Convention: *ℒ = f − λ(g − c
 <li class="practice-item"><span class="practice-n">1.</span>
 <div class="practice-q">Maximise \( f(x, y) = xy \) subject to \( x + y = 10 \). Find \( x^*, y^* \) and \( \lambda \), then redo it with \( x + y = 11 \) and check that the change in the optimal value is close to \( \lambda \).</div>
 <details class="practice-sol"><summary>Solution</summary><div class="practice-a tex2jax_ignore">
-\[ y = \lambda, \qquad x = \lambda, \qquad x + y = 10 \quad\Longrightarrow\quad x^* = y^* = 5, \quad \lambda^* = 5, \quad f^* = 25 \]
+\[ y = \lambda, \qquad x = \lambda, \qquad x + y = 10 \]
+\[ \Longrightarrow\quad x^* = y^* = 5, \quad \lambda^* = 5, \quad f^* = 25 \]
 <p>With \( x + y = 11 \): \( x^* = y^* = 5.5 \) and \( f^* = 30.25 \). The value rose by \( 5.25 \), close to \( \lambda = 5 \). The multiplier is a derivative, so it is exact only for an infinitesimal change; here \( V(c) = c^2/4 \) and \( V'(10) = 5 \) exactly.</p>
 </div></details></li>
 <li class="practice-item"><span class="practice-n">2.</span>
 <div class="practice-q">Minimise \( x^2 + y^2 \) subject to \( x + 2y = 5 \). Interpret \( \lambda \).</div>
 <details class="practice-sol"><summary>Solution</summary><div class="practice-a tex2jax_ignore">
-\[ 2x = \lambda, \qquad 2y = 2\lambda, \qquad x + 2y = 5 \]
+<div class="math-row">
+\[ 2x = \lambda \]
+\[ 2y = 2\lambda \]
+\[ x + 2y = 5 \]
+</div>
 <p>So \( x = \lambda/2 \), \( y = \lambda \), and \( \lambda/2 + 2\lambda = 5 \) gives \( \lambda = 2 \).</p>
-\[ x^* = 1, \qquad y^* = 2, \qquad \lambda^* = 2, \qquad f^* = 5 \]
+<div class="math-row">
+\[ x^* = 1 \]
+\[ y^* = 2 \]
+\[ \lambda^* = 2 \]
+\[ f^* = 5 \]
+</div>
 <p>\( \lambda = 2 \) is how fast the minimum rises if the constant 5 is raised by one unit: the squared distance from the origin to the line \( x + 2y = c \) is \( c^2/5 \), whose derivative at \( c = 5 \) is \( 2 \).</p>
 </div></details></li>
 <li class="practice-item"><span class="practice-n">3.</span>
 <div class="practice-q">A consumer has \( U(x, y) = \ln x + 2 \ln y \) and income \( m \) at prices \( p_x, p_y \). Find the demands and the expenditure shares.</div>
 <details class="practice-sol"><summary>Solution</summary><div class="practice-a tex2jax_ignore">
-\[ \frac{1}{x} = \lambda p_x, \qquad \frac{2}{y} = \lambda p_y, \qquad p_x x + p_y y = m \]
+<div class="math-row">
+\[ \frac{1}{x} = \lambda p_x \]
+\[ \frac{2}{y} = \lambda p_y \]
+\[ p_x x + p_y y = m \]
+</div>
 <p>From the first two, \( p_x x = 1/\lambda \) and \( p_y y = 2/\lambda \), so expenditure on \( y \) is twice expenditure on \( x \). The budget gives \( 3/\lambda = m \), so \( \lambda = 3/m \).</p>
-\[ x^* = \frac{m}{3p_x}, \qquad y^* = \frac{2m}{3p_y} \]
+<div class="math-row">
+\[ x^* = \frac{m}{3p_x} \]
+\[ y^* = \frac{2m}{3p_y} \]
+</div>
 <p>Shares: one third on \( x \), two thirds on \( y \), whatever the prices. This is Cobb-Douglas in disguise: \( \ln x + 2\ln y = \ln(xy^2) \), a monotone transformation of \( x y^2 \), whose exponents \( 1 \) and \( 2 \) give shares \( 1/3 \) and \( 2/3 \).</p>
 </div></details></li>
 <li class="practice-item"><span class="practice-n">4.</span>
 <div class="practice-q">Maximise \( U = x^{1/3} y^{2/3} \) subject to \( 4x + 2y = 60 \). Then raise income to 61 and check that utility rises by roughly \( \lambda \).</div>
 <details class="practice-sol"><summary>Solution</summary><div class="practice-a tex2jax_ignore">
 <p>Tangency: \( \dfrac{MU_x}{MU_y} = \dfrac{y}{2x} = \dfrac{4}{2} \), so \( y = 4x \). Budget: \( 4x + 8x = 60 \).</p>
-\[ x^* = 5, \qquad y^* = 20, \qquad \lambda^* = \frac{MU_x}{p_x} = \frac{\tfrac13 (20/5)^{2/3}}{4} = \frac{2^{1/3}}{6} \approx 0.21 \]
+<div class="math-row">
+\[ x^* = 5 \]
+\[ y^* = 20 \]
+\[ \lambda^* = \frac{MU_x}{p_x} = \frac{\tfrac13 (20/5)^{2/3}}{4} = \frac{2^{1/3}}{6} \approx 0.21 \]
+</div>
 <p>With income 61 the shares stay one third and two thirds: \( x = 61/12 \), \( y = 61/3 \), and \( U \) goes from \( 2000^{1/3} \approx 12.599 \) to about \( 12.809 \). The rise, \( 0.210 \), matches \( \lambda \) to three decimals.</p>
 </div></details></li>
 <li class="practice-item"><span class="practice-n">5.</span>
 <div class="practice-q">A firm minimises \( wL + rK \) subject to \( \sqrt{LK} = q \). Find the conditional factor demands and show that \( \lambda \) is marginal cost.</div>
 <details class="practice-sol"><summary>Solution</summary><div class="practice-a tex2jax_ignore">
-\[ w = \lambda \frac{K}{2\sqrt{LK}}, \qquad r = \lambda \frac{L}{2\sqrt{LK}} \]
+<div class="math-row">
+\[ w = \lambda \frac{K}{2\sqrt{LK}} \]
+\[ r = \lambda \frac{L}{2\sqrt{LK}} \]
+</div>
 <p>Divide: \( w/r = K/L \), so \( K = (w/r)L \). The constraint \( \sqrt{L \cdot (w/r) L} = q \) gives \( L\sqrt{w/r} = q \).</p>
-\[ L^* = q\sqrt{\frac{r}{w}}, \qquad K^* = q\sqrt{\frac{w}{r}}, \qquad C(q) = wL^* + rK^* = 2q\sqrt{wr} \]
+<div class="math-row">
+\[ L^* = q\sqrt{\frac{r}{w}} \]
+\[ K^* = q\sqrt{\frac{w}{r}} \]
+\[ C(q) = wL^* + rK^* = 2q\sqrt{wr} \]
+</div>
 <p>Marginal cost is \( C'(q) = 2\sqrt{wr} \). From the first condition, \( \lambda = 2w\sqrt{LK}/K = 2w\sqrt{L/K} = 2w\sqrt{r/w} = 2\sqrt{wr} \). Same number: the multiplier on the output constraint is the marginal cost of output.</p>
 </div></details></li>
 </ol>
@@ -170,6 +202,6 @@ Set each one up before opening the solution. Convention: *ℒ = f − λ(g − c
 
 ### More practice
 
-[Twenty more problems](/resources/lagrange-practice/) in three levels, from numbers-only warm-ups to two constraints, Kuhn-Tucker and the convexity trap, all worked in full.
+[Twenty more problems](/resources/lagrange-practice/) in three levels, from numbers-only warm-ups to two constraints, Kuhn-Tucker and the convexity trap, all worked in full. All notes and practice sheets are on the [resources page](/resources/).
 
 Found a mistake, or want another topic here? [Email me](mailto:maximiliano.moreno-lopez@psemail.eu).
