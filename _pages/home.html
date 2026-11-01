@@ -54,7 +54,7 @@ redirect_from:
     </section>
 
     <section>
-      <h2 class="eyebrow">Recent research</h2>
+      <span class="eyebrow">Recent research</span>
       <ul class="pubs">
         {% for p in pubs limit: 4 %}
           <li>
@@ -69,7 +69,7 @@ redirect_from:
 
     <section class="two">
       <div>
-        <h2 class="eyebrow">Teaching</h2>
+        <h2>Teaching</h2>
         <ul class="mini">
           {% comment %} One row per course: repeated runs (same title and venue) merge into a year range. {% endcomment %}
           {% assign seen = "" %}{% assign n = 0 %}
@@ -81,26 +81,19 @@ redirect_from:
             {% assign y0 = runs.first.date | date: "%Y" %}{% assign y = c.date | date: "%Y" %}
             {% if c.since %}{% assign y0 = c.since | append: "" %}{% endif %}
             {% if y0 != y %}{% assign y = y0 | append: "–" | append: y %}{% endif %}
-            <li>
-              <span class="mini__title">{{ c.title }}</span>
-              <span class="mini__meta">{{ c.venue }}</span>
-              <span class="mini__year">{{ y }}</span>
-            </li>
+            <li><span>{{ c.title }}<small class="mini__sub">{{ c.venue }}</small></span><span>{{ y }}</span></li>
             {% assign n = n | plus: 1 %}{% if n >= 3 %}{% break %}{% endif %}
           {% endfor %}
         </ul>
         <a class="more" href="{{ base_path }}/teaching/">All courses</a>
       </div>
       <div>
-        <h2 class="eyebrow">Resources for students</h2>
+        <h2>Resources for students</h2>
         <ul class="mini">
           {% for r in site.data.resources %}
             {% if r.parent %}{% continue %}{% endif %}
             {% if r.url contains "://" %}{% assign href = r.url %}{% else %}{% assign href = r.url | prepend: base_path %}{% endif %}
-            <li>
-              <a class="mini__title" href="{{ href }}">{{ r.title }}</a>
-              <span class="mini__meta">{{ r.course }}</span>
-            </li>
+            <li><a href="{{ href }}">{{ r.title }}</a><span>{{ r.course }}</span></li>
           {% endfor %}
         </ul>
         <a class="more" href="{{ base_path }}/resources/">All resources</a>
