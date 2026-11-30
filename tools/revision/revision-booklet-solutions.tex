@@ -1,0 +1,1337 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{eurosym}
+\usepackage{booktabs}
+\usepackage[margin=2.3cm,top=2.6cm,bottom=2.4cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{multicol}
+
+\definecolor{spred}{RGB}{224,53,49}
+\definecolor{spgrey}{RGB}{110,110,110}
+\definecolor{spblue}{RGB}{40,90,160}
+\definecolor{splight}{RGB}{247,247,247}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries}{\thesection.}{0.5em}{}[\vspace{-0.6em}{\color{spred}\rule{\textwidth}{0.8pt}}]
+\titlespacing{\section}{0pt}{1.3em}{0.7em}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{spgrey}}{}{0em}{}
+\titlespacing{\subsection}{0pt}{1.0em}{0.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{spgrey} Mathematics, Introductory level \quad$\cdot$\quad Revision booklet}
+\fancyfoot[R]{\footnotesize\color{spgrey} \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlist[enumerate,1]{label=\textbf{\arabic*.}, leftmargin=1.7em, itemsep=0.65em}
+\setlist[enumerate,2]{label=\textbf{(\alph*)}, leftmargin=1.9em, itemsep=0.3em, topsep=0.3em}
+
+\newcommand{\shorthint}[1]{\par\smallskip{\footnotesize\color{spgrey}#1}}
+\newcommand{\answer}[1]{\par\smallskip{\color{spblue}$\rightarrow$ #1}}
+
+\newcommand{\booktitle}[1]{%
+  \thispagestyle{fancy}%
+  \noindent{\fontsize{18}{18}\selectfont\bfseries\color{spred}SciencesPo}\hfill{\footnotesize\color{spgrey}Collège universitaire}\\[0.6em]
+  {\color{spred}\rule{\textwidth}{1.2pt}}\\[0.7em]
+  {\Large\bfseries Revision booklet, all topics}\\[0.35em]
+  {\large #1}\\[0.7em]
+  {\footnotesize Maximiliano Moreno-López \quad$\cdot$\quad \texttt{maximiliano.morenolopez@sciencespo.fr}}\\[0.4em]
+  {\color{spred}\rule{\textwidth}{1.2pt}}\\[1.2em]
+}
+
+\newcommand{\lntable}{%
+\begin{center}
+\colorbox{splight}{%
+\begin{minipage}{0.93\textwidth}
+\vspace{0.5em}
+\begin{center}
+{\footnotesize\bfseries\color{spgrey} Logarithm table, for Part 4 and anywhere else you need it}\\[0.5em]
+{\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$\ln 2 = 0.69$ & $\ln 3 = 1.10$ & $\ln 5 = 1.61$ & $\ln 7 = 1.95$ & $\ln 10 = 2.30$ & $\ln 1 = 0$ \\
+$\ln 1.05 = 0.049$ & $\ln 1.1 = 0.095$ & $\ln 1.2 = 0.182$ & $\ln 0.9 = -0.105$ & $\ln 0.8 = -0.223$ & $e \approx 2.72$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\vspace{0.4em}
+\end{minipage}}
+\end{center}
+}
+\begin{document}
+
+\booktitle{Solutions}
+
+\noindent{\color{spgrey}\small All $114$ questions are worked, not just answered. Where a question asks for a shortcut or a justification, the solution gives one, because that is what earns the marks. Numbers in Part 4 and in the applied problems are rounded the way the table allows, so a last decimal that differs slightly from a calculator is not a mistake. In Part 8 the drawings here are one correct answer among many: what matters is that your curve has the right features in the right order.}
+
+\vspace{1em}
+
+% ==================================================================
+\section{Warm-up without a calculator}
+
+\begin{enumerate}
+
+\item \begin{enumerate}
+  \item $45 \times 12 = 450 + 90 = \mathbf{540}$. \answer{Split the multiplier into $10 + 2$.}
+  \item $25 \times 36 = \tfrac{100}{4} \times 36 = 100 \times 9 = \mathbf{900}$. \answer{$25$ is a quarter of $100$.}
+  \item One eighth of $320$ is $40$, so seven eighths is $7 \times 40 = \mathbf{280}$. \answer{Divide first, multiply second.}
+  \item $0.25 \times 480 = 480 \div 4 = \mathbf{120}$.
+  \item $608 - 299 = 608 - 300 + 1 = \mathbf{309}$. \answer{Round up, then correct.}
+  \item $5 \times 86 = \tfrac{860}{2} = \mathbf{430}$. \answer{$5$ is half of $10$.}
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $24 \times 15 = 360$, two decimal places, so $\mathbf{3.6}$.
+  \item $6 \times 8 = 48$, two decimal places, so $\mathbf{0.48}$.
+  \item $\dfrac{3.6}{0.09} = \dfrac{360}{9} = \mathbf{40}$.
+  \item $\dfrac{0.56}{0.8} = \dfrac{5.6}{8} = \mathbf{0.7}$.
+  \item $12 \times 5 = 60$, three decimal places, so $\mathbf{0.06}$.
+  \item $\dfrac{0.144}{1.2} = \dfrac{1.44}{12} = \mathbf{0.12}$.
+\end{enumerate}
+\answer{Count the decimal places of both factors and add them. For a division, scale both numbers until the divisor is whole.}
+
+\item \begin{enumerate}
+  \item $\dfrac{42}{56} = \mathbf{\dfrac{3}{4}}$, dividing by $7$ then by $2$.
+  \item $\dfrac{2}{3} \times \dfrac{9}{8} = \mathbf{\dfrac{3}{4}}$, cancelling $3$ into $9$ and $2$ into $8$ first.
+  \item $\dfrac{3}{4} \times 8 = \mathbf{6}$.
+  \item $\dfrac{4}{12} + \dfrac{3}{12} = \mathbf{\dfrac{7}{12}}$.
+  \item $\dfrac{10}{12} - \dfrac{3}{12} = \mathbf{\dfrac{7}{12}}$.
+  \item One eighth of $400$ is $50$, so $3 \times 50 = \mathbf{150}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $10\%$ is $24$, $5\%$ is $12$, so $15\%$ is $\mathbf{36}$.
+  \item $1\%$ is $8$, so $2.5\%$ is $\mathbf{20}$.
+  \item $\tfrac{7}{8} = 0.875 = \mathbf{87.5\%}$.
+  \item $\mathbf{4.5\%}$. Move the point two places right.
+  \item $\dfrac{18}{120} = \dfrac{3}{20} = \mathbf{15\%}$.
+  \item $350 + 42 = \mathbf{392}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $\mathbf{128}$.
+  \item $\mathbf{\dfrac{1}{9}}$.
+  \item $5^{6} = \mathbf{15{,}625}$. Multiply the exponents.
+  \item $10^{4} = \mathbf{10{,}000}$. Subtract the exponents.
+  \item $1 + 8 = \mathbf{9}$.
+  \item $8 + 8 = \mathbf{16} = 2^{4}$, not $2^{6}$.
+\end{enumerate}
+\answer{In (f) you are adding two equal things, so you double: $2 \times 2^{3} = 2^{4}$. Exponents add when you \emph{multiply} powers, never when you add them.}
+
+\item \begin{enumerate}
+  \item $3 + 20 = \mathbf{23}$.
+  \item $7 \times 5 = \mathbf{35}$.
+  \item $12 - 3 \times 4 = 12 - 12 = \mathbf{0}$.
+  \item $5 + 6 = \mathbf{11}$.
+  \item $2 + 3 \times 4 = \mathbf{14}$.
+  \item $-5 - 6 = \mathbf{-11}$.
+\end{enumerate}
+\answer{Brackets, then powers, then $\times$ and $\div$, then $+$ and $-$. (a) and (b) differ only by a bracket and the answers differ by $12$.}
+
+\item \begin{enumerate}
+  \item $\mathbf{9}$. The bracket means the minus sign is squared too.
+  \item $\mathbf{-9}$. Without the bracket, only the $3$ is squared.
+  \item $\mathbf{-8}$. An odd power keeps the sign.
+  \item $\mathbf{2}$. Two negatives divide to a positive.
+  \item $-7 + 5 = \mathbf{-2}$.
+  \item $5 - 16 = \mathbf{-11}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $6 \times 10^{7} = \mathbf{60{,}000{,}000}$. Multiply the numbers, add the exponents.
+  \item $2 \times 10^{3} = \mathbf{2000}$.
+  \item $0.0003 = \mathbf{3 \times 10^{-4}}$.
+  \item $\mathbf{10}$ million.
+  \item $1\%$ of $3.2$ billion is $\mathbf{32}$ million.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item The ratio has $3 + 5 = 8$ parts, so one part is $30$. The split is $\mathbf{90}$ and $\mathbf{150}$.
+  \item One item costs $\mathbf{\text{\euro}3}$, so eleven cost $\mathbf{\text{\euro}33}$.
+  \item $4$ cm on the map is $4 \times 50{,}000 = 200{,}000$ cm $= \mathbf{2}$ km.
+  \item The job is $36$ worker-days, so four workers take $\mathbf{9}$ days. \answer{More workers, fewer days: this is inverse proportion, so you divide rather than multiply.}
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item \textbf{False}. $(a+b)^{2} = a^{2} + 2ab + b^{2}$: the cross term is missing.
+  \item \textbf{True}. A sum on top can be split, because both pieces are divided by the same thing.
+  \item \textbf{False}. A sum on the \emph{bottom} cannot be split. With $a = b = c = 1$ the left side is $\tfrac{1}{2}$ and the right side is $2$.
+  \item \textbf{False}. The multiplier is $1.5 \times 0.5 = 0.75$, so you end up $25\%$ down.
+  \item \textbf{False}. $x^{-1} = \tfrac{1}{x}$, the reciprocal, not the negative.
+  \item \textbf{False}. $x = 3$ or $x = -3$.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Rates, sequences and sums}
+
+\begin{enumerate}[start=11]
+
+\item \begin{enumerate}
+  \item $\mathbf{1.07}$
+  \item $\mathbf{0.85}$
+  \item $\mathbf{+150\%}$, since $2.5 = 1 + 1.5$.
+  \item $\mathbf{0.4}$
+\end{enumerate}
+\answer{The multiplier is always $1 + \text{the rate as a decimal}$. A fall gives a multiplier below $1$, never a negative number.}
+
+\item \begin{enumerate}
+  \item $0.9 \times 1.15 = \mathbf{1.035}$, a rise of $\mathbf{3.5\%}$.
+  \item $0.75 \times 0.8 = \mathbf{0.6}$, a fall of $\mathbf{40\%}$.
+  \item $1.5 \times 1.5 = \mathbf{2.25}$, a rise of $\mathbf{125\%}$, not $100\%$.
+\end{enumerate}
+\answer{Percentage changes never add. Multipliers multiply.}
+
+\item \begin{enumerate}
+  \item $\dfrac{1}{0.7} \approx 1.4286$, a rise of about $\mathbf{+42.9\%}$, not $+30\%$.
+  \item $\dfrac{1}{1.25} = \mathbf{0.8}$, a fall of $20\%$.
+  \item $\dfrac{230}{1.15} = \mathbf{\text{\euro}200}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item \textbf{Arithmetic}, $d = 5$.
+  \item \textbf{Geometric}, $q = 3$.
+  \item \textbf{Neither}. The differences are $3, 5, 7$ and the ratios are not constant.
+  \item \textbf{Both}: arithmetic with $d = 0$, geometric with $q = 1$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $u_n = 11 + 7n$, so $u_{20} = \mathbf{151}$.
+  \item $v_n = 4 \times 3^{n}$, so $v_4 = 4 \times 81 = \mathbf{324}$.
+  \item \textbf{Recursive}. The explicit form is $w_n = 5 + 6n$.
+  \item $z_n = 2 \times 3^{n}$.
+\end{enumerate}
+\answer{Recursive gives you the \emph{step}. Explicit gives you the \emph{destination} directly, which is what you need to reach $u_{20}$ without writing out twenty terms.}
+
+\item \begin{enumerate}
+  \item From $u_3$ to $u_8$ you add $d$ five times, so $5d = 42 - 17 = 25$ and $d = \mathbf{5}$. Then $u_0 = u_3 - 3d = 17 - 15 = \mathbf{2}$, and $u_n = \mathbf{2 + 5n}$.
+  \item From $v_2$ to $v_4$ you multiply by $q$ twice, so $q^{2} = \dfrac{162}{18} = 9$ and $q = \mathbf{3}$, taking the positive root. Then $v_0 = \dfrac{18}{9} = \mathbf{2}$, and $v_n = \mathbf{2 \times 3^{n}}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $\dfrac{60 \times 61}{2} = \mathbf{1830}$.
+  \item Terms are $4 + 5k$; the last is $104$, so $k = 20$ and there are $\mathbf{21}$ terms. Sum $= \dfrac{21 \times 108}{2} = \mathbf{1134}$.
+  \item Geometric, $a = 3$, $q = 2$. Since $192 = 3 \times 2^{6}$ there are $7$ terms: $3 \times \dfrac{2^{7}-1}{1} = \mathbf{381}$.
+  \item Geometric, $a = 2$, $q = 3$, $7$ terms: $2 \times \dfrac{3^{7}-1}{2} = 3^{7} - 1 = \mathbf{2186}$.
+\end{enumerate}
+\answer{Arithmetic: number of terms $\times$ the average of the first and last. Geometric: $a \times \dfrac{q^{n}-1}{q-1}$.}
+
+\item \begin{enumerate}
+  \item Terms are $1 + 2k$ up to $39$, so $k = 19$ and there are $20$ terms. Sum $= \dfrac{20 \times (1+39)}{2} = \mathbf{400}$. \answer{The sum of the first $n$ odd numbers is always $n^{2}$, here $20^{2}$.}
+  \item Geometric, $a = 1$, $q = 2$, and $1024 = 2^{10}$ so there are $11$ terms: $\dfrac{2^{11}-1}{1} = \mathbf{2047}$.
+  \item Geometric, $a = 1$, $q = 1.05$, $20$ terms:
+  \[
+  \frac{1.05^{20}-1}{1.05-1} = \frac{1.05^{20}-1}{0.05}.
+  \]
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item \textbf{Arithmetic}: the same amount is added every year, not the same percentage. $u_n = 28{,}000 + 900n$.
+  \item $u_{10} = \mathbf{\text{\euro}37{,}000}$.
+  \item Eleven terms: $\dfrac{11 \times (28{,}000 + 37{,}000)}{2} = \mathbf{\text{\euro}357{,}500}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $V_n = 40{,}000 \times 0.75^{n}$.
+  \item $0.75^{2} = 0.5625$ and $0.75^{4} = 0.31640625$, so $V_4 = \mathbf{\text{\euro}12{,}656.25}$.
+  \item \textbf{Geometric}. A fixed percentage loss means multiplying by the same number every year, so the amount lost shrinks: $10{,}000$, then $7{,}500$, then $5{,}625$. An arithmetic fall would take the same number of euros away every year.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item \textbf{Arithmetic}: $a_n = 800 + 50n$. \quad \textbf{Geometric}: $g_n = 800 \times 1.03^{n}$.
+  \item $a_{10} = \mathbf{\text{\euro}1300}$. For $g_{10}$, note $1.03^{10} \approx 1.344$, so $g_{10} \approx \mathbf{\text{\euro}1075}$.
+  \item Over ten years the tenant prefers the \textbf{percentage} rule, which is much cheaper here. But the geometric rule grows without bound relative to the arithmetic one, so over a long enough horizon the ranking flips: at $3\%$ a year the rent doubles every $23$ years or so, while the flat rule adds only $500$ a decade.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item Arithmetic: $1000 + 30 \times 20 = \mathbf{1600}$. Geometric: $1000 \times 1.02^{20} \approx \mathbf{1486}$. The \textbf{arithmetic} one is still ahead after $20$ years.
+  \item Each year the geometric quantity adds $2\%$ of a number that keeps growing, so the amount it adds grows too, while the arithmetic one always adds the same $30$. Sooner or later the geometric increment passes $30$ and never falls back, so the gap closes and then reverses. Exponential growth beats linear growth eventually, whatever the constants.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item The first deposit grows for $6$ years, the second for $5$, down to the last, which grows for $1$. The total is
+  \[
+  1000\left(1.05 + 1.05^{2} + \cdots + 1.05^{6}\right) = 1000 \times 1.05 \times \frac{1.05^{6}-1}{0.05} \approx \mathbf{\text{\euro}7142}.
+  \]
+  The powers of $1.05$ form a geometric family, which is why the formula applies.
+  \item The \textbf{first}, because it has been compounding the longest: about \euro$1340$, against \euro$1050$ for the last one.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Quadratics}
+
+\begin{enumerate}[start=24]
+
+\item \begin{enumerate}
+  \item $\Delta = \mathbf{25}$, roots $\mathbf{1}$ and $\mathbf{-4}$.
+  \item $\Delta = \mathbf{-16}$, \textbf{no real roots}. The parabola opens upwards and sits entirely above the axis.
+  \item $\Delta = \mathbf{0}$, double root $\mathbf{3}$, since $x^{2}-6x+9 = (x-3)^{2}$.
+  \item $\Delta = \mathbf{25}$, roots $x = \dfrac{7 \pm 5}{4}$, so $\mathbf{3}$ and $\mathbf{\tfrac{1}{2}}$.
+  \item $\Delta = \mathbf{49}$, roots $x = \dfrac{-5 \pm 7}{6}$, so $\mathbf{\tfrac{1}{3}}$ and $\mathbf{-2}$.
+  \item $\Delta = \mathbf{100}$, roots $\mathbf{3}$ and $\mathbf{-7}$.
+\end{enumerate}
+
+\item Expand $a(x-x_1)(x-x_2)$, and take the vertex at $x = \dfrac{x_1+x_2}{2}$.
+\begin{enumerate}
+  \item $x^{2} - 10x + 21$, vertex $\mathbf{(5, -4)}$.
+  \item $x^{2} + 2x - 8$, vertex $\mathbf{(-1, -9)}$.
+  \item $x^{2} + 6x + 5$, vertex $\mathbf{(-3, -4)}$.
+  \item $3x^{2} - 24x$, vertex $\mathbf{(4, -48)}$.
+  \item $-x^{2} + 10x - 9$, vertex $\mathbf{(5, 16)}$. Here $a < 0$, so this is a maximum.
+\end{enumerate}
+
+\item One solution means $\Delta = k^{2} - 4c = 0$, so $k = \pm 2\sqrt{c}$.
+\begin{enumerate}
+  \item $k = \mathbf{\pm 10}$
+  \item $k = \mathbf{\pm 12}$
+  \item $k = \mathbf{\pm 14}$
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item Opens \textbf{downwards}; $\Delta = 40 > 0$, \textbf{crosses twice}; vertex is a \textbf{maximum}.
+  \item Opens \textbf{upwards}; $\Delta = -15 < 0$, \textbf{never crosses}; vertex is a \textbf{minimum}, above the axis.
+  \item Opens \textbf{upwards}; $\Delta = 0$, \textbf{touches} the axis once; vertex is a \textbf{minimum}, on the axis.
+  \item Opens \textbf{downwards}; $\Delta = -4 < 0$, \textbf{never crosses}; vertex is a \textbf{maximum}, below the axis.
+\end{enumerate}
+\answer{Two questions, two tools: the sign of $a$ gives the shape, the sign of $\Delta$ gives the crossings.}
+
+\item \begin{enumerate}
+  \item $x^{2}+6x+5 = (x+3)^{2} - 9 + 5 = \mathbf{(x+3)^{2} - 4}$, vertex $(-3, -4)$.
+  \item $x^{2}-4x+7 = (x-2)^{2} - 4 + 7 = \mathbf{(x-2)^{2} + 3}$, vertex $(2, 3)$.
+  \item $2x^{2}+12x+10 = 2\left(x^{2}+6x\right)+10 = 2(x+3)^{2} - 18 + 10 = \mathbf{2(x+3)^{2} - 8}$, vertex $(-3, -8)$.
+\end{enumerate}
+\answer{Completing the square hands you the vertex directly, with no derivative and no roots needed.}
+
+\item \begin{enumerate}
+  \item Roots $2$ and $3$, parabola opens upwards, so it is positive outside the roots: $\mathbf{x < 2 \text{ or } x > 3}$.
+  \item Roots $\pm 3$, opens upwards, so it is negative between them: $\mathbf{-3 < x < 3}$.
+  \item $-x^{2}+4x = -x(x-4)$, roots $0$ and $4$, opens downwards, so it is positive between them: $\mathbf{0 \leq x \leq 4}$.
+\end{enumerate}
+\answer{For an upward parabola: negative between the roots, positive outside. Downwards is the mirror image.}
+
+\item \begin{enumerate}
+  \item $x^{2} = 2x+3$ gives $x^{2}-2x-3 = 0$, roots $\mathbf{3}$ and $\mathbf{-1}$, at heights $9$ and $1$.
+  \item $x^{2}+x-12 = (x+4)(x-3)$, so $\mathbf{x = -4}$ and $\mathbf{x = 3}$.
+  \item $-3x^{2}+12x = -3x(x-4)$, so $\mathbf{x = 0}$ and $\mathbf{x = 4}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item Write $f(x) = a(x-2)^{2} - 3$. Then $f(0) = 4a - 3 = 5$, so $a = 2$ and $f(x) = 2(x-2)^{2} - 3 = \mathbf{2x^{2} - 8x + 5}$.
+  \item Write $f(x) = a(x+1)(x-4)$. Then $f(1) = a(2)(-3) = -6a = -12$, so $a = 2$ and $f(x) = 2(x+1)(x-4) = \mathbf{2x^{2} - 6x - 8}$.
+\end{enumerate}
+
+\item $f(0) = 21$, roots $3$ and $7$, vertex at $x = 5$ with $f(5) = -4$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=5.6cm, axis lines=middle,
+xmin=-0.8, xmax=10.2, ymin=-7, ymax=24,
+xtick={3,5,7}, ytick={-4,21},
+tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=120, domain=0.1:9.9] {x^2-10*x+21};
+\addplot[only marks, mark=*, mark size=1.9pt, spblue] coordinates {(3,0)(7,0)(5,-4)(0,21)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item $-2Q^{2}+60Q-250 = 0$, that is $Q^{2}-30Q+125 = 0$, with $\Delta = 400$ and $Q = \dfrac{30 \pm 20}{2}$: $Q = \mathbf{5}$ and $Q = \mathbf{25}$.
+  \item Halfway between: $Q^{*} = \mathbf{15}$.
+  \item $\pi(15) = -450 + 900 - 250 = \mathbf{200}$, that is \euro$200{,}000$.
+  \item The firm makes money strictly between the break-even points, for $5 < Q < 25$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.4cm, height=5.4cm, axis lines=middle,
+xmin=-1, xmax=31, ymin=-280, ymax=260,
+xtick={5,15,25}, ytick={-250,200},
+tick label style={font=\footnotesize},
+xlabel={$Q$}, ylabel={$\pi$}, label style={font=\footnotesize}]
+\addplot[draw=none, fill=spblue!15, samples=90, domain=5:25] {-2*x^2+60*x-250} \closedcycle;
+\addplot[spred, thick, samples=150, domain=0:30] {-2*x^2+60*x-250};
+\addplot[only marks, mark=*, mark size=1.9pt, spblue] coordinates {(5,0)(25,0)(15,200)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item If one side is $x$, the other is $20 - x$, so $A(x) = x(20-x) = \mathbf{20x - x^{2}}$.
+  \item Roots $\mathbf{0}$ and $\mathbf{20}$. They are the degenerate cases: a plot of zero width, or a plot of zero depth. Both have no area.
+  \item Vertex halfway between, at $x = \mathbf{10}$. The plot is $\mathbf{10 \times 10}$ metres, a square, with area $\mathbf{100}$ square metres.
+\end{enumerate}
+\answer{Among all rectangles with a given perimeter, the square has the largest area. The parabola shows it in one line.}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Exponentials and logarithms}
+
+\begin{enumerate}[start=35]
+
+\item \begin{enumerate}
+  \item $\mathbf{e^{8x}}$, exponents add.
+  \item $\mathbf{e^{3x}}$, exponents subtract.
+  \item $\mathbf{e^{8x}}$, exponents multiply.
+  \item $e^{0} = \mathbf{1}$.
+  \item $\mathbf{e^{3x}}$, since $\tfrac{1}{e^{-a}} = e^{a}$.
+  \item $\mathbf{1}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $\mathbf{4\ln x}$.
+  \item $\mathbf{\ln\!\left(12x^{2}\right)}$, or $\ln 12 + 2\ln x$.
+  \item $\mathbf{\ln x}$.
+  \item $\mathbf{-\ln x}$.
+  \item $\mathbf{5x}$. The logarithm undoes the exponential.
+  \item $\mathbf{2x}$. The exponential undoes the logarithm.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $\ln 2 + \ln 7 = \mathbf{2.64}$
+  \item $\ln 5 + \ln 7 = \mathbf{3.56}$
+  \item $2\ln 7 = \mathbf{3.90}$
+  \item $3\ln 10 = \mathbf{6.90}$
+  \item $\ln 7 - \ln 5 = \mathbf{0.34}$
+  \item $-\ln 10 = \mathbf{-2.30}$
+  \item $4\ln 3 = \mathbf{4.40}$
+  \item $-\ln 2 = \mathbf{-0.69}$
+\end{enumerate}
+\answer{Factorise the number first, then break the logarithm apart: $14 = 2 \times 7$, $81 = 3^{4}$, $0.5 = \tfrac{1}{2}$.}
+
+\item \begin{enumerate}
+  \item $x = \dfrac{0.69}{0.049} \approx \mathbf{14.1}$
+  \item $x = \dfrac{1.61}{0.182} \approx \mathbf{8.8}$
+  \item $x = \dfrac{-0.69}{-0.105} \approx \mathbf{6.6}$. Two negatives give a positive answer, as they must.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $81 = 3^{4}$, so $x = \mathbf{4}$.
+  \item $\tfrac{1}{8} = 2^{-3}$, so $x = \mathbf{-3}$.
+  \item Same base, so $5x = 2x+9$ and $x = \mathbf{3}$.
+  \item $2x+1 = e^{0} = 1$, so $x = \mathbf{0}$.
+  \item $\ln\!\left(x(x-3)\right) = \ln 10$ gives $x^{2}-3x-10 = 0$, with roots $5$ and $-2$. But $\ln x$ needs $x > 0$ and $\ln(x-3)$ needs $x > 3$, so $x = \mathbf{5}$ only.
+  \item \textbf{No solution}: $e^{x}$ is positive for every real $x$, so it can never equal $-2$.
+\end{enumerate}
+\answer{(e) is the classic trap. Always check your answers against the domain when you have combined logarithms.}
+
+\item \begin{enumerate}
+  \item Multiplier $9$ over $2$ years, yearly $\sqrt{9} = \mathbf{3}$, that is $\mathbf{+200\%}$.
+  \item Multiplier $8$ over $3$ years, yearly $\sqrt[3]{8} = \mathbf{2}$, that is $\mathbf{+100\%}$.
+  \item Multiplier $0.25$ over $2$ years, yearly $\mathbf{0.5}$, that is $\mathbf{-50\%}$.
+  \item Multiplier $3.375$ over $3$ years, yearly $\mathbf{1.5}$, that is $\mathbf{+50\%}$.
+\end{enumerate}
+\answer{Never divide the total change by the number of years. Take the $n$-th root of the total \emph{multiplier}.}
+
+\item \begin{enumerate}
+  \item $P(t) = 12{,}000 \times 1.05^{t}$.
+  \item $1.05^{t} = 2$, so $t = \dfrac{0.69}{0.049} \approx \mathbf{14.1}$ years. The starting population plays no part.
+  \item $\dfrac{0.69}{0.182} \approx 3.8$ years, which is \textbf{less} than a third of $14.1$ (that would be $4.7$), but more than a quarter of it ($3.5$), which is what a rate four times as high might suggest. Growth rates are not proportional to doubling times, because the logarithm is not linear.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $\dfrac{150}{1200} = \dfrac{1}{8} = \left(\tfrac{1}{2}\right)^{3}$, so after $\mathbf{3}$ years.
+  \item $V(t) = V_0 \times 0.8^{t}$, and it halves when $0.8^{t} = 0.5$, that is $t = \dfrac{-0.69}{-0.223} \approx \mathbf{3.1}$ years.
+  \item Each period it keeps a fixed positive fraction of what is left, and a positive fraction of a positive number is positive. The value falls towards zero forever without reaching it.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item At $x = 4$: $e^{2} \approx 7.4$ against $e^{8} \approx 2981$, so $\mathbf{e^{2x}}$ is far bigger. At $x = 0$ both equal $\mathbf{1}$.
+  \item $\mathbf{2^{x}}$ overtakes. Checking by hand, $2^{9} = 512 < 900$ and $2^{10} = 1024 > 1000$, so the first such whole number is $n = \mathbf{10}$.
+  \item They cross at $(0,1)$, and the two curves are mirror images of each other in the vertical axis.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item \textbf{False}. There is no rule for the logarithm of a sum. Test with $a = b = 1$: $\ln 2 \neq 0$.
+  \item \textbf{True}. This is the product rule for logarithms.
+  \item \textbf{False}. $e^{a+b} = e^{a} \cdot e^{b}$, a product, not a sum.
+  \item \textbf{False}. $\ln x$ needs $x > 0$.
+  \item \textbf{True}. The exponential curve never touches the horizontal axis.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Differentiation}
+
+\begin{enumerate}[start=45]
+
+\item \begin{multicols}{3}
+\begin{enumerate}
+  \item $9x^{8}$
+  \item $12x^{2}$
+  \item $7$
+  \item $0$
+  \item $2x - 6$
+  \item $8x^{3} - 6x$
+  \item $-\dfrac{1}{x^{2}}$
+  \item $-\dfrac{6}{x^{3}}$
+  \item $\dfrac{1}{2\sqrt{x}}$
+  \item $\dfrac{5}{2\sqrt{x}}$
+  \item $4e^{x}$
+  \item $\dfrac{3}{x}$
+\end{enumerate}
+\end{multicols}
+\answer{(d) is the one people lose marks on. A constant has slope zero: its graph is flat.}
+
+\item \begin{multicols}{4}
+\begin{enumerate}
+  \item \textbf{Product}
+  \item \textbf{Chain}
+  \item \textbf{Sum}
+  \item \textbf{Quotient}
+  \item \textbf{Chain}
+  \item \textbf{Product}
+  \item \textbf{Chain}
+  \item \textbf{Quotient}
+\end{enumerate}
+\end{multicols}
+\answer{Ask which operation you would do \emph{last} if you had to evaluate the function by hand. That operation names the rule.}
+
+\item \begin{multicols}{2}
+\begin{enumerate}
+  \item $12(3x+1)^{3}$
+  \item $-6(5-2x)^{2}$
+  \item $4e^{4x}$
+  \item $-\dfrac{1}{2}e^{-x/2}$
+  \item $\dfrac{6}{6x+5}$
+  \item $\dfrac{2x}{x^{2}+4}$
+  \item $\dfrac{1}{\sqrt{2x+9}}$
+  \item $10x\left(x^{2}-1\right)^{4}$
+\end{enumerate}
+\end{multicols}
+\answer{Differentiate the outside, keep the inside untouched, then multiply by the derivative of the inside. The last step is the one people forget.}
+
+\item \begin{multicols}{2}
+\begin{enumerate}
+  \item $2x\,e^{x^{2}+1}$
+  \item $\dfrac{x}{\sqrt{x^{2}+16}}$
+  \item $-5(1-x)^{4}$
+  \item $\dfrac{3x^{2}+1}{x^{3}+x}$
+  \item $48x\left(4x^{2}+3\right)^{5}$
+  \item $-3e^{-3x+2}$
+\end{enumerate}
+\end{multicols}
+
+\item \begin{enumerate}
+  \item $e^{2x}(1 + 2x)$
+  \item $x^{2}(3\ln x + 1)$
+  \item $(x+3)e^{x}$
+  \item $x(2-x)e^{-x}$
+  \item $\dfrac{4}{(x+4)^{2}}$
+  \item $\dfrac{(x-1)e^{x}}{x^{2}}$
+  \item $\dfrac{1 - \ln x}{x^{2}}$
+  \item $\dfrac{x^{2}-2x-1}{(x-1)^{2}}$
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $\ln x + 1$
+  \item $\left(x^{2}+2x+1\right)e^{x} = (x+1)^{2}e^{x}$
+  \item $(1-3x)e^{-3x}$
+  \item $\dfrac{x^{2} - (x+1)2x}{x^{4}} = \dfrac{-x-2}{x^{3}}$
+  \item $\dfrac{2x\ln x - x}{(\ln x)^{2}} = \dfrac{x(2\ln x - 1)}{(\ln x)^{2}}$
+  \item $\dfrac{-(1+x)-(1-x)}{(1+x)^{2}} = \dfrac{-2}{(1+x)^{2}}$
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $7\ln x$, derivative $\dfrac{7}{x}$.
+  \item $e^{8x}$, derivative $8e^{8x}$.
+  \item $e^{3x}$, derivative $3e^{3x}$.
+  \item $x^{4}+x^{2}$, derivative $4x^{3}+2x$.
+  \item $\ln 10 + 2\ln x$, derivative $\dfrac{2}{x}$.
+  \item $x^{4}$, derivative $4x^{3}$.
+  \item $x^{8}$, derivative $8x^{7}$.
+  \item $e^{6x}$, derivative $6e^{6x}$.
+\end{enumerate}
+\answer{Every one of these would also work with the product, quotient or chain rule, but would take four times as long. Always look for a simplification first.}
+
+\item \begin{enumerate}
+  \item The chain factor is missing: $\mathbf{7e^{7x}}$.
+  \item Only the first factor was differentiated: $\mathbf{x^{2}(3+x)e^{x}}$.
+  \item $\ln(5x) = \ln 5 + \ln x$, so the answer is $\mathbf{\dfrac{1}{x}}$. The $5$ cancels, since $\dfrac{5}{5x} = \dfrac{1}{x}$.
+  \item The inside derivative is missing: $\mathbf{8(2x+1)^{3}}$.
+  \item The quotient rule was not applied: $\mathbf{\dfrac{2}{(x+2)^{2}}}$.
+  \item The exponent was not reduced by one: $\mathbf{\dfrac{1}{2}x^{-1/2} = \dfrac{1}{2\sqrt{x}}}$.
+\end{enumerate}
+
+\item \begin{multicols}{3}
+\begin{enumerate}
+  \item $6x - 12$
+  \item $4e^{2x}$
+  \item $-\dfrac{1}{x^{2}}$
+  \item $12x^{2}$
+  \item $\dfrac{2}{x^{3}}$
+  \item $(x+2)e^{x}$
+\end{enumerate}
+\end{multicols}
+
+\item \begin{enumerate}
+  \item $f' = 2x-4$, so $f'(3) = 2$ and $f(3) = -2$. Tangent: $y = 2(x-3) - 2 = \mathbf{2x - 8}$.
+  \item $f' = 3x^{2}-6x$, so $f'(1) = -3$ and $f(1) = 0$. Tangent: $y = -3(x-1) = \mathbf{-3x + 3}$.
+  \item $f' = \tfrac{1}{x}$, so $f'(1) = 1$ and $f(1) = 0$. Tangent: $y = \mathbf{x - 1}$.
+\end{enumerate}
+\answer{Part (c) is worth remembering: near $x = 1$, $\ln x$ looks like the line $x - 1$. That is exactly the inequality in question $98$.}
+
+\item \begin{enumerate}
+  \item $2x - 12 = 0$, so $x = \mathbf{6}$.
+  \item $3(x-1)(x+1) = 0$, so $x = \mathbf{1}$ and $x = \mathbf{-1}$.
+  \item $(1-x)e^{-x} = 0$. Since $e^{-x} > 0$ always, $x = \mathbf{1}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $f(1) = a + b + 1 = 4$ and $f'(1) = 2a + b = 5$. Subtracting, $a = 2$, hence $b = 1$. So $\mathbf{a = 2,\ b = 1}$.
+  \item $g' = 3ax^{2} + b$, so $g'(0) = b = -12$. Then $g'(2) = 12a - 12 = 0$ gives $a = 1$. So $\mathbf{a = 1,\ b = -12}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item Producing one more unit, starting from $50$, costs about \textbf{8 euros}. The units are euros per unit of output.
+  \item Marginal revenue equals marginal cost, so the next unit adds as much as it costs: the firm is already at its \textbf{profit-maximising output} and should hold still.
+  \item The slope of profit is zero and profit is concave there, so $Q = 50$ is a \textbf{maximum of profit}, not a minimum.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Optimisation and the study of a function}
+
+\begin{enumerate}[start=59]
+
+\item \begin{enumerate}
+  \item $f' = 2x-14$, zero at $7$; $f'' = 2 > 0$: \textbf{minimum} at $\mathbf{(7, -9)}$.
+  \item $g' = -2x+10$, zero at $5$; $g'' = -2 < 0$: \textbf{maximum} at $\mathbf{(5, 9)}$.
+  \item $h' = 3x(x-8)$, zeros $0$ and $8$; $h'' = 6x-24$, so \textbf{maximum} at $\mathbf{(0,0)}$ and \textbf{minimum} at $\mathbf{(8, -256)}$.
+  \item $k' = 3(x-4)(x+4)$; $k'' = 6x$, so \textbf{maximum} at $\mathbf{(-4, 128)}$ and \textbf{minimum} at $\mathbf{(4, -128)}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item The curve crosses the vertical axis at height $6$.
+  \item The curve crosses the horizontal axis at $x = -2$.
+  \item Horizontal tangent at $x = 4$, convex there, so a \textbf{minimum}.
+  \item The curve is \textbf{decreasing} everywhere to the left of $4$, consistent with (c).
+  \item The curve is \textbf{convex everywhere}: no point of inflection, and at most one critical point.
+  \item The curve \textbf{touches} the axis at $x = 1$ without crossing it, with a horizontal tangent there.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item \textbf{False}. $f(x) = x^{3}$ has $f'(0) = 0$ but no extremum, only a flat inflection.
+  \item \textbf{False}. $f(x) = x^{4}$ has $f''(0) = 0$ but stays convex: $f''$ must \emph{change sign}.
+  \item \textbf{False}. Only at a flat inflection. In general the tangent there is sloped.
+  \item \textbf{True}. That is the definition.
+  \item \textbf{True}. For $ax^{3}+bx^{2}+cx+d$, $f'' = 6ax+2b$ is a line with $a \neq 0$, so it crosses zero exactly once.
+  \item \textbf{False}. For a parabola $f'' = 2a$, a constant, so it never changes sign. The turning point of a parabola is the \textbf{vertex}.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item Roots $2$ and $6$, upward parabola: $f' > 0$ on $(-\infty,2)$, $f' < 0$ on $(2,6)$, $f' > 0$ on $(6,+\infty)$. So $f$ \textbf{rises, falls, rises}: a maximum at $2$ and a minimum at $6$.
+  \item Roots $-1$ and $4$, downward parabola: $f' < 0$, then $> 0$, then $< 0$. So $f$ \textbf{falls, rises, falls}: a minimum at $-1$ and a maximum at $4$.
+  \item $x^{2} \geq 0$ never changes sign, so the sign of $f'$ is the sign of $x - 5$: negative before $5$, positive after. So $f$ \textbf{falls then rises}, with a minimum at $5$. At $x = 0$ the slope is zero but the function keeps falling through it: that is a \textbf{flat inflection}, not an extremum.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $f(0) = 0$; roots $x = 0$ (simple) and $x = 2$ (double).
+  \item $f' = 3x^{2}-8x+4 = (3x-2)(x-2)$, zeros $\tfrac{2}{3}$ and $2$: positive, then negative, then positive.
+  \item Maximum at $\left(\tfrac{2}{3}, \tfrac{32}{27}\right)$, minimum at $(2,0)$. The minimum sits on the axis, which is exactly what a double root means.
+  \item $f'' = 6x-8$, zero at $\tfrac{4}{3}$ with a sign change: inflection at $\left(\tfrac{4}{3}, \tfrac{16}{27}\right)$, \textbf{concave} before, \textbf{convex} after.
+  \item The $x^{3}$ term dominates: $f \to +\infty$ as $x \to +\infty$ and $f \to -\infty$ as $x \to -\infty$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=5.4cm, axis lines=middle,
+xmin=-0.9, xmax=3.3, ymin=-1.8, ymax=3.2,
+xtick={0.6667,1.3333,2}, xticklabels={$\tfrac{2}{3}$,$\tfrac{4}{3}$,$2$},
+ytick={1.1852}, yticklabels={$\tfrac{32}{27}$},
+tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=160, domain=-0.65:3.1] {x^3-4*x^2+4*x};
+\addplot[only marks, mark=*, mark size=1.9pt, spblue] coordinates {(0.6667,1.1852)(2,0)};
+\addplot[only marks, mark=square*, mark size=1.7pt, spgrey] coordinates {(1.3333,0.5926)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item $g(0) = 0$; roots $x = 0$ (double) and $x = \pm 2\sqrt{2} \approx \pm 2.83$.
+  \item $g' = 4x(x-2)(x+2)$, zeros $-2$, $0$, $2$.
+  \item $g'' = 12x^{2}-16$, so $g''(\pm 2) = 32 > 0$ and $g''(0) = -16 < 0$: \textbf{minima} at $(\pm 2, -16)$, \textbf{maximum} at $(0,0)$.
+  \item $g'' = 0$ at $x = \pm \tfrac{2}{\sqrt{3}} \approx \pm 1.15$, with a sign change at each: two inflections, at height $-\tfrac{80}{9} \approx -8.9$. Convex outside, concave between.
+  \item Both tails go to $+\infty$, and the picture is symmetric about the vertical axis because $g$ is even.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[height=5.2cm, axis lines=middle,
+xmin=-3.4, xmax=3.4, ymin=-20, ymax=14,
+width=10.6cm,
+xtick={-2.828,-2,2,2.828}, xticklabels={$-2\sqrt{2}$,$-2$,$2$,$2\sqrt{2}$},
+ytick={-16}, tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=180, domain=-3.1:3.1] {x^4-8*x^2};
+\addplot[only marks, mark=*, mark size=1.9pt, spblue] coordinates {(-2,-16)(2,-16)(0,0)};
+\addplot[only marks, mark=square*, mark size=1.7pt, spgrey] coordinates {(-1.1547,-8.889)(1.1547,-8.889)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item $h(0) = 0$. Since $e^{-x/3}$ is never zero, $h(x) = 0$ forces $x = 0$.
+  \item $h' = e^{-x/3}\left(1 - \tfrac{x}{3}\right) = \dfrac{3-x}{3}e^{-x/3}$.
+  \item The exponential is positive, so the sign is carried by $3-x$: maximum at $x = 3$, with $h(3) = \dfrac{3}{e} \approx 1.10$. So $\mathbf{\left(3, \tfrac{3}{e}\right)}$.
+  \item $h'' = \dfrac{x-6}{9}e^{-x/3}$, zero at $x = 6$ with a sign change: inflection at $\left(6, \dfrac{6}{e^{2}}\right) \approx (6, 0.81)$.
+  \item As $x \to +\infty$ the exponential beats the linear factor, so $h \to 0$ from above. As $x \to -\infty$, $h \to -\infty$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8.8cm, height=5cm, axis lines=middle,
+xmin=-1.6, xmax=12.5, ymin=-2.6, ymax=1.9,
+xtick={3,6}, ytick={1.1036,0.812}, yticklabels={$\tfrac{3}{e}$,$\tfrac{6}{e^{2}}$},
+tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=180, domain=-1.4:12.2] {x*exp(-x/3)};
+\addplot[only marks, mark=*, mark size=1.9pt, spblue] coordinates {(3,1.1036)};
+\addplot[only marks, mark=square*, mark size=1.7pt, spgrey] coordinates {(6,0.812)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item $p(0) = 0$; roots $x = 0$ (simple) and $x = 3$ (double). $p' = 3x^{2}-12x+9 = 3(x-1)(x-3)$, zeros $1$ and $3$. Maximum at $\mathbf{(1, 4)}$, minimum at $\mathbf{(3, 0)}$, again sitting on the axis because of the double root. $p'' = 6x-12$, zero at $x = 2$ with a sign change: inflection at $\mathbf{(2, 2)}$, concave before, convex after. The tails go to $\pm\infty$ as the leading $x^{3}$ dictates.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.6cm, height=5.2cm, axis lines=middle,
+xmin=-0.8, xmax=4.3, ymin=-2.4, ymax=6.4,
+xtick={1,2,3}, ytick={2,4}, tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=160, domain=-0.6:4.1] {x^3-6*x^2+9*x};
+\addplot[only marks, mark=*, mark size=1.9pt, spblue] coordinates {(1,4)(3,0)};
+\addplot[only marks, mark=square*, mark size=1.7pt, spgrey] coordinates {(2,2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item $k(0) = -1$. Since $e^{x} \neq 0$, the only root is $x = \mathbf{1}$.
+  \item Product rule: $k' = 1 \cdot e^{x} + (x-1)e^{x} = e^{x}(1 + x - 1) = \mathbf{x\,e^{x}}$.
+  \item $k' = 0$ only at $x = 0$, and the sign of $k'$ is the sign of $x$: negative before, positive after. \textbf{Minimum} at $\mathbf{(0, -1)}$.
+  \item $k'' = e^{x} + xe^{x} = (x+1)e^{x}$, zero at $x = -1$ with a sign change: inflection at $\left(-1, -\dfrac{2}{e}\right) \approx (-1, -0.74)$.
+  \item As $x \to -\infty$ the exponential crushes the linear factor, so $k(x) \to 0$, approaching the axis from below.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.6cm, height=5cm, axis lines=middle,
+xmin=-4.3, xmax=2.1, ymin=-2.2, ymax=3.4,
+xtick={-1,1}, ytick={-1}, tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=170, domain=-4.1:1.55] {(x-1)*exp(x)};
+\addplot[only marks, mark=*, mark size=1.9pt, spblue] coordinates {(0,-1)(1,0)};
+\addplot[only marks, mark=square*, mark size=1.7pt, spgrey] coordinates {(-1,-0.7358)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item $\pi(Q) = (100-4Q)Q - 20Q - 200 = -4Q^{2}+80Q-200$. Then $\pi' = 80-8Q = 0$ gives $Q^{*} = \mathbf{10}$, with $\pi'' = -8 < 0$. Price $P = \mathbf{60}$, profit $\mathbf{200}$.
+  \item With $x$ the two sides perpendicular to the wall, the third side is $200-2x$ and $A(x) = 200x - 2x^{2}$. Then $A' = 200-4x = 0$ gives $x = \mathbf{50}$, with $A'' = -4 < 0$. The field is $\mathbf{50 \times 100}$ metres, area $\mathbf{5000}$ square metres.
+  \item $A' = 1 - \dfrac{16}{x^{2}} = 0$ gives $x^{2} = 16$, so $x = \mathbf{4}$ for $x > 0$. Then $A'' = \dfrac{32}{x^{3}} > 0$: a minimum. Lowest average cost $A(4) = \mathbf{8}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item After cutting squares of side $x$ from each corner, the base is a square of side $24 - 2x$ and the height is $x$, so $V(x) = x(24-2x)^{2}$.
+  \item Need $x > 0$ and $24 - 2x > 0$, so $\mathbf{0 < x < 12}$.
+  \item Expanding, $V = 4x^{3} - 96x^{2} + 576x$, so $V' = 12x^{2} - 192x + 576 = 12(x-4)(x-12)$. The critical points are $x = 4$ and $x = 12$. The second one gives a base of side zero, so it is discarded.
+  \item $V'' = 24x - 192$, and $V''(4) = -96 < 0$: a \textbf{maximum}. The volume is $V(4) = 4 \times 16^{2} = \mathbf{1024}$ cubic centimetres.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $\pi(Q) = -Q^{2} + 50Q - 10Q - 100 = \mathbf{-Q^{2} + 40Q - 100}$.
+  \item $\pi' = 40 - 2Q = 0$ gives $Q^{*} = \mathbf{20}$, with $\pi'' = -2 < 0$. Maximum profit $\pi(20) = -400 + 800 - 100 = \mathbf{300}$.
+  \item $R'(Q) = 50 - 2Q$, so $R'(20) = 10$. And $C'(Q) = 10$, so $C'(20) = 10$. They are \textbf{equal}, which is the standard condition: profit is maximised where marginal revenue equals marginal cost.
+  \item $-Q^{2}+40Q-100 = 0$, that is $Q^{2}-40Q+100 = 0$, with $\Delta = 1600-400 = 1200$ and $\sqrt{1200} = 20\sqrt{3} \approx 34.6$. So $Q = \dfrac{40 \pm 20\sqrt{3}}{2} = 20 \pm 10\sqrt{3}$, that is about $\mathbf{2.7}$ and $\mathbf{37.3}$.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Partial derivatives}
+
+\begin{enumerate}[start=71]
+
+\item \begin{multicols}{2}
+\begin{enumerate}
+  \item $f_x = 10x$, \ $f_y = 6y$
+  \item $g_x = 4x^{3}y$, \ $g_y = x^{4}$
+  \item $h_x = 2y$, \ $h_y = 2x+2y$
+  \item $m_x = \dfrac{1}{y^{2}}$, \ $m_y = -\dfrac{2x}{y^{3}}$
+  \item $p_x = y e^{x}$, \ $p_y = e^{x}$
+  \item $q_x = 2x+3y$, \ $q_y = 3x+3y^{2}$
+\end{enumerate}
+\end{multicols}
+\answer{In (d), write $m = x y^{-2}$. For $m_y$ the $x$ is just a number in front, and $y^{-2}$ differentiates to $-2y^{-3}$.}
+
+\item \begin{multicols}{2}
+\begin{enumerate}
+  \item $f_x = 6xy^{3}$, \ $f_y = 9x^{2}y^{2}$
+  \item $g_x = 1 + y$, \ $g_y = 1 + x$
+  \item $h_x = e^{x+y}$, \ $h_y = e^{x+y}$
+  \item $m_x = \dfrac{1}{x}$, \ $m_y = \dfrac{1}{y}$
+  \item $p_x = \dfrac{2x}{y}$, \ $p_y = -\dfrac{x^{2}}{y^{2}}$
+\end{enumerate}
+\end{multicols}
+\answer{In (d), $\ln(xy) = \ln x + \ln y$, so each partial derivative sees only its own term. That is the whole trick.}
+
+\item \begin{enumerate}
+  \item $Q_K = 8 + 4L$ and $Q_L = 4K$.
+  \item $Q_L$ is the \textbf{marginal product of labour}: the extra output from one more unit of labour, with capital held fixed.
+  \item $Q_L(5) = 20$ and $Q_L(20) = 80$. The same extra worker produces four times as much in the capital-rich firm: labour and capital are complements here.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $U_x = y$ and $U_y = x + 2$.
+  \item $U_y$ is the \textbf{marginal utility of $y$}: the extra satisfaction from one more unit of $y$, holding $x$ fixed.
+  \item $U_x = y$ does \textbf{not} depend on $x$ at all, only on how much $y$ the consumer has, and likewise $U_y$ depends only on $x$. Each good is worth more at the margin when you have more of the other.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $Q_K = 10 + 2L$ and $Q_L = 5 + 2K$.
+  \item $Q_K(L=3) = 16$ and $Q_K(L=10) = 30$.
+  \item Yes: with $L = 0$ we still get $Q_K = 10$, so capital alone produces something. The term $2KL$ is the \textbf{interaction}: it says the two inputs make each other more productive, which is why $Q_K$ rises with $L$.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Drawing and reading graphs}
+
+\begin{enumerate}[start=76]
+
+\item \begin{enumerate}
+  \item $f(0) = 5$, roots $1$ and $5$, vertex $(3, -4)$, opens upwards.
+  \item $g(0) = 0$, roots $0$ and $4$, vertex $(2, 4)$, opens downwards.
+  \item $h(0) = 6$, roots $1$ and $3$, vertex $(2, -2)$, opens upwards and more steeply than (a) because $a = 2$.
+  \item $k(0) = 5$, $\Delta = 4 - 20 < 0$ so \textbf{no roots}, vertex $(-1, 4)$, opens upwards and sits entirely above the axis.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=A, width=6.6cm, height=4.1cm, axis lines=middle,
+xmin=-1.3,xmax=7.3,ymin=-5.8,ymax=7.5, xtick={1,3,5}, ytick={-4,5},
+tick label style={font=\scriptsize}, title={\footnotesize (a) $x^{2}-6x+5$}, title style={yshift=-0.5em,font=\footnotesize}]
+\addplot[spred, thick, samples=100, domain=-0.5:6.5] {x^2-6*x+5};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(1,0)(5,0)(3,-4)(0,5)};
+\end{axis}
+\begin{axis}[name=B, at={(A.east)}, xshift=1.1cm, anchor=west, width=6.6cm, height=4.1cm, axis lines=middle,
+xmin=-1.6,xmax=5.6,ymin=-3.4,ymax=5.4, xtick={2,4}, ytick={4},
+tick label style={font=\scriptsize}, title={\footnotesize (b) $-x^{2}+4x$}, title style={yshift=-0.5em,font=\footnotesize}]
+\addplot[spred, thick, samples=100, domain=-0.8:4.8] {-x^2+4*x};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(0,0)(4,0)(2,4)};
+\end{axis}
+\begin{axis}[name=C, at={(A.south)}, yshift=-0.9cm, anchor=north, width=6.6cm, height=4.1cm, axis lines=middle,
+xmin=-0.9,xmax=4.6,ymin=-3.4,ymax=8.4, xtick={1,2,3}, ytick={-2,6},
+tick label style={font=\scriptsize}, title={\footnotesize (c) $2x^{2}-8x+6$}, title style={yshift=-0.5em,font=\footnotesize}]
+\addplot[spred, thick, samples=100, domain=-0.3:4.3] {2*x^2-8*x+6};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(1,0)(3,0)(2,-2)(0,6)};
+\end{axis}
+\begin{axis}[name=D, at={(C.east)}, xshift=1.1cm, anchor=west, width=6.6cm, height=4.1cm, axis lines=middle,
+xmin=-4.4,xmax=2.6,ymin=-1.4,ymax=11.4, xtick={-1}, ytick={4,5},
+tick label style={font=\scriptsize}, title={\footnotesize (d) $x^{2}+2x+5$}, title style={yshift=-0.5em,font=\footnotesize}]
+\addplot[spred, thick, samples=100, domain=-3.6:1.6] {x^2+2*x+5};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(-1,4)(0,5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item The curve is $f(x) = x^{3} - 3x^{2} + 2$.
+\begin{enumerate}
+  \item $f(0) = \mathbf{2}$. The roots are near $x \approx -0.7$, $x = 1$ exactly, and $x \approx 2.7$.
+  \item $f'$ is \textbf{positive} on $(-\infty, 0)$ and on $(2, +\infty)$, where the curve rises, and \textbf{negative} on $(0,2)$, where it falls.
+  \item $f'(x) = 0$ at $x = \mathbf{0}$, a \textbf{maximum}, and at $x = \mathbf{2}$, a \textbf{minimum}. You can see both as the two flat points on the drawing.
+  \item $f''$ changes sign at $x = \mathbf{1}$, halfway between the two turning points. That is the \textbf{point of inflection}, where the curve stops bending one way and starts bending the other.
+  \item At $x = 3$ we are to the right of the inflection, so the curve is \textbf{convex} there: it bends upwards.
+\end{enumerate}
+\answer{The order to read a graph in: heights first, then where it rises and falls, then where it turns, then how it bends.}
+
+\item \textbf{(a) A}, \quad \textbf{(b) B}, \quad \textbf{(c) C}, \quad \textbf{(d) D}, \quad \textbf{(e) E}, \quad \textbf{(f) F}.
+\answer{The two tests do most of the work. Only E is undefined for negative $x$, so that is $\ln x$. Only F has two separate branches, so that is $\tfrac{1}{x}$. Among the rest, A and B pass through the origin, and B is the one that goes negative. C rises to the right and D falls, so C is $e^{x}$ and D is $e^{-x}$.}
+
+\item Separate dots, not a line, because a sequence is defined only at whole numbers: there is no such thing as the $2.4$th term. The word is \textbf{discrete}.
+\begin{enumerate}
+  \item $2, 5, 8, 11, 14, 17, 20$. The dots lie exactly on a straight line, which is what arithmetic means.
+  \item $2, 3, 4.5, 6.75, 10.13, 15.19, 22.78$. The gaps widen, giving the upward curve of growth.
+  \item $100, 70, 49, 34.3, 24.01, 16.81, 11.76$. The gaps shrink, giving a curve flattening towards zero without touching it.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=A, width=5.6cm, height=4cm, axis lines=left,
+xmin=-0.5,xmax=6.5,ymin=0,ymax=23, xtick={0,2,4,6}, ytick={0,10,20},
+tick label style={font=\scriptsize}, title={\footnotesize (a) $u_n = 2+3n$}, title style={font=\footnotesize}]
+\addplot[only marks, mark=*, mark size=1.8pt, spred] coordinates {(0,2)(1,5)(2,8)(3,11)(4,14)(5,17)(6,20)};
+\end{axis}
+\begin{axis}[name=B, at={(A.east)}, xshift=0.8cm, anchor=west, width=5.6cm, height=4cm, axis lines=left,
+xmin=-0.5,xmax=6.5,ymin=0,ymax=25, xtick={0,2,4,6}, ytick={0,10,20},
+tick label style={font=\scriptsize}, title={\footnotesize (b) $v_n = 2 \times 1.5^{n}$}, title style={font=\footnotesize}]
+\addplot[only marks, mark=*, mark size=1.8pt, spred] coordinates {(0,2)(1,3)(2,4.5)(3,6.75)(4,10.13)(5,15.19)(6,22.78)};
+\end{axis}
+\begin{axis}[name=C, at={(B.east)}, xshift=0.8cm, anchor=west, width=5.6cm, height=4cm, axis lines=left,
+xmin=-0.5,xmax=6.5,ymin=0,ymax=110, xtick={0,2,4,6}, ytick={0,50,100},
+tick label style={font=\scriptsize}, title={\footnotesize (c) $w_n = 100 \times 0.7^{n}$}, title style={font=\footnotesize}]
+\addplot[only marks, mark=*, mark size=1.8pt, spred] coordinates {(0,100)(1,70)(2,49)(3,34.3)(4,24.01)(5,16.81)(6,11.76)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item They cross at $\mathbf{(0,1)}$, and the two curves are mirror images in the vertical axis. Both stay strictly above the axis.
+  \item $\ln x$ crosses at $\mathbf{(1,0)}$, and $\ln x \to -\infty$ as $x \to 0$: the vertical axis is an asymptote. It is defined only for $x > 0$.
+  \item They cross at $\mathbf{(2,4)}$ and $\mathbf{(4,16)}$. Between $2$ and $4$ the parabola is above; after $4$ the exponential takes over for good.
+  \item Starts at $\mathbf{100}$ and falls towards $\mathbf{0}$ without ever reaching it.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=A, width=6.4cm, height=4cm, axis lines=middle,
+xmin=-2.4,xmax=2.4,ymin=-0.7,ymax=6.3, xtick={0}, ytick={1},
+tick label style={font=\scriptsize}, title={\footnotesize (a) $e^{x}$ and $e^{-x}$}, title style={yshift=-0.4em,font=\footnotesize}]
+\addplot[spred, thick, samples=80, domain=-2.1:1.8] {exp(x)};
+\addplot[spblue, thick, samples=80, domain=-1.8:2.1] {exp(-x)};
+\addplot[only marks, mark=*, mark size=1.6pt, spgrey] coordinates {(0,1)};
+\end{axis}
+\begin{axis}[name=B, at={(A.east)}, xshift=1cm, anchor=west, width=6.4cm, height=4cm, axis lines=middle,
+xmin=-0.6,xmax=5.4,ymin=-2.8,ymax=2.1, xtick={1}, ytick={0},
+tick label style={font=\scriptsize}, title={\footnotesize (b) $\ln x$}, title style={yshift=-0.4em,font=\footnotesize}]
+\addplot[spred, thick, samples=120, domain=0.06:5.1] {ln(x)};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(1,0)};
+\end{axis}
+\begin{axis}[name=C, at={(A.south)}, yshift=-0.9cm, anchor=north, width=6.4cm, height=4cm, axis lines=middle,
+xmin=-0.4,xmax=5.2,ymin=-1.6,ymax=20, xtick={2,4}, ytick={4,16},
+tick label style={font=\scriptsize}, title={\footnotesize (c) $2^{x}$ and $x^{2}$}, title style={yshift=-0.4em,font=\footnotesize}]
+\addplot[spred, thick, samples=100, domain=0:4.6] {2^x};
+\addplot[spblue, thick, samples=100, domain=0:4.4] {x^2};
+\addplot[only marks, mark=*, mark size=1.6pt, spgrey] coordinates {(2,4)(4,16)};
+\end{axis}
+\begin{axis}[name=D, at={(C.east)}, xshift=1cm, anchor=west, width=6.4cm, height=4cm, axis lines=middle,
+xmin=-1,xmax=13,ymin=-12,ymax=115, xtick={0,5,10}, ytick={100},
+tick label style={font=\scriptsize}, title={\footnotesize (d) $100 \times 0.8^{x}$}, title style={yshift=-0.4em,font=\footnotesize}]
+\addplot[spred, thick, samples=100, domain=0:12.5] {100*0.8^x};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(0,100)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item Any curve with the right features will do. The simplest answers are parabolas.
+\begin{enumerate}
+  \item Rises, turns at $x = 1$, then falls, passing through $(0,2)$. For instance $f(x) = -(x-1)^{2} + 3$.
+  \item Falls, turns at $x = 2$, then rises, passing through the origin, and convex throughout. For instance $g(x) = (x-2)^{2} - 4 = x^{2} - 4x$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=A, width=6.8cm, height=4.1cm, axis lines=middle,
+xmin=-2.4,xmax=4.4,ymin=-4.4,ymax=4.4, xtick={1}, ytick={2,3},
+tick label style={font=\scriptsize}, title={\footnotesize (a) $-(x-1)^{2}+3$}, title style={yshift=-0.4em,font=\footnotesize}]
+\addplot[spred, thick, samples=100, domain=-1.8:3.8] {-(x-1)^2+3};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(1,3)(0,2)};
+\end{axis}
+\begin{axis}[name=B, at={(A.east)}, xshift=1.1cm, anchor=west, width=6.8cm, height=4.1cm, axis lines=middle,
+xmin=-1.6,xmax=5.6,ymin=-5.4,ymax=4.4, xtick={2,4}, ytick={-4},
+tick label style={font=\scriptsize}, title={\footnotesize (b) $x^{2}-4x$}, title style={yshift=-0.4em,font=\footnotesize}]
+\addplot[spred, thick, samples=100, domain=-1:5] {x^2-4*x};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(2,-4)(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item The curve shown is $f'(x) = x^{2} - 4x + 3 = (x-1)(x-3)$.
+\begin{enumerate}
+  \item $f'$ is above the axis on $(-\infty,1)$ and on $(3,+\infty)$, so $f$ is \textbf{increasing} there. It is below the axis on $(1,3)$, so $f$ is \textbf{decreasing} there.
+  \item $f'$ crosses from positive to negative at $x = \mathbf{1}$: a \textbf{maximum}. It crosses from negative to positive at $x = \mathbf{3}$: a \textbf{minimum}.
+  \item $f''$ is the \emph{slope} of the curve shown. That curve falls until its own vertex at $x = \mathbf{2}$ and rises after, so $f''$ changes sign there: a \textbf{point of inflection} of $f$ at $x = 2$.
+  \item One possible $f$ is $f(x) = \dfrac{x^{3}}{3} - 2x^{2} + 3x$, with $f(0) = 0$, a maximum at $\left(1, \tfrac{4}{3}\right)$, an inflection at $\left(2, \tfrac{2}{3}\right)$ and a minimum at $(3, 0)$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.4cm, height=4.8cm, axis lines=middle,
+xmin=-0.6, xmax=4.6, ymin=-1.1, ymax=2.4,
+xtick={1,2,3,4}, ytick={0.6667,1.3333}, yticklabels={$\tfrac{2}{3}$,$\tfrac{4}{3}$},
+tick label style={font=\footnotesize}, ylabel={$f(x)$}, label style={font=\footnotesize}]
+\addplot[spred, thick, samples=140, domain=-0.35:4.35] {x^3/3-2*x^2+3*x};
+\addplot[only marks, mark=*, mark size=1.8pt, spblue] coordinates {(1,1.3333)(3,0)};
+\addplot[only marks, mark=square*, mark size=1.6pt, spgrey] coordinates {(2,0.6667)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\answer{The rule to keep: the \emph{sign} of the lower curve tells you whether the upper one rises or falls, and the \emph{slope} of the lower curve tells you how the upper one bends.}
+
+\item $f(0) = 0$. Roots: $x^{2}(x-3) = 0$, so $x = 0$ (double) and $x = 3$. \\
+$f' = 3x^{2}-6x = 3x(x-2)$, zeros at $0$ and $2$. $f'' = 6x - 6$, so $f''(0) = -6 < 0$ and $f''(2) = 6 > 0$: \textbf{maximum} at $\mathbf{(0,0)}$ and \textbf{minimum} at $\mathbf{(2,-4)}$. \\
+$f'' = 0$ at $x = 1$ with a sign change: \textbf{inflection} at $\mathbf{(1,-2)}$, concave before, convex after. \\
+For large $|x|$ the $x^{3}$ term rules: $f \to +\infty$ to the right and $f \to -\infty$ to the left.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.6cm, height=5.2cm, axis lines=middle,
+xmin=-1.5, xmax=4.1, ymin=-6.4, ymax=5.4,
+xtick={1,2,3}, ytick={-2,-4}, tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=160, domain=-1.25:3.75] {x^3-3*x^2};
+\addplot[only marks, mark=*, mark size=1.9pt, spblue] coordinates {(0,0)(2,-4)(3,0)};
+\addplot[only marks, mark=square*, mark size=1.7pt, spgrey] coordinates {(1,-2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item $f(0) = 0$, and since $e^{-x}$ is never zero the only root is $x = \mathbf{0}$, a double one. \\
+$f' = x(2-x)e^{-x}$, zeros at $0$ and $2$. The exponential is positive, so the sign is that of $x(2-x)$: negative before $0$, positive on $(0,2)$, negative after $2$. So $x = 0$ is a \textbf{minimum}, at $(0,0)$, and $x = 2$ is a \textbf{maximum}, at $\left(2, \dfrac{4}{e^{2}}\right) \approx (2, 0.54)$. \\
+As $x$ grows the exponential beats the square, so $f(x) \to 0$ from above: the curve comes back down towards the axis without touching it. Going left from $0$ it climbs steeply, since $x^{2}$ grows and $e^{-x}$ grows too.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.6cm, height=5cm, axis lines=middle,
+xmin=-1.3, xmax=9.4, ymin=-0.4, ymax=3.1,
+xtick={2,4,6,8}, ytick={0.5413}, yticklabels={$\tfrac{4}{e^{2}}$},
+tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=180, domain=-1.1:9.1] {x^2*exp(-x)};
+\addplot[only marks, mark=*, mark size=1.9pt, spblue] coordinates {(0,0)(2,0.5413)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item Start at $(0,3)$, climb to a maximum at $x = 1$, come down through $(4,0)$, and keep falling but bending \emph{upwards} after $x = 3$, so the curve flattens out and turns back up. One exact answer is
+  \[
+  f(x) = 0.15x^{3} - 1.35x^{2} + 2.25x + 3,
+  \]
+  with a maximum at $(1, 4.05)$, an inflection at $(3, 1.65)$ and a minimum at $(5, -0.75)$.
+  \item Rising everywhere, concave everywhere, crossing the axis at $x = 1$, and plunging to $-\infty$ as $x$ approaches zero. That is exactly $\mathbf{\ln x}$, which you drew in question $80$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=A, width=7cm, height=4.4cm, axis lines=middle,
+xmin=-0.9,xmax=6.4,ymin=-2.1,ymax=5.4, xtick={1,3,4,5}, ytick={3},
+tick label style={font=\scriptsize}, title={\footnotesize (a)}, title style={yshift=-0.4em,font=\footnotesize}]
+\addplot[spred, thick, samples=140, domain=-0.6:6.1] {0.15*x^3-1.35*x^2+2.25*x+3};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(0,3)(1,4.05)(4,0)(5,-0.75)};
+\addplot[only marks, mark=square*, mark size=1.5pt, spgrey] coordinates {(3,1.65)};
+\end{axis}
+\begin{axis}[name=B, at={(A.east)}, xshift=1.1cm, anchor=west, width=7cm, height=4.4cm, axis lines=middle,
+xmin=-0.6,xmax=5.6,ymin=-3.1,ymax=2.4, xtick={1}, ytick={0},
+tick label style={font=\scriptsize}, title={\footnotesize (b) $g(x) = \ln x$}, title style={yshift=-0.4em,font=\footnotesize}]
+\addplot[spred, thick, samples=130, domain=0.05:5.3] {ln(x)};
+\addplot[only marks, mark=*, mark size=1.6pt, spblue] coordinates {(1,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Mixed applied problems}
+
+\begin{enumerate}[start=86]
+
+\item The customer is \textbf{wrong}. The multiplier is $1.2 \times 0.8 = \mathbf{0.96}$, a fall of $\mathbf{4\%}$. The $20\%$ cut is applied to a larger number than the $20\%$ rise was, so it takes away more.
+
+\item \begin{enumerate}
+  \item $0.85 \times 0.8 = \mathbf{0.68}$, so the price is $\mathbf{\text{\euro}1700}$.
+  \item A single discount of $\mathbf{32\%}$.
+  \item Because the second discount applies to the already reduced price, not to the original one. Adding the percentages would mean both were taken off the same base.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $18 + 3 \times 24 = \mathbf{90}$ seats.
+  \item $\dfrac{25 \times (18+90)}{2} = \mathbf{1350}$ seats.
+  \item $1350 \times 40 = \mathbf{\text{\euro}54{,}000}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $R(Q) = 120Q - 3Q^{2}$, so $R'(Q) = 120 - 6Q$.
+  \item $R' = 0$ at $Q = \mathbf{20}$, with $R'' = -6 < 0$. The price is $P = \mathbf{60}$.
+  \item $R(20) = \mathbf{1200}$.
+  \item \textbf{No}, except when costs are zero. Profit subtracts cost, so its derivative is $R' - C'$, which is zero at a smaller output whenever marginal cost is positive.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $C'(Q) = \mathbf{3Q^{2} - 18Q + 30}$.
+  \item $C'' = 6Q - 18$, zero at $Q = \mathbf{3}$, and $C''' = 6 > 0$, so that really is the smallest value of $C'$.
+  \item $C'(3) = 27 - 54 + 30 = \mathbf{3}$.
+  \item $Q = 3$ is where $C''$ changes sign, so it is the \textbf{point of inflection} of the cost curve: the output at which the cost curve stops flattening and starts steepening.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $1.1^{t} = 3$.
+  \item $t = \dfrac{1.10}{0.095} \approx \mathbf{11.6}$ years.
+  \item $0.8^{t} = 0.25$, so $t = \dfrac{-1.38}{-0.223} \approx \mathbf{6.2}$ years.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $V(n) = 40{,}000 \times 0.75^{n}$, and $V(4) = \mathbf{\text{\euro}12{,}656.25}$.
+  \item $\ln 0.75 = 1.10 - 1.38 = -0.28$, so $n = \dfrac{-0.69}{-0.28} \approx \mathbf{2.5}$ years.
+  \item \textbf{No}. Each year the machine keeps three quarters of whatever is left, and three quarters of a positive number is still positive. The value approaches zero but never reaches it.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item Revenue multiplier $1.10 \times 0.85 = \mathbf{0.935}$, so revenue \textbf{falls by $6.5\%$}, from \euro$10{,}000$ to \euro$9350$.
+  \item Revenue is unchanged when the quantity multiplier is $\dfrac{1}{1.10} \approx 0.909$, that is a fall of about $\mathbf{9.1\%}$. Anything worse than that and the firm loses revenue.
+  \item On revenue alone it was a bad idea. But revenue is not profit: selling $75$ fewer units also saves their production cost, so the firm could still be better off. The missing information is \textbf{marginal cost}.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item Offer A: $10{,}000 \times 1.04^{10}$. \quad Offer B: $10{,}000 \times 1.45 = \mathbf{\text{\euro}14{,}500}$.
+  \item $1.04^{10} = 1.04^{5} \times 1.04^{5} \approx 1.217^{2} \approx 1.48$, so offer A is worth about $\mathbf{\text{\euro}14{,}800}$. \textbf{Offer A wins}, by roughly \euro$300$.
+  \item Because interest in later years is earned on interest already paid, not only on the original \euro$10{,}000$. Multiplying the rate by the number of years ignores that compounding entirely.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Harder questions}
+
+\begin{enumerate}[start=95]
+
+\item \begin{enumerate}
+  \item $f'(x) = 2ax + b$, and $2ax + b = 0$ gives $x = \mathbf{-\dfrac{b}{2a}}$.
+  \item If $x_1$ and $x_2$ are the roots then $f(x) = a(x-x_1)(x-x_2) = ax^{2} - a(x_1+x_2)x + a x_1 x_2$. Comparing the coefficient of $x$ with $b$ gives $x_1 + x_2 = -\dfrac{b}{a}$. The vertex sits halfway between the roots, at $\dfrac{x_1+x_2}{2} = -\dfrac{b}{2a}$: the same answer.
+  \item $f''(x) = 2a$, a constant that is never zero. A point of inflection needs $f''$ to \emph{change sign}, which a non-zero constant cannot do.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item Product rule with a chain rule inside the first factor:
+  \[
+  3\left(x^{2}+1\right)^{2}(2x)e^{-x} - \left(x^{2}+1\right)^{3}e^{-x} = \left(x^{2}+1\right)^{2}e^{-x}\left(6x - x^{2} - 1\right).
+  \]
+  \item Chain rule with $\ln$ outside and $\ln$ inside: $\dfrac{1}{\ln x} \times \dfrac{1}{x} = \dfrac{1}{x \ln x}$.
+  \item $4x^{3}e^{-x} - x^{4}e^{-x} = x^{3}e^{-x}(4-x)$.
+  \item Quotient rule with a chain rule on top:
+  \[
+  \frac{2e^{2x}\left(x^{2}+1\right) - e^{2x}(2x)}{\left(x^{2}+1\right)^{2}} = \frac{2e^{2x}\left(x^{2}-x+1\right)}{\left(x^{2}+1\right)^{2}}.
+  \]
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item Product rule: $f'(x) = n x^{n-1}e^{-x} - x^{n}e^{-x}$. Taking out $x^{n-1}e^{-x}$ gives $f'(x) = x^{n-1}e^{-x}(n-x)$.
+  \item For $x > 0$ both $x^{n-1}$ and $e^{-x}$ are strictly positive, so the sign of $f'$ is the sign of $n - x$: positive before $n$, negative after. So $f$ rises then falls, with a single maximum at $x = \mathbf{n}$.
+  \item With $n = 4$ the formula gives $f' = x^{3}e^{-x}(4-x)$ and a maximum at $x = 4$, exactly question $96$(c).
+\end{enumerate}
+\answer{A general result worth remembering: the bigger the power, the further right the peak, but the exponential always wins in the end.}
+
+\item \begin{enumerate}
+  \item $f'(x) = 1 - \dfrac{1}{x} = \dfrac{x-1}{x}$, zero at $x = \mathbf{1}$.
+  \item $f''(x) = \dfrac{1}{x^{2}} > 0$ for every $x > 0$, so $f$ is convex and $x = 1$ is a \textbf{global minimum}.
+  \item The minimum value is $f(1) = 1$. So $x - \ln x \geq 1$ for every $x > 0$, which rearranges to $\ln x \leq x - 1$, with equality only at $x = 1$. This is the same fact as question $54$(c): near $x = 1$ the tangent to $\ln x$ is the line $x-1$, and a concave curve never rises above its tangent.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $\dfrac{dQ}{dP} = -2$, so
+  \[
+  E = -2 \times \frac{P}{100-2P} = \frac{-2P}{2(50-P)} = \mathbf{\frac{P}{P-50}}.
+  \]
+  \item $E(20) = -\tfrac{2}{3}$, \textbf{inelastic} since $|E| < 1$. And $E(40) = -4$, \textbf{elastic}.
+  \item $\dfrac{P}{P-50} = -1$ gives $P = 50 - P$, so $P = \mathbf{25}$.
+  \item $R = 100P - 2P^{2}$, so $R' = 100 - 4P = 0$ at $P = \mathbf{25}$, with $R'' = -4 < 0$. The maximum revenue is $1250$.
+
+  The two answers coincide, and that is the point: \textbf{revenue is maximised exactly where elasticity equals $-1$}. Below that price demand is inelastic, so raising the price raises revenue; above it demand is elastic, so raising the price lowers it.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $1000 \times 1.08 = \mathbf{\text{\euro}1080}$.
+  \item $1000 \times 1.02^{4}$. Now $1.02^{2} = 1.0404$ and $1.0404^{2} \approx 1.0824$, so about $\mathbf{\text{\euro}1082.43}$, which is \textbf{larger}. Interest paid earlier starts earning interest itself.
+  \item As $m$ grows, $\left(1 + \dfrac{0.08}{m}\right)^{m}$ increases towards $e^{0.08}$. This is continuous compounding, and the value is
+  \[
+  1000\,e^{0.08} \approx \mathbf{\text{\euro}1083.29}.
+  \]
+  Notice how little is gained beyond quarterly compounding: the gap between $1082.43$ and $1083.29$ is under a euro.
+\end{enumerate}
+
+\end{enumerate}
+
+
+% ==================================================================
+\section{Exam-style problems}
+
+\begin{enumerate}[start=101]
+
+\item \begin{enumerate}
+  \item $\pi(Q) = 90Q - 3Q^{2} - 18Q - 189 = \mathbf{-3Q^{2} + 72Q - 189}$.
+  \item $R'(Q) = 90 - 6Q$ and $C'(Q) = 18$. They are equal when $90 - 6Q = 18$, so $Q = \mathbf{12}$.
+  \item $\pi' = 72 - 6Q = 0$ gives $Q^{*} = \mathbf{12}$, a maximum since $\pi'' = -6 < 0$. The profit is $\pi(12) = -432 + 864 - 189 = \mathbf{243}$. \answer{The two agree because $\pi = R - C$, so $\pi' = R' - C'$, and $\pi' = 0$ is exactly $R' = C'$. Marginal revenue equals marginal cost at the maximum, always.}
+  \item $Q^{2} - 24Q + 63 = 0$ with $\Delta = 576 - 252 = 324$, so $Q = \dfrac{24 \pm 18}{2}$: $\mathbf{3}$ and $\mathbf{21}$. The midpoint is $12$, as symmetry demands.
+  \item $P = \dfrac{R}{Q} = 90 - 3Q$, so at $Q = 12$ the price is $90 - 36 = \mathbf{54}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $A(x) = x + 36x^{-1}$, so $A'(x) = 1 - \dfrac{36}{x^{2}}$.
+  \item $A' = 0$ gives $x^{2} = 36$, so $x = \pm 6$; only $x = \mathbf{6}$ makes sense since $x > 0$. And $A'' = \dfrac{72}{x^{3}} > 0$ for $x > 0$, so it is a minimum.
+  \item $A(6) = 6 + 6 = \mathbf{12}$.
+  \item As $x \to 0$, the term $\tfrac{36}{x} \to +\infty$: the fixed cost is spread over almost nothing, so average cost explodes. As $x$ grows, $\tfrac{36}{x} \to 0$ but $x$ itself grows, so average cost rises again: the plant is being pushed beyond its efficient scale. High at both ends, lowest in the middle.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $R = P(90-3P) = \mathbf{-3P^{2} + 90P}$.
+  \item $-3P(P-30)$, so revenue is zero at $P = \mathbf{0}$ and $P = \mathbf{30}$. Halfway between, $P = \mathbf{15}$, with $R(15) = -675 + 1350 = \mathbf{675}$ hundred euros.
+  \item $C = 6(90-3P) + 240 = 540 - 18P + 240 = \mathbf{780 - 18P}$, so
+  \[
+  \pi(P) = -3P^{2} + 90P - (780 - 18P) = \mathbf{-3P^{2} + 108P - 780}.
+  \]
+  \answer{Cost \emph{falls} as the price rises, because a dearer ticket means fewer people to seat.}
+  \item $\pi' = -6P + 108 = 0$ gives $P^{*} = \mathbf{\text{\euro}18}$, a maximum since $\pi'' = -6 < 0$. The profit is $\pi(18) = -972 + 1944 - 780 = \mathbf{192}$ hundred euros.
+  \item $P^{2} - 36P + 260 = 0$ with $\Delta = 1296 - 1040 = 256$, so $P = \dfrac{36 \pm 16}{2}$: $\mathbf{\text{\euro}10}$ and $\mathbf{\text{\euro}26}$, whose midpoint is $18$. \\
+  The profit-maximising price is higher because serving customers costs money. Raising the price above $15$ loses revenue, but it also sheds the customers who cost more to seat than they paid, and up to $P = 18$ that saving wins. In symbols, $\pi' = R' - C'$ with $C' = -18 < 0$, so $\pi'$ is still positive where $R'$ has already reached zero.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $C'(Q) = \mathbf{3Q^{2} - 24Q + 60}$.
+  \item $C'' = 6Q - 24 = 0$ at $Q = \mathbf{4}$, and $C''' = 6 > 0$, so $C'$ really is smallest there.
+  \item $C'(4) = 48 - 96 + 60 = \mathbf{12}$, and $C(4) = 64 - 192 + 240 + 100 = \mathbf{212}$.
+  \item $Q = 4$ is where $C''$ changes sign, so it is the \textbf{point of inflection} of the cost curve: the output at which costs stop flattening and start steepening. Below it each extra unit is cheaper than the last; above it each extra unit is dearer.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $V(t) = 200{,}000 \times 0.85^{t}$, a \textbf{geometric} sequence: the same multiplier every year, not the same amount.
+  \item $0.85^{2} = 0.7225$, so $V(2) = \mathbf{\text{\euro}144{,}500}$.
+  \item Solve $0.85^{t} = 0.5$, that is $t = \dfrac{\ln 0.5}{\ln 0.85} = \dfrac{-0.69}{-0.163} \approx \mathbf{4.2}$ years.
+  \item \textbf{No.} Each year it keeps $85\%$ of a positive number, which is still positive. It approaches zero without reaching it.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $f(0) = \mathbf{-16}$. Roots: $x = 1$ (simple) and $x = \mathbf{4}$ (double).
+  \item $f' = 3x^{2} - 18x + 24 = \mathbf{3(x-2)(x-4)}$, zeros at $2$ and $4$. With $f'' = 6x - 18$: $f''(2) = -6 < 0$, a \textbf{maximum} at $\mathbf{(2, 4)}$; $f''(4) = 6 > 0$, a \textbf{minimum} at $\mathbf{(4, 0)}$.
+  \item $f'' = 0$ at $x = 3$ with a sign change, so the inflection is $\mathbf{(3, 2)}$, and $f$ is \textbf{convex on $(3, +\infty)$}.
+  \item See the drawing below.
+  \item A double root means the curve \emph{touches} the axis rather than crossing it, and touching without crossing forces a horizontal tangent. So $x = 4$ had to be both a root and a turning point.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.6cm, height=4.8cm, axis lines=middle,
+xmin=-0.5, xmax=5.6, ymin=-19, ymax=9,
+xtick={1,2,3,4}, ytick={-16,2,4}, tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=160, domain=-0.25:5.3] {x^3-9*x^2+24*x-16};
+\addplot[only marks, mark=*, mark size=1.8pt, spblue] coordinates {(1,0)(2,4)(4,0)(0,-16)};
+\addplot[only marks, mark=square*, mark size=1.6pt, spgrey] coordinates {(3,2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item $f'$ is above the axis between $2$ and $5$, so $f$ is \textbf{increasing on $(2,5)$} and \textbf{decreasing} outside it.
+  \item $f'$ crosses from negative to positive at $x = 2$: a \textbf{minimum}. It crosses from positive to negative at $x = 5$: a \textbf{maximum}.
+  \item $f$ rises fastest where $f'$ is largest, at the vertex of the parabola, $x = \mathbf{3.5}$. On the graph of $f$ that is the \textbf{point of inflection}.
+  \item One possible $f$ is $f(x) = -\dfrac{x^{3}}{3} + \dfrac{7x^{2}}{2} - 10x$, with $f(0) = 0$, a minimum at $\left(2, -\tfrac{26}{3}\right)$, an inflection at $\left(3.5, -\tfrac{77}{12}\right)$ and a maximum at $\left(5, -\tfrac{25}{6}\right)$.
+  \item $f'' = 7 - 2x$, zero at $x = 3.5$, confirming (c).
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.6cm, height=4.4cm, axis lines=middle,
+xmin=-0.6, xmax=6.6, ymin=-11, ymax=3.4,
+xtick={2,3.5,5}, ytick={-8.667,-4.167}, yticklabels={$-\tfrac{26}{3}$,$-\tfrac{25}{6}$},
+tick label style={font=\footnotesize}, ylabel={$f(x)$}, label style={font=\footnotesize}]
+\addplot[spred, thick, samples=150, domain=-0.35:6.4] {-x^3/3+7*x^2/2-10*x};
+\addplot[only marks, mark=*, mark size=1.8pt, spblue] coordinates {(2,-8.667)(5,-4.167)(0,0)};
+\addplot[only marks, mark=square*, mark size=1.6pt, spgrey] coordinates {(3.5,-6.417)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item $M(0) = \mathbf{0}$. Since $e^{-t/4} > 0$ for every $t$, the product $80\,t\,e^{-t/4}$ is zero only when $t = 0$.
+  \item Product rule, with a chain rule in the second factor:
+  \[
+  M'(t) = 80e^{-t/4} + 80t\left(-\tfrac{1}{4}\right)e^{-t/4} = 80e^{-t/4}\left(1 - \tfrac{t}{4}\right) = 20\,(4-t)\,e^{-t/4}. \qquad \checkmark
+  \]
+  \item $e^{-t/4} > 0$ always, so the sign of $M'$ is the sign of $4 - t$: positive before month $4$, negative after. Sales peak at $t = \mathbf{4}$, at
+  $M(4) = 320e^{-1} = \mathbf{\dfrac{320}{e}} \approx 118$ hundred units.
+  \item $M'' = 0$ at $t = \mathbf{8}$, with a sign change, so the inflection is $\left(8, \dfrac{640}{e^{2}}\right) \approx (8, 87)$. Since $e^{-t/4} > 0$, $M'' > 0$ exactly when $t > 8$: $M$ is \textbf{convex on $(8, +\infty)$}. \\
+  Month $8$ is where the decline stops accelerating. Sales are still falling, but from there they fall more and more slowly.
+  \item $M(t) \to \mathbf{0}$: the exponential beats the linear factor. Commercially the product fades away, so the pharmacy cannot rely on this launch indefinitely.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=4.6cm, axis lines=middle,
+xmin=-0.8, xmax=18, ymin=-14, ymax=145,
+xtick={4,8,12,16}, ytick={87,118}, yticklabels={$\tfrac{640}{e^{2}}$,$\tfrac{320}{e}$},
+tick label style={font=\footnotesize},
+xlabel={$t$ (months)}, ylabel={$M(t)$}, label style={font=\footnotesize}]
+\addplot[spred, thick, samples=170, domain=0:17.5] {80*x*exp(-x/4)};
+\addplot[only marks, mark=*, mark size=1.8pt, spblue] coordinates {(0,0)(4,117.72)};
+\addplot[only marks, mark=square*, mark size=1.6pt, spgrey] coordinates {(8,86.61)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item \begin{enumerate}
+  \item The first deposit compounds for $8$ years, the last for $1$, so the total is
+  \[
+  500\left(1.04 + 1.04^{2} + \cdots + 1.04^{8}\right) = 500 \times 1.04 \times \frac{1.04^{8}-1}{0.04} \approx \mathbf{\text{\euro}4791}.
+  \]
+  The \textbf{first} deposit has grown most: it has had the longest to compound.
+  \item $\dfrac{40 \times 41}{2} = \mathbf{820}$.
+  \item Terms are $5 + 4k$ and the last is $81$, so $4k = 76$ and $k = 19$: that is $\mathbf{20}$ terms. Sum $= \dfrac{20(5+81)}{2} = \mathbf{860}$.
+  \item The mattress gives $8 \times 500 = 4000$, so the saver is ahead by
+  $500 \times 1.04 \times \dfrac{1.04^{8}-1}{0.04} - 4000 \approx \mathbf{\text{\euro}791}$.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $U_x = \mathbf{y^{2} + 4}$ and $U_y = \mathbf{2xy}$.
+  \item $U_x$ is the marginal utility of $x$: the extra satisfaction from one more unit of $x$, holding $y$ fixed. It does \textbf{not} depend on $x$ at all, only on $y$.
+  \item $Q_K = \mathbf{7 + 3L}$ and $Q_L = \mathbf{3K}$.
+  \item $Q_L(8) = \mathbf{24}$. Since $Q_L = 3K$ is proportional to $K$, doubling capital would \textbf{double} the marginal product of labour.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $C(20) = 200 + 200 + 50 = \mathbf{450}$, and $C'(x) = x + 10$, so $C'(20) = \mathbf{30}$.
+  \item $y = 30(x - 20) + 450 = \mathbf{30x - 150}$.
+  \item The slope is marginal cost: starting from $20$ units, the next unit costs about \textbf{30 euros}. The units are euros per unit of output.
+  \item The tangent estimates $C(21) \approx 30(21) - 150 = \mathbf{480}$. Exactly, $C(21) = \tfrac{441}{2} + 210 + 50 = \mathbf{480.5}$. \\
+  The estimate is \textbf{too low}, by $0.5$. That is because $C'' = 1 > 0$, so the cost curve is convex and lies above its tangent everywhere.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $\pi(Q) = -2\left(Q^{2} - 14Q\right) - 80 = -2\left[(Q-7)^{2} - 49\right] - 80 = \mathbf{-2(Q-7)^{2} + 18}$. A square is never negative, so the maximum is $\mathbf{18}$ at $Q = \mathbf{7}$.
+  \item $\pi' = -4Q + 28 = 0$ gives $Q = 7$, and $\pi(7) = -98 + 196 - 80 = 18$. The same.
+  \item $Q^{2} - 14Q + 40 = 0$ with $\Delta = 196 - 160 = 36$, so $Q = \dfrac{14 \pm 6}{2}$: $\mathbf{4}$ and $\mathbf{10}$. Their midpoint is $7$, the maximum, as symmetry requires.
+  \item The new profit is $-2Q^{2} + 28Q - 98 = \mathbf{-2(Q-7)^{2}}$. The maximum is now $\mathbf{0}$, still at $Q = 7$, and $Q^{2} - 14Q + 49 = 0$ has $\Delta = 0$, so there is one break-even point, $Q = 7$. \\
+  The two break-even points have collided with the vertex: the firm can no longer make a profit at any output. At its very best it exactly covers its costs.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item $A(t) = 400 \times 1.1^{t}$ and $B(t) = 900 \times 1.05^{t}$.
+  \item $400 \times 1.1^{t} = 900 \times 1.05^{t}$, so $\dfrac{1.1^{t}}{1.05^{t}} = \dfrac{900}{400} = \dfrac{9}{4}$, that is $\left(\dfrac{1.1}{1.05}\right)^{t} = \mathbf{2.25}$.
+  \item Taking logarithms, $t\left(\ln 1.1 - \ln 1.05\right) = \ln 9 - \ln 4 = 2\ln 3 - 2\ln 2 = 2.20 - 1.38 = 0.82$, so
+  \[
+  t = \frac{0.82}{0.095 - 0.049} = \frac{0.82}{0.046} \approx \mathbf{17.8} \text{ years}.
+  \]
+  \item The ratio of the two GDPs is $\dfrac{400}{900}\left(\dfrac{1.1}{1.05}\right)^{t}$. The bracket is bigger than $1$, so raising it to higher and higher powers sends it to infinity, and no fixed starting ratio can hold it back for ever. A head start is a constant; a growth advantage compounds.
+\end{enumerate}
+
+\item \begin{enumerate}
+  \item The multiplier is $0.8 \times 1.2 = 0.96$, so the price is $\mathbf{4\%}$ \textbf{below} where it started. The rise is applied to a smaller number than the fall was.
+  \item The product rule is missing: $\left(x^{2}e^{3x}\right)' = 2xe^{3x} + 3x^{2}e^{3x} = \mathbf{x(3x+2)e^{3x}}$.
+  \item You cannot divide the total growth by the years. The yearly multiplier is $\sqrt[4]{2} \approx 1.19$, that is about $\mathbf{+19\%}$ a year.
+  \item $f''(a) = 0$ is not enough: $f''$ must \emph{change sign}. Take $f(x) = (x-2)^{4}$, where $f'(2) = f''(2) = 0$ but the point is a \textbf{minimum}.
+  \item The roots are $2$ and $8$ and the parabola opens \emph{downwards}, so it is positive \textbf{between} them: the firm makes money for $\mathbf{2 < Q < 8}$, and loses money outside.
+  \item For $f_y$, the $x^{2}$ is a constant: $f_y = \mathbf{x^{2}}$. The answer given is $f_x$ with an extra $y$.
+\end{enumerate}
+
+
+\end{enumerate}
+
+\vspace{1.5em}
+\noindent{\color{spred}\rule{\textwidth}{0.8pt}}\\[0.5em]
+\noindent{\color{spgrey}\small If an answer here disagrees with yours and you cannot see why, bring it to a session or send it by email. A disagreement you have thought about is worth more than ten exercises you got right first time.}
+
+\end{document}

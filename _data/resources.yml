@@ -5,12 +5,17 @@
 - id: revision
   title: "Revision Booklet: All Topics"
   course: "Mathematics"
-  description: "114 questions in eleven parts, following the course in order, from mental arithmetic to exam-style problems. No calculator needed."
-  url: /files/revision-booklet.pdf
-- title: "Revision Booklet: Solutions"
+  description: "The whole course in eleven parts, from mental arithmetic to exam-style problems, with every solution worked step by step behind a click. No calculator needed."
+  url: /resources/revision-booklet/
+- title: "Revision Booklet: Questions (PDF)"
   parent: revision
   course: "Mathematics"
-  description: "Every question worked step by step. Do a whole exercise before you open it."
+  description: "The same questions, ready to print."
+  url: /files/revision-booklet.pdf
+- title: "Revision Booklet: Solutions (PDF)"
+  parent: revision
+  course: "Mathematics"
+  description: "The worked solutions, ready to print. Do a whole exercise before you open them."
   url: /files/revision-booklet-solutions.pdf
 - id: fractions
   title: "Fractions and Exponents: The Algebra Behind Every Problem"

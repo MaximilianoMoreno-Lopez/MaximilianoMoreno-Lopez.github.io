@@ -1,0 +1,1267 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{eurosym}
+\usepackage{booktabs}
+\usepackage[margin=2.3cm,top=2.6cm,bottom=2.4cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{multicol}
+
+\definecolor{spred}{RGB}{224,53,49}
+\definecolor{spgrey}{RGB}{110,110,110}
+\definecolor{spblue}{RGB}{40,90,160}
+\definecolor{splight}{RGB}{247,247,247}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries}{\thesection.}{0.5em}{}[\vspace{-0.6em}{\color{spred}\rule{\textwidth}{0.8pt}}]
+\titlespacing{\section}{0pt}{1.3em}{0.7em}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{spgrey}}{}{0em}{}
+\titlespacing{\subsection}{0pt}{1.0em}{0.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{spgrey} Mathematics, Introductory level \quad$\cdot$\quad Revision booklet}
+\fancyfoot[R]{\footnotesize\color{spgrey} \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\setlist[enumerate,1]{label=\textbf{\arabic*.}, leftmargin=1.7em, itemsep=0.65em}
+\setlist[enumerate,2]{label=\textbf{(\alph*)}, leftmargin=1.9em, itemsep=0.3em, topsep=0.3em}
+
+\newcommand{\shorthint}[1]{\par\smallskip{\footnotesize\color{spgrey}#1}}
+\newcommand{\answer}[1]{\par\smallskip{\color{spblue}$\rightarrow$ #1}}
+
+\newcommand{\booktitle}[1]{%
+  \thispagestyle{fancy}%
+  \noindent{\fontsize{18}{18}\selectfont\bfseries\color{spred}SciencesPo}\hfill{\footnotesize\color{spgrey}Collège universitaire}\\[0.6em]
+  {\color{spred}\rule{\textwidth}{1.2pt}}\\[0.7em]
+  {\Large\bfseries Revision booklet, all topics}\\[0.35em]
+  {\large #1}\\[0.7em]
+  {\footnotesize Maximiliano Moreno-López \quad$\cdot$\quad \texttt{maximiliano.morenolopez@sciencespo.fr}}\\[0.4em]
+  {\color{spred}\rule{\textwidth}{1.2pt}}\\[1.2em]
+}
+
+\newcommand{\lntable}{%
+\begin{center}
+\colorbox{splight}{%
+\begin{minipage}{0.93\textwidth}
+\vspace{0.5em}
+\begin{center}
+{\footnotesize\bfseries\color{spgrey} Logarithm table, for Part 4 and anywhere else you need it}\\[0.5em]
+{\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$\ln 2 = 0.69$ & $\ln 3 = 1.10$ & $\ln 5 = 1.61$ & $\ln 7 = 1.95$ & $\ln 10 = 2.30$ & $\ln 1 = 0$ \\
+$\ln 1.05 = 0.049$ & $\ln 1.1 = 0.095$ & $\ln 1.2 = 0.182$ & $\ln 0.9 = -0.105$ & $\ln 0.8 = -0.223$ & $e \approx 2.72$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\vspace{0.4em}
+\end{minipage}}
+\end{center}
+}
+\begin{document}
+
+\booktitle{Questions}
+
+\noindent{\color{spgrey}\small No calculator anywhere in this booklet. There are $114$ questions in eleven parts, following the course in order. Full solutions are in the companion document: do a whole exercise before you open it.}
+
+\vspace{0.9em}
+
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+{\footnotesize\color{spgrey}
+\textbf{1.} Warm-up without a calculator \\
+\textbf{2.} Rates, sequences and sums \\
+\textbf{3.} Quadratics \\
+\textbf{4.} Exponentials and logarithms \\
+\textbf{5.} Differentiation \\
+\textbf{6.} Optimisation and the study of a function}
+\end{minipage}%
+\begin{minipage}[t]{0.49\textwidth}
+{\footnotesize\color{spgrey}
+\textbf{7.} Partial derivatives \\
+\textbf{8.} Drawing and reading graphs \\
+\textbf{9.} Mixed applied problems \\
+\textbf{10.} Harder questions \\
+\textbf{11.} Exam-style problems, \textbf{the ones to do before the exam}}
+\end{minipage}
+
+\vspace{0.9em}
+
+\lntable
+
+\vspace{0.4em}
+
+% ==================================================================
+\section{Warm-up without a calculator}
+
+\begin{enumerate}
+
+\item Compute in your head. For each one, say which shortcut you used.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $45 \times 12$
+  \item $25 \times 36$
+  \item $\tfrac{7}{8}$ of $320$
+  \item $0.25 \times 480$
+  \item $608 - 299$
+  \item $5 \times 86$
+\end{enumerate}
+\end{multicols}
+
+\item Decimals. Watch where the point lands.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $2.4 \times 1.5$
+  \item $0.6 \times 0.8$
+  \item $3.6 \div 0.09$
+  \item $0.56 \div 0.8$
+  \item $1.2 \times 0.05$
+  \item $0.144 \div 1.2$
+\end{enumerate}
+\end{multicols}
+\shorthint{For a division by a decimal, multiply both numbers by $10$, $100$ or $1000$ until the divisor is a whole number.}
+
+\item Fractions. Give every answer in lowest terms.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $\dfrac{42}{56}$
+  \item $\dfrac{2}{3} \times \dfrac{9}{8}$
+  \item $\dfrac{3}{4} \div \dfrac{1}{8}$
+  \item $\dfrac{1}{3} + \dfrac{1}{4}$
+  \item $\dfrac{5}{6} - \dfrac{1}{4}$
+  \item $\tfrac{3}{8}$ of $400$
+\end{enumerate}
+\end{multicols}
+
+\item Percentages.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $15\%$ of $240$
+  \item $2.5\%$ of $800$
+  \item $\tfrac{7}{8}$ as a percentage
+  \item $0.045$ as a percentage
+  \item $18$ out of $120$, as a percentage
+  \item $350$ increased by $12\%$
+\end{enumerate}
+\end{multicols}
+
+\item Powers.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $2^{7}$
+  \item $3^{-2}$
+  \item $\left(5^{2}\right)^{3}$
+  \item $\dfrac{10^{6}}{10^{2}}$
+  \item $4^{0} + 2^{3}$
+  \item $2^{3} + 2^{3}$
+\end{enumerate}
+\end{multicols}
+\shorthint{(f) is not $2^{6}$. Adding two powers is not the same as multiplying them.}
+
+\item Order of operations.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $3 + 4 \times 5$
+  \item $(3 + 4) \times 5$
+  \item $12 - 3 \times 2^{2}$
+  \item $20 \div 4 + 6$
+  \item $2 + 3 \times (8-6)^{2}$
+  \item $-5 + 3 \times (-2)$
+\end{enumerate}
+\end{multicols}
+
+\item Negative numbers. Two of these look alike and are not.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $(-3)^{2}$
+  \item $-3^{2}$
+  \item $(-2)^{3}$
+  \item $(-8) \div (-4)$
+  \item $-7 - (-5)$
+  \item $5 - 8 \times 2$
+\end{enumerate}
+\end{multicols}
+
+\item Powers of ten and large numbers.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $\left(3 \times 10^{4}\right)\left(2 \times 10^{3}\right)$
+  \item $\dfrac{4 \times 10^{5}}{2 \times 10^{2}}$
+  \item Write $0.0003$ as a power of ten
+  \item $2.5$ million $\times\, 4$
+  \item $1\%$ of $3.2$ billion
+\end{enumerate}
+\end{multicols}
+
+\item Ratios and proportions.
+\begin{enumerate}
+  \item Split $240$ in the ratio $3 : 5$.
+  \item If $7$ identical items cost \euro$21$, what do $11$ cost?
+  \item On a map at scale $1 : 50{,}000$, how many kilometres does $4$ cm represent?
+  \item Three workers take $12$ days. How long do four workers take, at the same rate?
+\end{enumerate}
+
+\item True or false? One line of justification each.
+\begin{enumerate}
+  \item $\left(a+b\right)^{2} = a^{2} + b^{2}$
+  \item $\dfrac{a+b}{c} = \dfrac{a}{c} + \dfrac{b}{c}$
+  \item $\dfrac{a}{b+c} = \dfrac{a}{b} + \dfrac{a}{c}$
+  \item A rise of $50\%$ followed by a fall of $50\%$ brings you back to where you started.
+  \item $x^{-1}$ means the same as $-x$.
+  \item If $x^{2} = 9$ then $x = 3$.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Rates, sequences and sums}
+
+\begin{enumerate}[start=11]
+
+\item Give the multiplier.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item A rise of $7\%$
+  \item A fall of $15\%$
+  \item Multiplying by $2.5$, as a percentage change
+  \item A fall of $60\%$
+\end{enumerate}
+\end{multicols}
+
+\item Combine the changes into a single multiplier, then state the overall percentage change.
+\begin{enumerate}
+  \item A fall of $10\%$ followed by a rise of $15\%$
+  \item A fall of $25\%$ followed by a fall of $20\%$
+  \item A rise of $50\%$ followed by another rise of $50\%$
+\end{enumerate}
+
+\item Reversing a change.
+\begin{enumerate}
+  \item A price fell by $30\%$. What percentage rise brings it back to the original price?
+  \item A quantity rose by $25\%$. What multiplier undoes that?
+  \item After a rise of $15\%$, a price is \euro$230$. What was it before?
+\end{enumerate}
+\shorthint{To undo a change, divide by its multiplier. Dividing by $0.7$ is the same as multiplying by $\tfrac{1}{0.7}$.}
+
+\item For each family, say whether it is arithmetic, geometric, both, or neither, and give the common difference or common ratio where there is one.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $7,\ 12,\ 17,\ 22,\ \ldots$
+  \item $4,\ 12,\ 36,\ 108,\ \ldots$
+  \item $2,\ 5,\ 10,\ 17,\ \ldots$
+  \item $9,\ 9,\ 9,\ 9,\ \ldots$
+\end{enumerate}
+\end{multicols}
+
+\item Explicit formulas.
+\begin{enumerate}
+  \item $u$ is arithmetic with $u_0 = 11$ and $d = 7$. Give $u_n$, then compute $u_{20}$.
+  \item $v$ is geometric with $v_0 = 4$ and $q = 3$. Give $v_n$, then compute $v_4$.
+  \item $w$ is defined by $w_0 = 5$ and $w_{n+1} = w_n + 6$. Is this explicit or recursive? Give the other form.
+  \item $z$ is defined by $z_0 = 2$ and $z_{n+1} = 3 z_n$. Give the explicit form.
+\end{enumerate}
+
+\item Finding the family from two of its terms.
+\begin{enumerate}
+  \item $u$ is arithmetic with $u_3 = 17$ and $u_8 = 42$. Find $d$, then $u_0$, then $u_n$.
+  \item $v$ is geometric with $v_2 = 18$ and $v_4 = 162$. Find $q$, then $v_0$, then $v_n$.
+\end{enumerate}
+\shorthint{In (a), going from $u_3$ to $u_8$ means adding $d$ five times. In (b), going from $v_2$ to $v_4$ means multiplying by $q$ twice.}
+
+\item Sums. Name the formula you are using before you use it.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $1 + 2 + 3 + \cdots + 60$
+  \item $4 + 9 + 14 + \cdots + 104$
+  \item $3 + 6 + 12 + \cdots + 192$
+  \item $2 + 6 + 18 + \cdots + 2 \times 3^{6}$
+\end{enumerate}
+\end{multicols}
+\shorthint{For (b), first work out how many terms there are. For (c) and (d), first find the ratio and the number of terms.}
+
+\item More sums.
+\begin{enumerate}
+  \item $1 + 3 + 5 + \cdots + 39$, the odd numbers up to $39$.
+  \item $1 + 2 + 4 + 8 + \cdots + 1024$.
+  \item Write, with the formula and without computing it, the sum $1 + 1.05 + 1.05^{2} + \cdots + 1.05^{19}$.
+\end{enumerate}
+
+\item A starting salary is \euro$28{,}000$ and rises by \euro$900$ every year.
+\begin{enumerate}
+  \item Is the salary arithmetic or geometric? Give $u_n$, with $u_0$ the starting salary.
+  \item What is the salary in year $10$?
+  \item What is the total earned over the first eleven years, that is from year $0$ to year $10$ inclusive?
+\end{enumerate}
+
+\item A machine bought for \euro$40{,}000$ loses $25\%$ of its value every year.
+\begin{enumerate}
+  \item Give the value $V_n$ after $n$ years.
+  \item Compute the value after $4$ years.
+  \item Is this arithmetic or geometric? Say in one line why a fixed percentage loss is never arithmetic.
+\end{enumerate}
+
+\item A rent of \euro$800$ a month can rise in two ways: by \euro$50$ a year, or by $3\%$ a year.
+\begin{enumerate}
+  \item Write both rules as sequences and name each family.
+  \item Compute the rent after $10$ years under each rule.
+  \item Which tenant would rather have which rule, and does the answer change over a very long horizon?
+\end{enumerate}
+
+\item Two quantities start at $1000$. One grows by $30$ a year, the other by $2\%$ a year.
+\begin{enumerate}
+  \item Which is larger after $20$ years?
+  \item Explain in two lines why the geometric one must eventually overtake the arithmetic one, whatever the numbers, as long as $q > 1$.
+\end{enumerate}
+
+\item Someone saves \euro$1000$ at the start of every year for $6$ years, in an account paying $5\%$ a year.
+\begin{enumerate}
+  \item Explain why the total is a geometric sum, and write it with the formula.
+  \item Which deposit has grown the most by the end, and why?
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Quadratics}
+
+\begin{enumerate}[start=24]
+
+\item For each quadratic, compute the discriminant, say how many real roots it has, and find them when they exist.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $x^{2} + 3x - 4$
+  \item $x^{2} + 2x + 5$
+  \item $x^{2} - 6x + 9$
+  \item $2x^{2} - 7x + 3$
+  \item $3x^{2} + 5x - 2$
+  \item $x^{2} + 4x - 21$
+\end{enumerate}
+\end{multicols}
+
+\item Each quadratic below is given by its leading coefficient $a$ and its two roots. Write it in expanded form, then give the coordinates of the vertex.
+\begin{enumerate}
+  \item $a = 1$, roots $3$ and $7$
+  \item $a = 1$, roots $-4$ and $2$
+  \item $a = 1$, roots $-5$ and $-1$
+  \item $a = 3$, roots $0$ and $8$
+  \item $a = -1$, roots $1$ and $9$
+\end{enumerate}
+\shorthint{The vertex sits halfway between the roots. Once you have its $x$, substitute to get its $y$.}
+
+\item Find every value of $k$ for which the equation has exactly one solution.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $x^{2} + kx + 25 = 0$
+  \item $x^{2} + kx + 36 = 0$
+  \item $x^{2} + kx + 49 = 0$
+\end{enumerate}
+\end{multicols}
+
+\item Without computing the roots, say whether the parabola opens upwards or downwards, whether it crosses the horizontal axis, and whether the vertex is a maximum or a minimum.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $f(x) = -2x^{2} + 8x - 3$
+  \item $g(x) = x^{2} + x + 4$
+  \item $h(x) = 5x^{2} - 20x + 20$
+  \item $k(x) = -x^{2} - 6x - 10$
+\end{enumerate}
+\end{multicols}
+
+\item Complete the square, that is write each one as $a(x-h)^{2} + k$, and read the vertex off your answer.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $x^{2} + 6x + 5$
+  \item $x^{2} - 4x + 7$
+  \item $2x^{2} + 12x + 10$
+\end{enumerate}
+\end{multicols}
+\shorthint{Halve the coefficient of $x$, square it, add and subtract it. In (c), take the $2$ out first.}
+
+\item Solve the inequalities. Give your answer as an interval or a union of intervals.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $x^{2} - 5x + 6 > 0$
+  \item $x^{2} - 9 < 0$
+  \item $-x^{2} + 4x \geq 0$
+\end{enumerate}
+\end{multicols}
+\shorthint{Find the roots, then think about the shape. Above the axis means the parabola is positive.}
+
+\item Find where the curve and the line meet.
+\begin{enumerate}
+  \item $y = x^{2}$ and $y = 2x + 3$
+  \item $y = x^{2} + x - 12$ and $y = 0$
+  \item $y = -3x^{2} + 12x$ and $y = 0$
+\end{enumerate}
+
+\item Build the quadratic.
+\begin{enumerate}
+  \item It has vertex $(2, -3)$ and passes through $(0, 5)$. Give it in expanded form.
+  \item It has roots $-1$ and $4$ and passes through $(1, -12)$. Give it in expanded form.
+\end{enumerate}
+
+\item Sketch $f(x) = x^{2} - 10x + 21$. Mark on your drawing: the value at $x = 0$, both roots, and the vertex.
+
+\item A firm's profit, in thousands of euros, is
+\[
+\pi(Q) = -2Q^{2} + 60Q - 250
+\]
+where $Q$ is output in thousands of units.
+\begin{enumerate}
+  \item At what outputs does the firm break even, that is $\pi(Q) = 0$?
+  \item Find the output that maximises profit, using the symmetry of the parabola.
+  \item What is the maximum profit?
+  \item Sketch $\pi$ and shade the region where the firm is making money.
+\end{enumerate}
+
+\item A rectangular plot has a perimeter of $40$ metres.
+\begin{enumerate}
+  \item Call one side $x$ and write the area $A(x)$ as a quadratic.
+  \item Give the roots of $A$ and say what they mean physically.
+  \item Find the dimensions that maximise the area, using the vertex.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Exponentials and logarithms}
+
+\begin{enumerate}[start=35]
+
+\item Simplify using the laws of exponents. No decimals in your answers.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $e^{3x} \cdot e^{5x}$
+  \item $\dfrac{e^{7x}}{e^{4x}}$
+  \item $\left(e^{2x}\right)^{4}$
+  \item $e^{x} \cdot e^{-x}$
+  \item $\dfrac{1}{e^{-3x}}$
+  \item $\left(e^{x}\right)^{0}$
+\end{enumerate}
+\end{multicols}
+
+\item Simplify using the laws of logarithms.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $\ln\!\left(x^{4}\right)$
+  \item $\ln(3x) + \ln(4x)$
+  \item $\ln\!\left(x^{2}\right) - \ln x$
+  \item $\ln\!\left(\dfrac{1}{x}\right)$
+  \item $\ln\!\left(e^{5x}\right)$
+  \item $e^{\ln(2x)}$
+\end{enumerate}
+\end{multicols}
+
+\item Using the logarithm table and nothing else, give a numerical value.
+\begin{multicols}{4}
+\begin{enumerate}
+  \item $\ln 14$
+  \item $\ln 35$
+  \item $\ln 49$
+  \item $\ln 1000$
+  \item $\ln\!\left(\tfrac{7}{5}\right)$
+  \item $\ln\!\left(\tfrac{1}{10}\right)$
+  \item $\ln 81$
+  \item $\ln 0.5$
+\end{enumerate}
+\end{multicols}
+
+\item Solve for $x$, using the table. Round to one decimal place.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $1.05^{x} = 2$
+  \item $1.2^{x} = 5$
+  \item $0.9^{x} = 0.5$
+\end{enumerate}
+\end{multicols}
+\shorthint{Take $\ln$ of both sides. The exponent comes down to the front, and then you divide.}
+
+\item Solve exactly. No table needed.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $3^{x} = 81$
+  \item $2^{x} = \dfrac{1}{8}$
+  \item $e^{5x} = e^{2x+9}$
+  \item $\ln(2x+1) = 0$
+  \item $\ln x + \ln(x-3) = \ln 10$
+  \item $e^{x} = -2$
+\end{enumerate}
+\end{multicols}
+\shorthint{In (e), combine the two logarithms first, then check both answers against the domain. In (f), think about the shape of the curve.}
+
+\item Average growth rates. In each case give the yearly multiplier first, then the yearly percentage change.
+\begin{enumerate}
+  \item A quantity goes from $200$ to $1800$ in $2$ years.
+  \item A quantity goes from $500$ to $4000$ in $3$ years.
+  \item A quantity goes from $1000$ to $250$ in $2$ years.
+  \item A quantity goes from $80$ to $270$ in $3$ years.
+\end{enumerate}
+
+\item A population of $12{,}000$ grows at $5\%$ a year.
+\begin{enumerate}
+  \item Write the population after $t$ years.
+  \item Write the equation you would solve to find when it doubles, and solve it with the table.
+  \item A second town grows at $20\%$ a year. Without computing anything new, say whether it doubles in more or less than a third of the time, and why.
+\end{enumerate}
+
+\item Half-lives and decay.
+\begin{enumerate}
+  \item A quantity halves every year. Starting at $1200$, after how many years is it $150$?
+  \item A quantity falls by $20\%$ a year. Write its value after $t$ years and the equation for when it halves.
+  \item Explain in one line why a quantity decaying at a constant percentage never reaches zero.
+\end{enumerate}
+
+\item Comparing growth.
+\begin{enumerate}
+  \item Which is bigger at $x = 4$: $e^{0.5x}$ or $e^{2x}$? And at $x = 0$?
+  \item Which eventually overtakes the other: $x^{2}$ or $2^{x}$? Give the first whole number $n$ at which $2^{n} > 100n$.
+  \item Sketch $e^{x}$ and $e^{-x}$ on the same axes, marking the point they share.
+\end{enumerate}
+
+\item True or false? One line each.
+\begin{enumerate}
+  \item $\ln(a + b) = \ln a + \ln b$
+  \item $\ln(ab) = \ln a + \ln b$
+  \item $e^{a+b} = e^{a} + e^{b}$
+  \item $\ln x$ is defined for every real $x$
+  \item $e^{x}$ is positive for every real $x$
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Differentiation}
+
+\begin{enumerate}[start=45]
+
+\item Differentiate. These are the basic rules only.
+\begin{multicols}{4}
+\begin{enumerate}
+  \item $x^{9}$
+  \item $4x^{3}$
+  \item $7x$
+  \item $-5$
+  \item $x^{2} - 6x + 1$
+  \item $2x^{4} - 3x^{2} + 8$
+  \item $\dfrac{1}{x}$
+  \item $\dfrac{3}{x^{2}}$
+  \item $\sqrt{x}$
+  \item $5\sqrt{x}$
+  \item $4e^{x}$
+  \item $3\ln x$
+\end{enumerate}
+\end{multicols}
+\shorthint{For (g) to (j), rewrite with an exponent first: $\tfrac{1}{x} = x^{-1}$ and $\sqrt{x} = x^{1/2}$.}
+
+\item For each function, name the rule you would use, sum, product, quotient or chain. Do not differentiate.
+\begin{multicols}{4}
+\begin{enumerate}
+  \item $x^{2}e^{x}$
+  \item $e^{x^{2}}$
+  \item $x^{2} + e^{x}$
+  \item $\dfrac{e^{x}}{x^{2}}$
+  \item $\ln(7x - 1)$
+  \item $x \ln x$
+  \item $\left(x^{3}+2\right)^{5}$
+  \item $\dfrac{\ln x}{x}$
+\end{enumerate}
+\end{multicols}
+
+\item Chain rule.
+\begin{multicols}{4}
+\begin{enumerate}
+  \item $(3x+1)^{4}$
+  \item $(5-2x)^{3}$
+  \item $e^{4x}$
+  \item $e^{-x/2}$
+  \item $\ln(6x+5)$
+  \item $\ln\!\left(x^{2}+4\right)$
+  \item $\sqrt{2x+9}$
+  \item $\left(x^{2}-1\right)^{5}$
+\end{enumerate}
+\end{multicols}
+
+\item More chain rule.
+\begin{multicols}{4}
+\begin{enumerate}
+  \item $e^{x^{2}+1}$
+  \item $\sqrt{x^{2}+16}$
+  \item $(1-x)^{5}$
+  \item $\ln\!\left(x^{3}+x\right)$
+  \item $\left(4x^{2}+3\right)^{6}$
+  \item $e^{-3x+2}$
+\end{enumerate}
+\end{multicols}
+
+\item Product and quotient rules. Factorise your answer wherever you can.
+\begin{multicols}{4}
+\begin{enumerate}
+  \item $x\,e^{2x}$
+  \item $x^{3}\ln x$
+  \item $(x+2)e^{x}$
+  \item $x^{2}e^{-x}$
+  \item $\dfrac{x}{x+4}$
+  \item $\dfrac{e^{x}}{x}$
+  \item $\dfrac{\ln x}{x}$
+  \item $\dfrac{x^{2}+1}{x-1}$
+\end{enumerate}
+\end{multicols}
+
+\item More products and quotients.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $x\ln x$
+  \item $\left(x^{2}+1\right)e^{x}$
+  \item $x\,e^{-3x}$
+  \item $\dfrac{x+1}{x^{2}}$
+  \item $\dfrac{x^{2}}{\ln x}$
+  \item $\dfrac{1-x}{1+x}$
+\end{enumerate}
+\end{multicols}
+
+\item Rewrite first, then differentiate. State the rewriting you used.
+\begin{multicols}{4}
+\begin{enumerate}
+  \item $\ln\!\left(x^{7}\right)$
+  \item $e^{3x} \cdot e^{5x}$
+  \item $\dfrac{e^{7x}}{e^{4x}}$
+  \item $\dfrac{x^{6}+x^{4}}{x^{2}}$
+  \item $\ln(2x) + \ln(5x)$
+  \item $\sqrt{x^{8}}$
+  \item $x^{3} \cdot x^{5}$
+  \item $\left(e^{x}\right)^{6}$
+\end{enumerate}
+\end{multicols}
+
+\item Each line contains exactly one mistake. Find it and give the correct derivative.
+\begin{enumerate}
+  \item ``$\left(e^{7x}\right)' = e^{7x}$''
+  \item ``$\left(x^{3}e^{x}\right)' = 3x^{2}e^{x}$''
+  \item ``$\left(\ln(5x)\right)' = \dfrac{5}{x}$''
+  \item ``$\left((2x+1)^{4}\right)' = 4(2x+1)^{3}$''
+  \item ``$\left(\dfrac{x}{x+2}\right)' = \dfrac{1}{1} = 1$''
+  \item ``$\left(\sqrt{x}\right)' = \dfrac{1}{2}x^{1/2}$''
+\end{enumerate}
+
+\item Compute the second derivative.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $x^{3} - 6x^{2} + 2x$
+  \item $e^{2x}$
+  \item $\ln x$
+  \item $x^{4}$
+  \item $\dfrac{1}{x}$
+  \item $x\,e^{x}$
+\end{enumerate}
+\end{multicols}
+
+\item Tangent lines. Give each answer in the form $y = mx + p$.
+\begin{enumerate}
+  \item $f(x) = x^{2} - 4x + 1$ at $x = 3$
+  \item $f(x) = x^{3} - 3x^{2} + 2$ at $x = 1$
+  \item $f(x) = \ln x$ at $x = 1$
+\end{enumerate}
+\shorthint{The slope is $f'$ at that point, and the line passes through $(a, f(a))$.}
+
+\item Find every $x$ at which the slope of $f$ is zero.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $f(x) = x^{2} - 12x$
+  \item $f(x) = x^{3} - 3x$
+  \item $f(x) = x\,e^{-x}$
+\end{enumerate}
+\end{multicols}
+
+\item Find the missing coefficients.
+\begin{enumerate}
+  \item $f(x) = ax^{2} + bx + 1$ satisfies $f(1) = 4$ and $f'(1) = 5$. Find $a$ and $b$.
+  \item $g(x) = ax^{3} + bx$ has a critical point at $x = 2$ and satisfies $g'(0) = -12$. Find $a$ and $b$.
+\end{enumerate}
+
+\item Marginal reasoning. No heavy computation here, just interpretation.
+\begin{enumerate}
+  \item A cost function has $C'(50) = 8$. What does that number mean in words, and in what units?
+  \item A revenue function has $R'(50) = 8$ as well. What should the firm do, and why?
+  \item A profit function has $\pi'(50) = 0$ and $\pi''(50) < 0$. What is happening at $Q = 50$?
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Optimisation and the study of a function}
+
+\begin{enumerate}[start=59]
+
+\item For each function, find the critical points, use $f''$ to classify each one, and give the coordinates.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $f(x) = x^{2} - 14x + 40$
+  \item $g(x) = -x^{2} + 10x - 16$
+  \item $h(x) = x^{3} - 12x^{2}$
+  \item $k(x) = x^{3} - 48x$
+\end{enumerate}
+\end{multicols}
+
+\item A function $f$ satisfies the following. Say in one line what each fact tells you about the graph.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $f(0) = 6$
+  \item $f(-2) = 0$
+  \item $f'(4) = 0$ and $f''(4) > 0$
+  \item $f'(x) < 0$ for every $x < 4$
+  \item $f''(x) > 0$ everywhere
+  \item $f$ has a double root at $x = 1$
+\end{enumerate}
+\end{multicols}
+
+\item True or false? One line each.
+\begin{enumerate}
+  \item If $f'(a) = 0$ then $f$ has a maximum or a minimum at $a$.
+  \item If $f''(a) = 0$ then $a$ is a point of inflection.
+  \item A point of inflection must have a horizontal tangent.
+  \item If $f'' > 0$ on an interval, $f$ is convex there.
+  \item Every cubic has exactly one point of inflection.
+  \item A parabola has a point of inflection at its vertex.
+\end{enumerate}
+
+\item Build the sign table of $f'$ and say what shape it forces on $f$.
+\begin{enumerate}
+  \item $f'(x) = (x-2)(x-6)$
+  \item $f'(x) = -3(x+1)(x-4)$
+  \item $f'(x) = x^{2}(x-5)$
+\end{enumerate}
+\shorthint{In (c), a squared factor never changes sign. Think about what that does at $x = 0$.}
+
+\item Study $f(x) = x^{3} - 4x^{2} + 4x$ in full. You are told it factorises as $x(x-2)^{2}$.
+\begin{enumerate}
+  \item Compute $f(0)$ and give the roots.
+  \item Compute $f'$, factorise it, find its zeros and build the sign table.
+  \item Give the coordinates of each extremum.
+  \item Compute $f''$ and give the point of inflection, stating where $f$ is convex and where concave.
+  \item Describe the behaviour for large $|x|$ and sketch the curve.
+\end{enumerate}
+
+\item Study $g(x) = x^{4} - 8x^{2}$ in full, as above. Note that $g$ is even, so the picture is symmetric about the vertical axis.
+
+\item Study $h(x) = x\,e^{-x/3}$.
+\begin{enumerate}
+  \item Compute $h(0)$ and explain why $x = 0$ is the only root.
+  \item Compute $h'$ and factorise it.
+  \item Find the maximum, giving both coordinates in terms of $e$.
+  \item Compute $h''$ and locate the point of inflection.
+  \item What happens to $h(x)$ when $x$ becomes large, and when $x \to -\infty$?
+\end{enumerate}
+
+\item Study $p(x) = x^{3} - 6x^{2} + 9x$ in full. You are told it factorises as $x(x-3)^{2}$.
+
+\item Study $k(x) = (x-1)e^{x}$.
+\begin{enumerate}
+  \item Compute $k(0)$ and give the only root.
+  \item Show that $k'(x) = x\,e^{x}$.
+  \item Find and classify the critical point.
+  \item Compute $k''$ and locate the point of inflection.
+  \item What happens as $x \to -\infty$?
+\end{enumerate}
+
+\item Three short optimisation problems.
+\begin{enumerate}
+  \item A firm faces the demand $P = 100 - 4Q$ and the cost $C(Q) = 20Q + 200$. Write profit as a function of $Q$, find the profit-maximising output, the price charged, and the profit.
+  \item A rectangular field is to be fenced on three sides only, the fourth side being a wall. There are $200$ metres of fencing. Find the dimensions that maximise the area, and give that area.
+  \item Average cost is $A(x) = x + \dfrac{16}{x}$ for $x > 0$. Find the output that minimises it, prove it is a minimum, and give the lowest average cost.
+\end{enumerate}
+
+\item An open box is made from a square sheet of card of side $24$ cm, by cutting a square of side $x$ from each corner and folding up the sides.
+\begin{enumerate}
+  \item Show that the volume is $V(x) = x(24 - 2x)^{2}$.
+  \item Give the values of $x$ that make physical sense.
+  \item Compute $V'$, find both critical points, and discard the one that makes no sense.
+  \item Prove the remaining one is a maximum and give the largest volume.
+\end{enumerate}
+
+\item A firm has revenue $R(Q) = -Q^{2} + 50Q$ and cost $C(Q) = 10Q + 100$.
+\begin{enumerate}
+  \item Write the profit function.
+  \item Find the profit-maximising output and the maximum profit.
+  \item Compute marginal revenue and marginal cost at that output, and comment.
+  \item At what outputs does the firm break even?
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Partial derivatives}
+
+\begin{enumerate}[start=71]
+
+\item Compute both partial derivatives.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $f(x,y) = 5x^{2} + 3y^{2}$
+  \item $g(x,y) = x^{4}y$
+  \item $h(x,y) = 2xy + y^{2}$
+  \item $m(x,y) = \dfrac{x}{y^{2}}$
+  \item $p(x,y) = y\,e^{x}$
+  \item $q(x,y) = x^{2} + 3xy + y^{3}$
+\end{enumerate}
+\end{multicols}
+\shorthint{For $f_x$, treat $y$ as if it were the number $7$. For $f_y$, treat $x$ as the number.}
+
+\item Compute both partial derivatives.
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $f(x,y) = 3x^{2}y^{3}$
+  \item $g(x,y) = x + y + xy$
+  \item $h(x,y) = e^{x+y}$
+  \item $m(x,y) = \ln(xy)$
+  \item $p(x,y) = \dfrac{x^{2}}{y}$
+\end{enumerate}
+\end{multicols}
+\shorthint{In (d), split the logarithm first.}
+
+\item A firm produces $Q(K,L) = 8K + 4KL$, where $K$ is capital and $L$ is labour.
+\begin{enumerate}
+  \item Compute $Q_K$ and $Q_L$.
+  \item Say in words what $Q_L$ measures.
+  \item Compute $Q_L$ when $K = 5$ and when $K = 20$, and comment on the comparison.
+\end{enumerate}
+
+\item A consumer has utility $U(x,y) = xy + 2y$.
+\begin{enumerate}
+  \item Compute $U_x$ and $U_y$.
+  \item Say what $U_y$ measures.
+  \item Does the value of $U_x$ depend on how much $x$ the consumer already has? What about $U_y$?
+\end{enumerate}
+
+\item A firm produces $Q(K,L) = 10K + 5L + 2KL$.
+\begin{enumerate}
+  \item Compute $Q_K$ and $Q_L$.
+  \item Compute $Q_K$ when $L = 3$ and when $L = 10$.
+  \item Suppose labour is fixed at $L = 0$. Is capital still productive? What does the term $2KL$ add to the story?
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Drawing and reading graphs}
+
+\noindent{\color{spgrey}\small Bring a pencil and a ruler. Mark the axes, label every point you compute, and keep the proportions roughly honest. A sketch is not a work of art, but it does have to show the right features in the right order.}
+
+\vspace{0.6em}
+
+\begin{enumerate}[start=76]
+
+\item Sketch each parabola. On every drawing mark the value at $x = 0$, the roots if there are any, and the vertex.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $f(x) = x^{2} - 6x + 5$
+  \item $g(x) = -x^{2} + 4x$
+  \item $h(x) = 2x^{2} - 8x + 6$
+  \item $k(x) = x^{2} + 2x + 5$
+\end{enumerate}
+\end{multicols}
+
+\item The curve below is the graph of a function $f$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.4cm, height=5cm, axis lines=middle,
+xmin=-1.6, xmax=4.4, ymin=-5.5, ymax=5.5,
+xtick={-1,1,2,3,4}, ytick={-4,-2,2,4},
+tick label style={font=\footnotesize}]
+\addplot[spred, thick, samples=160, domain=-1.35:4.1] {x^3-3*x^2+2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Read off $f(0)$ and estimate the roots.
+  \item On which intervals is $f'$ positive? Negative?
+  \item At roughly which $x$ is $f'(x) = 0$, and what kind of point is each?
+  \item Where does $f''$ change sign, roughly, and what is that point called?
+  \item Is $f$ convex or concave at $x = 3$?
+\end{enumerate}
+
+\item Match each formula to one of the six pictures.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=A, width=4.3cm, height=3.1cm, axis lines=middle, xmin=-2.3,xmax=2.3,ymin=-0.7,ymax=4.4, xtick=\empty, ytick=\empty, title={\footnotesize A}, title style={yshift=-0.6em}]
+\addplot[spred, thick, samples=80, domain=-2.1:2.1] {x^2};
+\end{axis}
+\begin{axis}[name=B, at={(A.east)}, xshift=0.7cm, anchor=west, width=4.3cm, height=3.1cm, axis lines=middle, xmin=-2.3,xmax=2.3,ymin=-4.4,ymax=4.4, xtick=\empty, ytick=\empty, title={\footnotesize B}, title style={yshift=-0.6em}]
+\addplot[spred, thick, samples=80, domain=-1.65:1.65] {x^3};
+\end{axis}
+\begin{axis}[name=C, at={(B.east)}, xshift=0.7cm, anchor=west, width=4.3cm, height=3.1cm, axis lines=middle, xmin=-2.3,xmax=2.3,ymin=-0.7,ymax=6.2, xtick=\empty, ytick=\empty, title={\footnotesize C}, title style={yshift=-0.6em}]
+\addplot[spred, thick, samples=80, domain=-2.1:1.75] {exp(x)};
+\end{axis}
+\begin{axis}[name=D, at={(A.south)}, yshift=-0.8cm, anchor=north, width=4.3cm, height=3.1cm, axis lines=middle, xmin=-2.3,xmax=2.3,ymin=-0.7,ymax=6.2, xtick=\empty, ytick=\empty, title={\footnotesize D}, title style={yshift=-0.6em}]
+\addplot[spred, thick, samples=80, domain=-1.75:2.1] {exp(-x)};
+\end{axis}
+\begin{axis}[name=E, at={(D.east)}, xshift=0.7cm, anchor=west, width=4.3cm, height=3.1cm, axis lines=middle, xmin=-0.5,xmax=4.4,ymin=-2.6,ymax=2.1, xtick=\empty, ytick=\empty, title={\footnotesize E}, title style={yshift=-0.6em}]
+\addplot[spred, thick, samples=100, domain=0.09:4.2] {ln(x)};
+\end{axis}
+\begin{axis}[name=F, at={(E.east)}, xshift=0.7cm, anchor=west, width=4.3cm, height=3.1cm, axis lines=middle, xmin=-2.6,xmax=2.6,ymin=-3.4,ymax=3.4, xtick=\empty, ytick=\empty, title={\footnotesize F}, title style={yshift=-0.6em}]
+\addplot[spred, thick, samples=60, domain=0.32:2.4] {1/x};
+\addplot[spred, thick, samples=60, domain=-2.4:-0.32] {1/x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{multicols}{3}
+\begin{enumerate}
+  \item $y = x^{2}$
+  \item $y = x^{3}$
+  \item $y = e^{x}$
+  \item $y = e^{-x}$
+  \item $y = \ln x$
+  \item $y = \dfrac{1}{x}$
+\end{enumerate}
+\end{multicols}
+\shorthint{Two useful questions: is the curve defined for negative $x$, and does it pass through the origin?}
+
+\item Plot each sequence as a set of separate dots for $n = 0$ to $n = 6$. Do not join them with a line, and say in one word why not.
+\begin{enumerate}
+  \item $u_n = 2 + 3n$
+  \item $v_n = 2 \times 1.5^{n}$
+  \item $w_n = 100 \times 0.7^{n}$
+\end{enumerate}
+
+\item Sketch, on the same axes where indicated.
+\begin{enumerate}
+  \item $y = e^{x}$ and $y = e^{-x}$ together. Mark the point they share.
+  \item $y = \ln x$. Mark where it crosses the horizontal axis and say what happens as $x \to 0$.
+  \item $y = 2^{x}$ and $y = x^{2}$ together, for $x \geq 0$. Mark the two points where they cross.
+  \item $y = 100 \times 0.8^{x}$. Mark the starting value and say what the curve approaches.
+\end{enumerate}
+
+\item From a sign table to a shape. In each case draw one curve consistent with all the information. There are many right answers.
+\begin{enumerate}
+  \item $f(0) = 2$; $f' > 0$ on $(-\infty, 1)$; $f'(1) = 0$; $f' < 0$ on $(1, +\infty)$.
+  \item $g(0) = 0$; $g' < 0$ on $(-\infty, 2)$; $g'(2) = 0$; $g' > 0$ on $(2, +\infty)$; $g'' > 0$ everywhere.
+\end{enumerate}
+
+\item The curve below is the graph of $f'$, the \emph{derivative} of $f$, not of $f$ itself.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.4cm, height=4.6cm, axis lines=middle,
+xmin=-0.6, xmax=4.6, ymin=-1.6, ymax=3.6,
+xtick={1,2,3,4}, ytick={-1,1,2,3},
+tick label style={font=\footnotesize},
+ylabel={$f'(x)$}, label style={font=\footnotesize}]
+\addplot[spblue, thick, samples=120, domain=-0.35:4.35] {x^2-4*x+3};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item On which intervals is $f$ increasing? Decreasing?
+  \item At which $x$ does $f$ have a maximum, and at which a minimum?
+  \item At which $x$ does $f$ have a point of inflection? Justify from the picture.
+  \item Sketch a possible graph of $f$ itself, taking $f(0) = 0$.
+\end{enumerate}
+\shorthint{Everything about $f$ comes from the \emph{sign} of the curve shown, and everything about $f''$ comes from whether the curve shown is rising or falling.}
+
+\item Sketch $f(x) = x^{3} - 3x^{2}$ in full. Give $f(0)$, the roots, the two extrema, the point of inflection, and the behaviour for large $|x|$, then draw it.
+
+\item Sketch $f(x) = x^{2}e^{-x}$ for $x \geq -1$. Give $f(0)$, the only root, the critical points with their nature, and what happens as $x$ becomes large, then draw it.
+\shorthint{$f'(x) = x(2-x)e^{-x}$. The exponential factor is always positive, so the sign comes entirely from $x(2-x)$.}
+
+\item Draw one curve satisfying all the conditions in each list.
+\begin{enumerate}
+  \item $f(0) = 3$; $f(4) = 0$; $f'(1) = 0$ with a maximum there; $f'' < 0$ for $x < 3$ and $f'' > 0$ for $x > 3$.
+  \item $g$ is defined only for $x > 0$; $g(1) = 0$; $g' > 0$ everywhere on its domain; $g'' < 0$ everywhere; $g(x) \to -\infty$ as $x \to 0$.
+\end{enumerate}
+\shorthint{In (b), you have met this curve already in this part.}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Mixed applied problems}
+
+\begin{enumerate}[start=86]
+
+\item A shop raises every price by $20\%$ in January and cuts every price by $20\%$ in July. A customer says prices are back where they started. Is the customer right? Give the single multiplier and the overall change.
+
+\item A coat costs \euro$2500$. It is discounted by $15\%$, and then by a further $20\%$ in the sales.
+\begin{enumerate}
+  \item Give the single multiplier and the final price.
+  \item What single percentage discount would have given the same price?
+  \item A sign says ``$15\% + 20\% = 35\%$ off''. Explain in one line why that is wrong.
+\end{enumerate}
+
+\item A theatre has $25$ rows. The first row has $18$ seats and each row has $3$ more seats than the one in front of it.
+\begin{enumerate}
+  \item How many seats are in the last row?
+  \item How many seats are there in total?
+  \item Tickets cost \euro$40$ and the theatre sells out. What is the revenue?
+\end{enumerate}
+
+\item A firm faces the demand $P = 120 - 3Q$.
+\begin{enumerate}
+  \item Write revenue $R(Q)$ and compute $R'(Q)$.
+  \item Find the output that maximises revenue, and the price charged there.
+  \item Give the maximum revenue.
+  \item Is the revenue-maximising output the same as the profit-maximising output? Answer in one line.
+\end{enumerate}
+
+\item A firm's total cost is $C(Q) = Q^{3} - 9Q^{2} + 30Q + 50$.
+\begin{enumerate}
+  \item Compute marginal cost $C'(Q)$.
+  \item Marginal cost is itself a function. Find the output at which it is smallest.
+  \item Compute marginal cost at that output.
+  \item What does that point correspond to on the graph of $C$ itself?
+\end{enumerate}
+
+\item A country's GDP grows at $10\%$ a year.
+\begin{enumerate}
+  \item Write the equation you would solve to find when it triples.
+  \item Solve it with the table.
+  \item A neighbouring country shrinks by $20\%$ a year. How long until it is down to a quarter of its current size?
+\end{enumerate}
+
+\item A machine is worth \euro$40{,}000$ and loses $25\%$ of its value a year.
+\begin{enumerate}
+  \item Write $V(n)$, and compute $V(4)$.
+  \item Using $\ln 0.75 = \ln 3 - 2\ln 2$ and the table, find roughly how many years until it is worth half of what it cost.
+  \item Will the machine ever be worth exactly zero under this model? Explain in one line.
+\end{enumerate}
+
+\item A firm sells $500$ units at \euro$20$ each. It raises the price by $10\%$ and sales fall by $15\%$.
+\begin{enumerate}
+  \item What is the single multiplier on revenue, and by what percentage does revenue change?
+  \item By what percentage could sales have fallen without revenue changing at all?
+  \item Was raising the price a good idea? Answer in one line, and say what extra information would make you more confident.
+\end{enumerate}
+
+\item Two investments of \euro$10{,}000$ are offered over ten years. Offer A pays $4\%$ a year, compounded. Offer B pays a single lump of $45\%$ at the end.
+\begin{enumerate}
+  \item Write the final value under each offer.
+  \item Using $1.04^{2} \approx 1.082$ and $1.04^{5} \approx 1.217$, estimate $1.04^{10}$ and decide which offer wins.
+  \item Explain in one line why ``$4\% \times 10 = 40\%$'' underestimates offer A.
+\end{enumerate}
+
+\end{enumerate}
+
+% ==================================================================
+\section{Harder questions}
+
+\noindent{\color{spgrey}\small These go beyond what the exam will ask. Try them once you are comfortable with everything above.}
+
+\vspace{0.6em}
+
+\begin{enumerate}[start=95]
+
+\item Take the general quadratic $f(x) = ax^{2} + bx + c$ with $a \neq 0$.
+\begin{enumerate}
+  \item Differentiate and show that the vertex sits at $x = -\dfrac{b}{2a}$.
+  \item Suppose $f$ has two roots $x_1$ and $x_2$. Show that $x_1 + x_2 = -\dfrac{b}{a}$, and deduce the same formula for the vertex a second way.
+  \item Explain in one line why a parabola can never have a point of inflection.
+\end{enumerate}
+
+\item Differentiate. Each one needs two rules at once.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $\left(x^{2}+1\right)^{3}e^{-x}$
+  \item $\ln(\ln x)$, for $x > 1$
+  \item $x^{4}e^{-x}$
+  \item $\dfrac{e^{2x}}{x^{2}+1}$
+\end{enumerate}
+\end{multicols}
+
+\item Let $f(x) = x^{n}e^{-x}$ for $x > 0$, where $n$ is a positive whole number.
+\begin{enumerate}
+  \item Show that $f'(x) = x^{n-1}e^{-x}(n - x)$.
+  \item Deduce that $f$ has a single maximum, at $x = n$.
+  \item Check your answer against question $96$(c).
+\end{enumerate}
+
+\item Let $f(x) = x - \ln x$ for $x > 0$.
+\begin{enumerate}
+  \item Compute $f'$ and find the critical point.
+  \item Compute $f''$ and classify it.
+  \item Deduce that $\ln x \leq x - 1$ for every $x > 0$.
+\end{enumerate}
+
+\item Price elasticity of demand is defined as $E = \dfrac{dQ}{dP} \cdot \dfrac{P}{Q}$. Take the demand $Q = 100 - 2P$.
+\begin{enumerate}
+  \item Show that $E = \dfrac{P}{P - 50}$.
+  \item Compute $E$ at $P = 20$ and at $P = 40$, and say which one is elastic.
+  \item Find the price at which $E = -1$.
+  \item Write revenue $R = PQ$, maximise it, and compare the answer with part (c). What have you shown?
+\end{enumerate}
+
+\item Interest on \euro$1000$ at $8\%$ a year.
+\begin{enumerate}
+  \item Compute the value after one year with interest paid once.
+  \item Compute it with interest paid four times a year at $2\%$ each time, and say which is larger.
+  \item The general formula for $m$ payments a year is $1000\left(1 + \dfrac{0.08}{m}\right)^{m}$. What happens to this as $m$ grows without bound, and what is the value then?
+\end{enumerate}
+
+\end{enumerate}
+
+
+% ==================================================================
+\section{Exam-style problems}
+
+\noindent{\color{spgrey}\small Fourteen problems in several parts each, of the kind the exam asks: a setting, then a chain of questions that build on one another. They are deliberately \emph{not} all the same shape. Some work in prices, some in quantities, some start from a graph, some from a formula. Work each one end to end before checking it, and do not look up the earlier parts of this booklet while you do.}
+
+\vspace{0.8em}
+
+\begin{enumerate}[start=101]
+
+\item A firm sells $Q$ units (thousands). Its revenue is $R(Q) = 90Q - 3Q^{2}$ and its total cost is $C(Q) = 18Q + 189$, both in thousands of euros.
+\begin{enumerate}
+  \item Write the profit $\pi(Q)$, expanded.
+  \item Compute marginal revenue and marginal cost, and find the quantity at which they are equal.
+  \item Maximise $\pi$ with the derivative, justify that it is a maximum, and give the profit. Compare with (b) and explain why the two agree.
+  \item At which quantities does the firm break even?
+  \item Since $R = PQ$, write the price $P$ as a function of $Q$, and give the price charged at the profit-maximising quantity.
+\end{enumerate}
+
+\item A firm's average cost, for $x > 0$ in thousands of units, is $\; A(x) = x + \dfrac{36}{x}$.
+\begin{enumerate}
+  \item Rewrite $A$ with a negative exponent and compute $A'$.
+  \item Find the output that minimises average cost, discarding the root that makes no sense, and prove it is a minimum.
+  \item Give the lowest average cost.
+  \item Describe what happens to $A(x)$ as $x \to 0$ and as $x$ grows large, and explain each in economic terms.
+\end{enumerate}
+
+\item A cinema sells tickets at price $P$ (euros). At that price it sells $Q = 90 - 3P$ tickets a night (hundreds), and its total cost is $C = 6Q + 240$ (hundreds of euros).
+\begin{enumerate}
+  \item Write the revenue $R$ as a function of $P$, and expand it.
+  \item Give the two prices at which revenue is zero, then the revenue-maximising price and the revenue it brings in.
+  \item Costs are given in terms of $Q$, not $P$. Rewrite $C$ as a function of $P$, and hence write $\pi(P)$.
+  \item Find the profit-maximising price using the derivative, justify that it is a maximum, and give the profit.
+  \item At which two prices does the cinema break even? Explain in two lines why the profit-maximising price is higher than the revenue-maximising one.
+\end{enumerate}
+
+\item A firm's total cost is $\; C(Q) = Q^{3} - 12Q^{2} + 60Q + 100$.
+\begin{enumerate}
+  \item Compute marginal cost $C'(Q)$.
+  \item Marginal cost is itself a function. Find the output at which it is smallest, and prove it.
+  \item Give the marginal cost there, and the total cost there.
+  \item What is that output called on the graph of $C$ itself, and what does it mean for the firm?
+\end{enumerate}
+
+\item A machine bought for \euro$200{,}000$ loses $15\%$ of its value every year. Take $\ln 0.85 = -0.163$.
+\begin{enumerate}
+  \item Write its value $V(t)$ after $t$ years, and say which family of sequences this is.
+  \item Compute its value after two years.
+  \item Write and solve the equation for when it is worth half what it cost.
+  \item Will it ever be worth nothing? Answer in one line.
+\end{enumerate}
+
+\item Study $\; f(x) = x^{3} - 9x^{2} + 24x - 16 \;$ in full. You are told it factorises as $(x-4)^{2}(x-1)$.
+\begin{enumerate}
+  \item Compute $f(0)$ and give the roots, saying which is double.
+  \item Compute $f'$, factorise it, and classify both critical points with $f''$, giving both coordinates of each.
+  \item Give the point of inflection and say where $f$ is convex.
+  \item Draw the function, marking everything you have found.
+  \item One of your turning points sits on the horizontal axis. Explain in one line why the double root made that inevitable.
+\end{enumerate}
+
+\item The curve below is the graph of $f'$, the \emph{derivative} of a function $f$, not of $f$ itself.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.6cm, height=4.4cm, axis lines=middle,
+xmin=-0.6, xmax=6.6, ymin=-4.4, ymax=3.4,
+xtick={1,2,3,4,5,6}, ytick={-2,2}, tick label style={font=\footnotesize},
+ylabel={$f'(x)$}, label style={font=\footnotesize}]
+\addplot[spblue, thick, samples=130, domain=-0.35:6.4] {-x^2+7*x-10};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Read off where $f$ is increasing and where decreasing.
+  \item Where does $f$ have a maximum, and where a minimum?
+  \item Where is $f$ steepest as it rises, and what is that point called on the graph of $f$?
+  \item Draw a possible graph of $f$, taking $f(0) = 0$.
+  \item The curve shown is $f'(x) = -x^{2} + 7x - 10$. Compute $f''$ and confirm your answer to (c).
+\end{enumerate}
+
+\item A pharmacy launches a product. Monthly sales, in hundreds, are modelled for $t \geq 0$ by
+\[
+M(t) = 80\,t\,e^{-t/4},
+\]
+where $t$ is the number of months since launch.
+\begin{enumerate}
+  \item Compute $M(0)$ and explain why $t = 0$ is the only month with no sales.
+  \item Show that $M'(t) = 20\,(4-t)\,e^{-t/4}$.
+  \item Find the month in which sales peak and the peak value in terms of $e$, justifying with the \emph{sign} of $M'$ rather than $M''$.
+  \item You are given $M''(t) = 5\,(t-8)\,e^{-t/4}$. Give both coordinates of the point of inflection, say where $M$ is convex, and explain in one line what that month means for the pharmacy.
+  \item What happens to $M(t)$ as $t$ grows large, and what does that mean commercially? Draw the function, marking the peak and the inflection.
+\end{enumerate}
+
+\item Saving and summing.
+\begin{enumerate}
+  \item Someone pays \euro$500$ into an account at the start of each year for $8$ years, at $4\%$ a year. Write the total as a geometric sum, with the formula, and say which deposit has grown most.
+  \item Compute $1 + 2 + 3 + \cdots + 40$.
+  \item Compute $5 + 9 + 13 + \cdots + 81$. Work out the number of terms first.
+  \item A second saver puts in \euro$500$ a year under a mattress. After $8$ years, by how much is the first saver ahead, as a formula?
+\end{enumerate}
+
+\item Two variables.
+\begin{enumerate}
+  \item A consumer has utility $U(x,y) = xy^{2} + 4x$. Compute $U_x$ and $U_y$.
+  \item Say what $U_x$ measures, and whether it depends on how much $x$ the consumer already has.
+  \item A firm produces $Q(K,L) = 7K + 3KL$. Compute $Q_K$ and $Q_L$.
+  \item Compute $Q_L$ at $K = 8$, and say what would happen to the marginal product of labour if the firm doubled its capital.
+\end{enumerate}
+
+\item A firm's total cost is $\; C(x) = \tfrac{1}{2}x^{2} + 10x + 50$, where $x$ is output.
+\begin{enumerate}
+  \item Compute $C(20)$ and $C'(20)$.
+  \item Find the equation of the tangent to the cost curve at $x = 20$, in the form $y = mx + p$.
+  \item Explain in one line what the slope of that tangent means to the firm, and in what units.
+  \item Use the tangent to estimate $C(21)$, then compute $C(21)$ exactly. Is the estimate too high or too low, and why?
+\end{enumerate}
+
+\item A firm's monthly profit, in thousands, is $\; \pi(Q) = -2Q^{2} + 28Q - 80$.
+\begin{enumerate}
+  \item Complete the square, that is write $\pi$ as $a(Q-h)^{2} + k$, and read the maximum straight off.
+  \item Confirm the same answer with the derivative.
+  \item Find the break-even quantities, and check that the maximum sits halfway between them.
+  \item Fixed costs now rise by $18$. Write the new profit, find its maximum and its break-even points, and say what has happened to the firm.
+\end{enumerate}
+
+\item Country A has a GDP of $400$ and grows at $10\%$ a year. Country B has a GDP of $900$ and grows at $5\%$ a year.
+\begin{enumerate}
+  \item Write the GDP of each after $t$ years.
+  \item Write the equation you would solve to find when they are equal, and rearrange it so that one side is $\left(\tfrac{1.1}{1.05}\right)^{t}$.
+  \item Solve it using the table, to one decimal place.
+  \item Explain in two lines why a country growing faster always catches up eventually, whatever the gap at the start.
+\end{enumerate}
+
+\item Each line below contains one mistake. Find it and give the correct version.
+\begin{enumerate}
+  \item ``The price fell $20\%$ then rose $20\%$, so it is back where it started.''
+  \item ``$\left(x^{2}e^{3x}\right)' = 2x \cdot 3e^{3x}$''
+  \item ``Sales doubled over $4$ years, so they grew $25\%$ a year.''
+  \item ``$f'(2) = 0$ and $f''(2) = 0$, so $x = 2$ is a point of inflection.''
+  \item ``The profit is $-Q^{2} + 10Q - 16$, so the firm makes money for $Q < 2$ and $Q > 8$.''
+  \item ``$f(x,y) = x^{2}y$, so $f_y = 2xy$.''
+\end{enumerate}
+
+
+\end{enumerate}
+
+\vspace{1.5em}
+\noindent{\color{spred}\rule{\textwidth}{0.8pt}}\\[0.5em]
+\noindent{\color{spgrey}\small Full worked solutions are in the companion document. Questions on any of this are welcome by email, or before the start of a session.}
+
+\end{document}

@@ -701,6 +701,54 @@ a.venue-link:hover { color: var(--accent); }
 .page__content .practice-list--long { margin: 1rem 0 0; }
 .page__content .practice-item::before { content: none; }
 
+/* revision booklet (tools/gen_revision.py): parts, (a)(b) sub-questions in columns, SVG graphs */
+.rb-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.rb-subhead { margin: 1.8rem 0 0; }
+.rb-ln {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0.8rem 1rem;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(#{"min(9.5rem, 100%)"}, 1fr));
+  gap: 0.25rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+.rb-toc { columns: 2 16rem; margin: 0.6rem 0 0 1.3rem; padding: 0; font-size: 0.95rem; max-width: 760px; }
+.rb-toc li { margin: 0.15rem 0; break-inside: avoid; }
+.rb-part { margin: 2.8rem 0 0; font-size: 1.35rem; scroll-margin-top: calc(64px + 1.2rem); }
+.rb-part .eyebrow { display: block; margin-bottom: 0.25rem; }
+.rb-part-note { margin: 0.5rem 0 0; max-width: 760px; font-size: 0.92rem; color: var(--muted); }
+.rb .practice-item { scroll-margin-top: calc(64px + 1.2rem); }
+.rb .practice-q > p, .rb .practice-a > p { margin: 0.45rem 0 0; }
+.rb .practice-q > p:first-child, .rb .practice-a > p:first-child { margin-top: 0; }
+.rb .practice-q .practice-instruction { margin-top: 0.45rem; }
+.rb-sub { list-style: none; margin: 0.45rem 0 0; padding: 0; display: grid; gap: 0.3rem 1.6rem; }
+.rb-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.rb-cols-2 { grid-template-columns: repeat(auto-fill, minmax(#{"min(15rem, 100%)"}, 1fr)); }
+.rb-cols-3 { grid-template-columns: repeat(auto-fill, minmax(#{"min(11rem, 100%)"}, 1fr)); }
+.rb-cols-4 { grid-template-columns: repeat(auto-fill, minmax(#{"min(8.5rem, 100%)"}, 1fr)); }
+.rb-sub > li { display: flex; gap: 0.4rem; min-width: 0; }
+.rb-l {
+  flex: none;
+  min-width: 1.6rem;
+  padding-top: 0.15em;
+  font-family: $sans-ui;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.rb-c { flex: 1; min-width: 0; }
+.rb-c > p { margin: 0; }
+.rb-c > p + p, .rb-c > .practice-tip { margin-top: 0.35rem; }
+.rb-fig { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.4rem; margin: 0.9rem 0 0.4rem; }
+.rb-plot { max-width: 100%; height: auto; }
+.rb-plot text { font-family: $sans-ui; }
+.rb-closing { margin-top: 2.4rem; }
+
 /* --- Opportunities -------------------------------------------------------- */
 .opp-list { list-style: none; margin: 0; padding: 0; max-width: 760px; }
 .opp { padding: 1.3rem 0; border-top: 1px solid var(--border); }
