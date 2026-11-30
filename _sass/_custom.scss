@@ -984,24 +984,27 @@ code {
 .lead {
   font-family: $serif-display;
   font-weight: 500;
-  font-size: clamp(1.25rem, 1.7vw, 1.4rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.35rem);  /* three lines across the 783px column */
   line-height: 1.35;
   letter-spacing: -0.01em;
   color: var(--heading);
-  margin: 0 0 1.1rem;
-  /* as wide as the prose under it: three lines instead of five, so the whole
-     introduction, quote included, fits on a laptop's first screen */
-  max-width: $measure;
+  /* the negative top margin lifts the first line's capitals level with the
+     top of the photo; the lead runs the full width of the prose under it */
+  margin: -0.3em 0 1.25rem;
+  max-width: none;
   font-variation-settings: "SOFT" 40, "WONK" 0;
 }
 .lead a { color: var(--accent); }
 .lead a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
 
 .prose { max-width: $measure; }
-.prose p { font-size: 0.94rem; line-height: 1.6; margin: 0 0 0.75rem; }
+.prose p { line-height: 1.65; margin: 0 0 0.85rem; }
 .prose p:last-child { margin-bottom: 0; }
+.prose p:not(.quote) { text-wrap: pretty; }  /* no single word left alone on a last line */
 @media (min-width: 769px) {
-  .prose p:not(.quote) { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+  /* lead and prose justified to the same two edges: one clean block */
+  .lead { text-align: justify; }
+  .prose p:not(.quote) { font-size: 0.94rem; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 }
 .prose a {
   color: inherit;
