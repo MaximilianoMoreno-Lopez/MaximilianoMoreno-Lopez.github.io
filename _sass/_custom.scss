@@ -981,30 +981,35 @@ code {
   border-top: 1px solid var(--border);
 }
 
+/* --fit scales the whole introduction (lead, prose, quote). The script at the
+   end of _pages/home.html sets it on two-column screens, between 0.8 and 0.95,
+   so the quote ends just above the contact bar; elsewhere it stays 1. */
+.profile__main { --fit: 1; }
+/* the theme animates every p ("transition: all"): without this the script
+   would measure the old size while the new one is still animating */
+.profile__main p { transition: none; }
+
 .lead {
   font-family: $serif-display;
   font-weight: 500;
-  font-size: clamp(1.2rem, 1.7vw, 1.35rem);  /* three lines across the 783px column */
+  font-size: calc(var(--fit) * #{"clamp(1.35rem, 2.1vw, 1.65rem)"});
   line-height: 1.35;
   letter-spacing: -0.01em;
   color: var(--heading);
-  /* the negative top margin lifts the first line's capitals level with the
-     top of the photo; the lead runs the full width of the prose under it */
-  margin: -0.3em 0 1.25rem;
-  max-width: none;
+  /* the negative top margin lifts the first line's capitals level with the photo */
+  margin: -0.3em 0 0.85em;
+  max-width: 34ch;
   font-variation-settings: "SOFT" 40, "WONK" 0;
 }
 .lead a { color: var(--accent); }
 .lead a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
 
 .prose { max-width: $measure; }
-.prose p { line-height: 1.65; margin: 0 0 0.85rem; }
+.prose p { font-size: calc(var(--fit) * 1rem); line-height: 1.7; margin: 0 0 1em; }
 .prose p:last-child { margin-bottom: 0; }
 .prose p:not(.quote) { text-wrap: pretty; }  /* no single word left alone on a last line */
 @media (min-width: 769px) {
-  /* lead and prose justified to the same two edges: one clean block */
-  .lead { text-align: justify; }
-  .prose p:not(.quote) { font-size: 0.94rem; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+  .prose p:not(.quote) { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 }
 .prose a {
   color: inherit;
@@ -1014,12 +1019,12 @@ code {
 }
 .prose a:hover { color: var(--accent); }
 .prose .quote {
-  margin-top: 1.1rem;
+  margin-top: 1.3em;
   padding-left: 1.1rem;
   border-left: 3px solid var(--accent);
   font-family: $serif-display;
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: calc(var(--fit) * 1.05rem);
   color: var(--heading);
 }
 
