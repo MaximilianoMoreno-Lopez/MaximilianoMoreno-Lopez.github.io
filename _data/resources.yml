@@ -2,21 +2,10 @@
 # course_order in _pages/resources.html). A resource with `parent: <id>` is
 # listed nested under the resource that carries that `id`.
 # url: internal permalink (e.g. /resources/derivatives/) or an external link / PDF in /files/
-- id: revision
-  title: "Revision Booklet: All Topics"
+- title: "Revision Booklet: All Topics"
   course: "Mathematics"
   description: "The whole course in eleven parts, from mental arithmetic to exam-style problems, with every solution worked step by step behind a click. No calculator needed."
   url: /resources/revision-booklet/
-- title: "Revision Booklet: Questions (PDF)"
-  parent: revision
-  course: "Mathematics"
-  description: "The same questions, ready to print."
-  url: /files/revision-booklet.pdf
-- title: "Revision Booklet: Solutions (PDF)"
-  parent: revision
-  course: "Mathematics"
-  description: "The worked solutions, ready to print. Do a whole exercise before you open them."
-  url: /files/revision-booklet-solutions.pdf
 - id: fractions
   title: "Fractions and Exponents: The Algebra Behind Every Problem"
   course: "Mathematics"

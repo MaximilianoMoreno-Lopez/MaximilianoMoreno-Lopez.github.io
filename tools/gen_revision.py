@@ -1,7 +1,8 @@
 """Builds _pages/resource-revision-booklet.html, the web version of the revision booklet.
 
-The source of truth is the pair of LaTeX files in tools/revision/ (the same ones that
-compile to the PDFs in files/). This script parses them: sections become parts, each
+The source of truth is the pair of LaTeX files in tools/revision/ (revision-booklet.tex
+compiles to files/revision-booklet.pdf, the only PDF on the site: the solutions are
+web-only on purpose, so students come to the page for them). This script parses them: sections become parts, each
 top-level \\item becomes a card with its solution behind a click, sub-items keep their
 (a), (b) labels, \\shorthint and \\answer become muted notes, and every pgfplots graph
 is redrawn as an inline SVG coloured with the site tokens (so it follows dark mode).
@@ -10,8 +11,8 @@ Before anything is written, check() re-derives the numeric and symbolic answers 
 solutions with sympy; a wrong answer aborts the build. Questions and solutions must have
 the same numbering, part by part.
 
-To change an exercise: edit the .tex in tools/revision/, recompile the PDFs if you want
-them in step, then run
+To change an exercise: edit the .tex in tools/revision/, recompile the questions PDF if
+the statements changed, then run
     pip install sympy && python tools/gen_revision.py
 Do not edit the generated HTML.
 """
@@ -878,8 +879,7 @@ permalink: /resources/revision-booklet/
 <p class="resource-intro">Do a whole question on paper before you open its solution. Parts 1 to 9 cover the course. Part 10 goes beyond what the exam asks. Part 11 is the one to do before the exam: problems in several steps, of the kind the exam sets.</p>
 
 <p class="rb-downloads">Prefer paper?
-  <a class="pill" href="/files/revision-booklet.pdf">Questions (PDF)</a>
-  <a class="pill" href="/files/revision-booklet-solutions.pdf">Solutions (PDF)</a>
+  <a class="pill" href="/files/revision-booklet.pdf">Print the questions (PDF)</a>
 </p>
 
 <h2 class="eyebrow rb-subhead">Logarithm table</h2>
